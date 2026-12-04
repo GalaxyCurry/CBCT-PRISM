@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XraySimulation>
+  <Volume file="D:\tasks\CT_Recon\Walnut1\RC1.tif"
+          spacingXmm="1.0" spacingYmm="1.0" spacingZmm="1.0"
+          center="true"/>
+  <Geometry sourceAxisDistanceMm="500" sourceDetectorDistanceMm="1000"
+            pixelSizeMm="0.4" columns="512" rows="512"
+            startAngleDeg="0" angleStepDeg="1" viewCount="360"/>
+  <Spectrum tubeVoltageKvp="100" inherentFiltrationAlMm="2.5" binWidthKeV="1"/>
+  <Physics material="Water"/>
+  <Noise incidentPhotonsPerPixel="100000" poisson="true" seed="20261026"/>
+  <Detector scatterToPrimaryRatio="0" scatterBlurSigmaPixels="20"
+            psfSigmaPixels="0" crosstalkFraction="0"
+            electronicNoisePhotons="0"/>
+  <Output base="output/projections.tif"/>
+</XraySimulation>

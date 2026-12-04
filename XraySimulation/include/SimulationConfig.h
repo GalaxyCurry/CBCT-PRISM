@@ -1,0 +1,46 @@
+#pragma once
+
+#include <cstdint>
+#include <filesystem>
+#include <string>
+#include <vector>
+
+#include "CpuProjector.h"
+#include "DetectorModelParams.h"
+#include "XraySpectrum.h"
+
+namespace precisioncbct::simulation {
+
+struct InputMaterial
+{
+    std::uint16_t intensityValue = 0;
+    Material material = Material::Water;
+};
+
+struct SimulationConfig
+{
+    std::filesystem::path volumeFile;
+    std::filesystem::path outputBase;
+    std::array<double, 3> spacingMm{1.0, 1.0, 1.0};
+    std::array<double, 3> originMm{0.0, 0.0, 0.0};
+    bool centerVolume = true;
+
+    ConeBeamView geometry;
+    double startAngleDeg = 0.0;
+    double angleStepDeg = 1.0;
+    int viewCount = 360;
+
+    SpectrumParameters spectrum;
+    Material material = Material::Water;
+    std::vector<InputMaterial> inputMaterials;
+    double incidentPhotonsPerPixel = 1.0e5;
+    bool enableNoise = true;
+    std::uint32_t seed = 20261026u;
+    DetectorModelOptions detector;
+};
+
+bool loadSimulationConfig(const std::filesystem::path& path,
+                          SimulationConfig* config,
+                          std::string* error);
+
+} // namespace precisioncbct::simulation
