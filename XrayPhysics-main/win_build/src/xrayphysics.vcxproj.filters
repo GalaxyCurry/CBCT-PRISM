@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xrayphysics.cpp" />
+    <ClCompile Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xsec.cpp" />
+    <ClCompile Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xscatter.cpp" />
+    <ClCompile Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xrayphysics_c_interface.cpp" />
+    <ClCompile Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xsec_raw.cpp" />
+    <ClCompile Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xscatter_raw.cpp" />
+    <ClCompile Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xsource.cpp" />
+    <ClCompile Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\dual_energy_decomposition.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xrayphysics.h" />
+    <ClInclude Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xsec.h" />
+    <ClInclude Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xscatter.h" />
+    <ClInclude Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xrayphysics_c_interface.h" />
+    <ClInclude Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xsec_raw.h" />
+    <ClInclude Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xscatter_raw.h" />
+    <ClInclude Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\xsource.h" />
+    <ClInclude Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\dual_energy_decomposition.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\tasks\CT_Recon\cbct_recon\XrayPhysics-main\src\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+</Project>

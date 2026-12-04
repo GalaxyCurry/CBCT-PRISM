@@ -1,0 +1,9 @@
+Metadata-Version: 2.1
+Name: xrayphysics
+Version: 1.2
+Summary: x-ray cross section tables, x-ray tube source simulation, beam hardening correction, and dual energy decompositon
+Author: Kyle Champley
+Author-email: champley@gmail.com
+Keywords: x-ray-physics,spectra,cross-sections,beamhardening,bremsstrahlung,x-ray-simulation
+Requires-Python: >=3.6
+Requires-Dist: numpy

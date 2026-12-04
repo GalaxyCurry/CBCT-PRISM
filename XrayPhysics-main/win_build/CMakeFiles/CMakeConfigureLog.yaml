@@ -1,0 +1,1972 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      The system is: Windows - 10.0.26200 - AMD64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/"
+    found: "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\libnvvp"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR"
+        - "D:\\Anaconda"
+        - "D:\\Anaconda\\Scripts"
+        - "D:\\Anaconda\\Library\\bin"
+        - "D:\\Anaconda\\Library\\ming-w64\\bin"
+        - "D:\\Anaconda\\Library\\usr\\bin"
+        - "C:\\Program Files\\dotnet\\"
+        - "D:\\Matlab\\matlab\\runtime\\win64"
+        - "D:\\Matlab\\matlab\\bin"
+        - "D:\\VSCode\\mingw64\\bin"
+        - "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\bin"
+        - "D:\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\VSCode\\vcpkg\\scripts"
+        - "D:\\VSCode\\opencv\\build\\install\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\"
+        - "C:\\Program Files\\TortoiseGit\\bin"
+        - "C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\"
+        - "D:\\VSCode\\tensorRT\\TensorRT-8.6.1.6\\lib"
+        - "D:\\xshell\\"
+        - "D:\\VSCode\\opencv\\install_debug\\x64\\mingw\\bin"
+        - "D:\\gitbash\\Git\\cmd"
+        - "C:\\Users\\lmy15\\.local\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "D:\\VSCode\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lmy15\\.dotnet\\tools"
+        - "C:\\Users\\lmy15\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "d:\\VSCode\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+      鐢熸垚鍚姩鏃堕棿涓?2026/12/2 15:45:40銆?
+      
+      鑺傜偣 1 涓婄殑椤圭洰鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\4.1.0-rc1\\CompilerIdC\\CompilerIdC.vcxproj鈥?榛樿鐩爣)銆?
+      PrepareForBuild:
+        姝ｅ湪鍒涘缓鐩綍鈥淒ebug\\鈥濄€?
+        宸插惎鐢ㄧ粨鏋勫寲杈撳嚭銆傜紪璇戝櫒璇婃柇鐨勬牸寮忚缃皢鍙嶆槧閿欒灞傛缁撴瀯銆傛湁鍏宠缁嗕俊鎭紝璇峰弬闃?https://aka.ms/cpp/structured-output銆?
+        姝ｅ湪鍒涘缓鐩綍鈥淒ebug\\CompilerIdC.tlog\\鈥濄€?
+      InitializeBuildStatus:
+        姝ｅ湪鍒涘缓鈥淒ebug\\CompilerIdC.tlog\\unsuccessfulbuild鈥濓紝鍥犱负宸叉寚瀹氣€淎lwaysCreate鈥濄€?
+        姝ｅ湪瀵光€淒ebug\\CompilerIdC.tlog\\unsuccessfulbuild鈥濇墽琛?Touch 浠诲姟銆?
+      ClCompile:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc143.pdb" /external:W0 /Gd /TC /FC /errorReport:queue CMakeCCompilerId.c
+        CMakeCCompilerId.c
+      Link:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdC.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdC.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdC.lib" /MACHINE:X64 Debug\\CMakeCCompilerId.obj
+        CompilerIdC.vcxproj -> D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\4.1.0-rc1\\CompilerIdC\\CompilerIdC.exe
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_C_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_C_COMPILER=C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        姝ｅ湪鍒犻櫎鏂囦欢鈥淒ebug\\CompilerIdC.tlog\\unsuccessfulbuild鈥濄€?
+        姝ｅ湪瀵光€淒ebug\\CompilerIdC.tlog\\CompilerIdC.lastbuildstate鈥濇墽琛?Touch 浠诲姟銆?
+      宸插畬鎴愮敓鎴愰」鐩€淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\4.1.0-rc1\\CompilerIdC\\CompilerIdC.vcxproj鈥?榛樿鐩爣)鐨勬搷浣溿€?
+      
+      宸叉垚鍔熺敓鎴愩€?
+          0 涓鍛?
+          0 涓敊璇?
+      
+      宸茬敤鏃堕棿 00:00:00.87
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj"
+      
+      The C compiler identification is MSVC, found in:
+        D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/4.1.0-rc1/CompilerIdC/CompilerIdC.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:103 (__resolve_linker_path)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/"
+      - "D:/Anaconda/"
+      - "D:/Anaconda/Scripts/"
+      - "D:/Anaconda/Library/bin/"
+      - "D:/Anaconda/Library/ming-w64/bin/"
+      - "D:/Anaconda/Library/usr/bin/"
+      - "C:/Program Files/dotnet/"
+      - "D:/Matlab/matlab/runtime/win64/"
+      - "D:/Matlab/matlab/bin/"
+      - "D:/VSCode/mingw64/bin/"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/"
+      - "D:/VSCode/vcpkg/scripts/"
+      - "D:/VSCode/opencv/build/install/bin/"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/"
+      - "C:/Program Files/TortoiseGit/bin/"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/"
+      - "D:/xshell/"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/"
+      - "D:/gitbash/Git/cmd/"
+      - "C:/Users/lmy15/.local/bin/"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/"
+      - "D:/VSCode/Microsoft VS Code/bin/"
+      - "C:/Users/lmy15/.dotnet/tools/"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.com"
+    found: "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\libnvvp"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR"
+        - "D:\\Anaconda"
+        - "D:\\Anaconda\\Scripts"
+        - "D:\\Anaconda\\Library\\bin"
+        - "D:\\Anaconda\\Library\\ming-w64\\bin"
+        - "D:\\Anaconda\\Library\\usr\\bin"
+        - "C:\\Program Files\\dotnet\\"
+        - "D:\\Matlab\\matlab\\runtime\\win64"
+        - "D:\\Matlab\\matlab\\bin"
+        - "D:\\VSCode\\mingw64\\bin"
+        - "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\bin"
+        - "D:\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\VSCode\\vcpkg\\scripts"
+        - "D:\\VSCode\\opencv\\build\\install\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\"
+        - "C:\\Program Files\\TortoiseGit\\bin"
+        - "C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\"
+        - "D:\\VSCode\\tensorRT\\TensorRT-8.6.1.6\\lib"
+        - "D:\\xshell\\"
+        - "D:\\VSCode\\opencv\\install_debug\\x64\\mingw\\bin"
+        - "D:\\gitbash\\Git\\cmd"
+        - "C:\\Users\\lmy15\\.local\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "D:\\VSCode\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lmy15\\.dotnet\\tools"
+        - "C:\\Users\\lmy15\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "d:\\VSCode\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/"
+      - "D:/Anaconda/"
+      - "D:/Anaconda/Scripts/"
+      - "D:/Anaconda/Library/bin/"
+      - "D:/Anaconda/Library/ming-w64/bin/"
+      - "D:/Anaconda/Library/usr/bin/"
+      - "C:/Program Files/dotnet/"
+      - "D:/Matlab/matlab/runtime/win64/"
+      - "D:/Matlab/matlab/bin/"
+      - "D:/VSCode/mingw64/bin/"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/"
+      - "D:/VSCode/vcpkg/scripts/"
+      - "D:/VSCode/opencv/build/install/bin/"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/"
+      - "C:/Program Files/TortoiseGit/bin/"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/"
+      - "D:/xshell/"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/"
+      - "D:/gitbash/Git/cmd/"
+      - "C:/Users/lmy15/.local/bin/"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/"
+      - "D:/VSCode/Microsoft VS Code/bin/"
+      - "C:/Users/lmy15/.dotnet/tools/"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/lld-link"
+      - "D:/Anaconda/lld-link.com"
+      - "D:/Anaconda/lld-link.exe"
+      - "D:/Anaconda/lld-link"
+      - "D:/Anaconda/Scripts/lld-link.com"
+      - "D:/Anaconda/Scripts/lld-link.exe"
+      - "D:/Anaconda/Scripts/lld-link"
+      - "D:/Anaconda/Library/bin/lld-link.com"
+      - "D:/Anaconda/Library/bin/lld-link.exe"
+      - "D:/Anaconda/Library/bin/lld-link"
+      - "D:/Anaconda/Library/ming-w64/bin/lld-link.com"
+      - "D:/Anaconda/Library/ming-w64/bin/lld-link.exe"
+      - "D:/Anaconda/Library/ming-w64/bin/lld-link"
+      - "D:/Anaconda/Library/usr/bin/lld-link.com"
+      - "D:/Anaconda/Library/usr/bin/lld-link.exe"
+      - "D:/Anaconda/Library/usr/bin/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "D:/Matlab/matlab/runtime/win64/lld-link.com"
+      - "D:/Matlab/matlab/runtime/win64/lld-link.exe"
+      - "D:/Matlab/matlab/runtime/win64/lld-link"
+      - "D:/Matlab/matlab/bin/lld-link.com"
+      - "D:/Matlab/matlab/bin/lld-link.exe"
+      - "D:/Matlab/matlab/bin/lld-link"
+      - "D:/VSCode/mingw64/bin/lld-link.com"
+      - "D:/VSCode/mingw64/bin/lld-link.exe"
+      - "D:/VSCode/mingw64/bin/lld-link"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/lld-link.com"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/lld-link.exe"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/lld-link"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/lld-link.com"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/lld-link.exe"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/lld-link"
+      - "D:/VSCode/vcpkg/scripts/lld-link.com"
+      - "D:/VSCode/vcpkg/scripts/lld-link.exe"
+      - "D:/VSCode/vcpkg/scripts/lld-link"
+      - "D:/VSCode/opencv/build/install/bin/lld-link.com"
+      - "D:/VSCode/opencv/build/install/bin/lld-link.exe"
+      - "D:/VSCode/opencv/build/install/bin/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/lld-link"
+      - "C:/Program Files/TortoiseGit/bin/lld-link.com"
+      - "C:/Program Files/TortoiseGit/bin/lld-link.exe"
+      - "C:/Program Files/TortoiseGit/bin/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/lld-link"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/lld-link.com"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/lld-link.exe"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/lld-link"
+      - "D:/xshell/lld-link.com"
+      - "D:/xshell/lld-link.exe"
+      - "D:/xshell/lld-link"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/lld-link.com"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/lld-link.exe"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/lld-link"
+      - "D:/gitbash/Git/cmd/lld-link.com"
+      - "D:/gitbash/Git/cmd/lld-link.exe"
+      - "D:/gitbash/Git/cmd/lld-link"
+      - "C:/Users/lmy15/.local/bin/lld-link.com"
+      - "C:/Users/lmy15/.local/bin/lld-link.exe"
+      - "C:/Users/lmy15/.local/bin/lld-link"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "D:/VSCode/Microsoft VS Code/bin/lld-link.com"
+      - "D:/VSCode/Microsoft VS Code/bin/lld-link.exe"
+      - "D:/VSCode/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/lmy15/.dotnet/tools/lld-link.com"
+      - "C:/Users/lmy15/.dotnet/tools/lld-link.exe"
+      - "C:/Users/lmy15/.dotnet/tools/lld-link"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/lld-link.com"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/lld-link.exe"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/lld-link"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/lld-link.com"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/lld-link.exe"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/lld-link"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/lld-link.com"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/lld-link.exe"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\libnvvp"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR"
+        - "D:\\Anaconda"
+        - "D:\\Anaconda\\Scripts"
+        - "D:\\Anaconda\\Library\\bin"
+        - "D:\\Anaconda\\Library\\ming-w64\\bin"
+        - "D:\\Anaconda\\Library\\usr\\bin"
+        - "C:\\Program Files\\dotnet\\"
+        - "D:\\Matlab\\matlab\\runtime\\win64"
+        - "D:\\Matlab\\matlab\\bin"
+        - "D:\\VSCode\\mingw64\\bin"
+        - "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\bin"
+        - "D:\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\VSCode\\vcpkg\\scripts"
+        - "D:\\VSCode\\opencv\\build\\install\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\"
+        - "C:\\Program Files\\TortoiseGit\\bin"
+        - "C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\"
+        - "D:\\VSCode\\tensorRT\\TensorRT-8.6.1.6\\lib"
+        - "D:\\xshell\\"
+        - "D:\\VSCode\\opencv\\install_debug\\x64\\mingw\\bin"
+        - "D:\\gitbash\\Git\\cmd"
+        - "C:\\Users\\lmy15\\.local\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "D:\\VSCode\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lmy15\\.dotnet\\tools"
+        - "C:\\Users\\lmy15\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "d:\\VSCode\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/"
+      - "D:/Anaconda/"
+      - "D:/Anaconda/Scripts/"
+      - "D:/Anaconda/Library/bin/"
+      - "D:/Anaconda/Library/ming-w64/bin/"
+      - "D:/Anaconda/Library/usr/bin/"
+      - "C:/Program Files/dotnet/"
+      - "D:/Matlab/matlab/runtime/win64/"
+      - "D:/Matlab/matlab/bin/"
+      - "D:/VSCode/mingw64/bin/"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/"
+      - "D:/VSCode/vcpkg/scripts/"
+      - "D:/VSCode/opencv/build/install/bin/"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/"
+      - "C:/Program Files/TortoiseGit/bin/"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/"
+      - "D:/xshell/"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/"
+      - "D:/gitbash/Git/cmd/"
+      - "C:/Users/lmy15/.local/bin/"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/"
+      - "D:/VSCode/Microsoft VS Code/bin/"
+      - "C:/Users/lmy15/.dotnet/tools/"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.com"
+    found: "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\libnvvp"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR"
+        - "D:\\Anaconda"
+        - "D:\\Anaconda\\Scripts"
+        - "D:\\Anaconda\\Library\\bin"
+        - "D:\\Anaconda\\Library\\ming-w64\\bin"
+        - "D:\\Anaconda\\Library\\usr\\bin"
+        - "C:\\Program Files\\dotnet\\"
+        - "D:\\Matlab\\matlab\\runtime\\win64"
+        - "D:\\Matlab\\matlab\\bin"
+        - "D:\\VSCode\\mingw64\\bin"
+        - "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\bin"
+        - "D:\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\VSCode\\vcpkg\\scripts"
+        - "D:\\VSCode\\opencv\\build\\install\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\"
+        - "C:\\Program Files\\TortoiseGit\\bin"
+        - "C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\"
+        - "D:\\VSCode\\tensorRT\\TensorRT-8.6.1.6\\lib"
+        - "D:\\xshell\\"
+        - "D:\\VSCode\\opencv\\install_debug\\x64\\mingw\\bin"
+        - "D:\\gitbash\\Git\\cmd"
+        - "C:\\Users\\lmy15\\.local\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "D:\\VSCode\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lmy15\\.dotnet\\tools"
+        - "C:\\Users\\lmy15\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "d:\\VSCode\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_MT"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "mt"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/"
+      - "D:/Anaconda/"
+      - "D:/Anaconda/Scripts/"
+      - "D:/Anaconda/Library/bin/"
+      - "D:/Anaconda/Library/ming-w64/bin/"
+      - "D:/Anaconda/Library/usr/bin/"
+      - "C:/Program Files/dotnet/"
+      - "D:/Matlab/matlab/runtime/win64/"
+      - "D:/Matlab/matlab/bin/"
+      - "D:/VSCode/mingw64/bin/"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/"
+      - "D:/VSCode/vcpkg/scripts/"
+      - "D:/VSCode/opencv/build/install/bin/"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/"
+      - "C:/Program Files/TortoiseGit/bin/"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/"
+      - "D:/xshell/"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/"
+      - "D:/gitbash/Git/cmd/"
+      - "C:/Users/lmy15/.local/bin/"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/"
+      - "D:/VSCode/Microsoft VS Code/bin/"
+      - "C:/Users/lmy15/.dotnet/tools/"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt.com"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt.exe"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/mt.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/mt.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/mt"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/mt.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/mt.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/mt"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/mt.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/mt.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/mt"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/mt.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/mt.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/mt"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/mt.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/mt.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/mt"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/mt.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/mt.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/mt"
+      - "C:/Windows/System32/mt.com"
+      - "C:/Windows/System32/mt.exe"
+      - "C:/Windows/System32/mt"
+      - "C:/Windows/mt.com"
+      - "C:/Windows/mt.exe"
+      - "C:/Windows/mt"
+      - "C:/Windows/System32/wbem/mt.com"
+      - "C:/Windows/System32/wbem/mt.exe"
+      - "C:/Windows/System32/wbem/mt"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt"
+      - "C:/Windows/System32/OpenSSH/mt.com"
+      - "C:/Windows/System32/OpenSSH/mt.exe"
+      - "C:/Windows/System32/OpenSSH/mt"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/mt.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/mt.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/mt"
+      - "D:/Anaconda/mt.com"
+      - "D:/Anaconda/mt.exe"
+      - "D:/Anaconda/mt"
+      - "D:/Anaconda/Scripts/mt.com"
+      - "D:/Anaconda/Scripts/mt.exe"
+      - "D:/Anaconda/Scripts/mt"
+      - "D:/Anaconda/Library/bin/mt.com"
+      - "D:/Anaconda/Library/bin/mt.exe"
+      - "D:/Anaconda/Library/bin/mt"
+      - "D:/Anaconda/Library/ming-w64/bin/mt.com"
+      - "D:/Anaconda/Library/ming-w64/bin/mt.exe"
+      - "D:/Anaconda/Library/ming-w64/bin/mt"
+      - "D:/Anaconda/Library/usr/bin/mt.com"
+      - "D:/Anaconda/Library/usr/bin/mt.exe"
+      - "D:/Anaconda/Library/usr/bin/mt"
+      - "C:/Program Files/dotnet/mt.com"
+      - "C:/Program Files/dotnet/mt.exe"
+      - "C:/Program Files/dotnet/mt"
+      - "D:/Matlab/matlab/runtime/win64/mt.com"
+      - "D:/Matlab/matlab/runtime/win64/mt.exe"
+      - "D:/Matlab/matlab/runtime/win64/mt"
+      - "D:/Matlab/matlab/bin/mt.com"
+      - "D:/Matlab/matlab/bin/mt.exe"
+      - "D:/Matlab/matlab/bin/mt"
+      - "D:/VSCode/mingw64/bin/mt.com"
+      - "D:/VSCode/mingw64/bin/mt.exe"
+      - "D:/VSCode/mingw64/bin/mt"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/mt.com"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/mt.exe"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/mt"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/mt.com"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/mt.exe"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/mt"
+      - "D:/VSCode/vcpkg/scripts/mt.com"
+      - "D:/VSCode/vcpkg/scripts/mt.exe"
+      - "D:/VSCode/vcpkg/scripts/mt"
+      - "D:/VSCode/opencv/build/install/bin/mt.com"
+      - "D:/VSCode/opencv/build/install/bin/mt.exe"
+      - "D:/VSCode/opencv/build/install/bin/mt"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/mt.com"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/mt.exe"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/mt"
+      - "C:/Program Files/TortoiseGit/bin/mt.com"
+      - "C:/Program Files/TortoiseGit/bin/mt.exe"
+      - "C:/Program Files/TortoiseGit/bin/mt"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/mt.com"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/mt.exe"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/mt"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/mt.com"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/mt.exe"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/mt"
+      - "D:/xshell/mt.com"
+      - "D:/xshell/mt.exe"
+      - "D:/xshell/mt"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/mt.com"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/mt.exe"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/mt"
+      - "D:/gitbash/Git/cmd/mt.com"
+      - "D:/gitbash/Git/cmd/mt.exe"
+      - "D:/gitbash/Git/cmd/mt"
+      - "C:/Users/lmy15/.local/bin/mt.com"
+      - "C:/Users/lmy15/.local/bin/mt.exe"
+      - "C:/Users/lmy15/.local/bin/mt"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/mt.com"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/mt.exe"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/mt"
+      - "D:/VSCode/Microsoft VS Code/bin/mt.com"
+      - "D:/VSCode/Microsoft VS Code/bin/mt.exe"
+      - "D:/VSCode/Microsoft VS Code/bin/mt"
+      - "C:/Users/lmy15/.dotnet/tools/mt.com"
+      - "C:/Users/lmy15/.dotnet/tools/mt.exe"
+      - "C:/Users/lmy15/.dotnet/tools/mt"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/mt.com"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/mt.exe"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/mt"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/mt.com"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/mt.exe"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/mt"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/mt.com"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/mt.exe"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/mt"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\libnvvp"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR"
+        - "D:\\Anaconda"
+        - "D:\\Anaconda\\Scripts"
+        - "D:\\Anaconda\\Library\\bin"
+        - "D:\\Anaconda\\Library\\ming-w64\\bin"
+        - "D:\\Anaconda\\Library\\usr\\bin"
+        - "C:\\Program Files\\dotnet\\"
+        - "D:\\Matlab\\matlab\\runtime\\win64"
+        - "D:\\Matlab\\matlab\\bin"
+        - "D:\\VSCode\\mingw64\\bin"
+        - "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\bin"
+        - "D:\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\VSCode\\vcpkg\\scripts"
+        - "D:\\VSCode\\opencv\\build\\install\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\"
+        - "C:\\Program Files\\TortoiseGit\\bin"
+        - "C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\"
+        - "D:\\VSCode\\tensorRT\\TensorRT-8.6.1.6\\lib"
+        - "D:\\xshell\\"
+        - "D:\\VSCode\\opencv\\install_debug\\x64\\mingw\\bin"
+        - "D:\\gitbash\\Git\\cmd"
+        - "C:\\Users\\lmy15\\.local\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "D:\\VSCode\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lmy15\\.dotnet\\tools"
+        - "C:\\Users\\lmy15\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "d:\\VSCode\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lib"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/"
+      - "D:/Anaconda/"
+      - "D:/Anaconda/Scripts/"
+      - "D:/Anaconda/Library/bin/"
+      - "D:/Anaconda/Library/ming-w64/bin/"
+      - "D:/Anaconda/Library/usr/bin/"
+      - "C:/Program Files/dotnet/"
+      - "D:/Matlab/matlab/runtime/win64/"
+      - "D:/Matlab/matlab/bin/"
+      - "D:/VSCode/mingw64/bin/"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/"
+      - "D:/VSCode/vcpkg/scripts/"
+      - "D:/VSCode/opencv/build/install/bin/"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/"
+      - "C:/Program Files/TortoiseGit/bin/"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/"
+      - "D:/xshell/"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/"
+      - "D:/gitbash/Git/cmd/"
+      - "C:/Users/lmy15/.local/bin/"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/"
+      - "D:/VSCode/Microsoft VS Code/bin/"
+      - "C:/Users/lmy15/.dotnet/tools/"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lib.com"
+    found: "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lib.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\libnvvp"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR"
+        - "D:\\Anaconda"
+        - "D:\\Anaconda\\Scripts"
+        - "D:\\Anaconda\\Library\\bin"
+        - "D:\\Anaconda\\Library\\ming-w64\\bin"
+        - "D:\\Anaconda\\Library\\usr\\bin"
+        - "C:\\Program Files\\dotnet\\"
+        - "D:\\Matlab\\matlab\\runtime\\win64"
+        - "D:\\Matlab\\matlab\\bin"
+        - "D:\\VSCode\\mingw64\\bin"
+        - "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\bin"
+        - "D:\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\VSCode\\vcpkg\\scripts"
+        - "D:\\VSCode\\opencv\\build\\install\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\"
+        - "C:\\Program Files\\TortoiseGit\\bin"
+        - "C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\"
+        - "D:\\VSCode\\tensorRT\\TensorRT-8.6.1.6\\lib"
+        - "D:\\xshell\\"
+        - "D:\\VSCode\\opencv\\install_debug\\x64\\mingw\\bin"
+        - "D:\\gitbash\\Git\\cmd"
+        - "C:\\Users\\lmy15\\.local\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "D:\\VSCode\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lmy15\\.dotnet\\tools"
+        - "C:\\Users\\lmy15\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "d:\\VSCode\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/"
+    found: "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\libnvvp"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR"
+        - "D:\\Anaconda"
+        - "D:\\Anaconda\\Scripts"
+        - "D:\\Anaconda\\Library\\bin"
+        - "D:\\Anaconda\\Library\\ming-w64\\bin"
+        - "D:\\Anaconda\\Library\\usr\\bin"
+        - "C:\\Program Files\\dotnet\\"
+        - "D:\\Matlab\\matlab\\runtime\\win64"
+        - "D:\\Matlab\\matlab\\bin"
+        - "D:\\VSCode\\mingw64\\bin"
+        - "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\bin"
+        - "D:\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\VSCode\\vcpkg\\scripts"
+        - "D:\\VSCode\\opencv\\build\\install\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\"
+        - "C:\\Program Files\\TortoiseGit\\bin"
+        - "C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\"
+        - "D:\\VSCode\\tensorRT\\TensorRT-8.6.1.6\\lib"
+        - "D:\\xshell\\"
+        - "D:\\VSCode\\opencv\\install_debug\\x64\\mingw\\bin"
+        - "D:\\gitbash\\Git\\cmd"
+        - "C:\\Users\\lmy15\\.local\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "D:\\VSCode\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lmy15\\.dotnet\\tools"
+        - "C:\\Users\\lmy15\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "d:\\VSCode\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+      鐢熸垚鍚姩鏃堕棿涓?2026/12/2 15:45:41銆?
+      
+      鑺傜偣 1 涓婄殑椤圭洰鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\4.1.0-rc1\\CompilerIdCXX\\CompilerIdCXX.vcxproj鈥?榛樿鐩爣)銆?
+      PrepareForBuild:
+        姝ｅ湪鍒涘缓鐩綍鈥淒ebug\\鈥濄€?
+        宸插惎鐢ㄧ粨鏋勫寲杈撳嚭銆傜紪璇戝櫒璇婃柇鐨勬牸寮忚缃皢鍙嶆槧閿欒灞傛缁撴瀯銆傛湁鍏宠缁嗕俊鎭紝璇峰弬闃?https://aka.ms/cpp/structured-output銆?
+        姝ｅ湪鍒涘缓鐩綍鈥淒ebug\\CompilerIdCXX.tlog\\鈥濄€?
+      InitializeBuildStatus:
+        姝ｅ湪鍒涘缓鈥淒ebug\\CompilerIdCXX.tlog\\unsuccessfulbuild鈥濓紝鍥犱负宸叉寚瀹氣€淎lwaysCreate鈥濄€?
+        姝ｅ湪瀵光€淒ebug\\CompilerIdCXX.tlog\\unsuccessfulbuild鈥濇墽琛?Touch 浠诲姟銆?
+      ClCompile:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc143.pdb" /external:W0 /Gd /TP /FC /errorReport:queue CMakeCXXCompilerId.cpp
+        CMakeCXXCompilerId.cpp
+      Link:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCXX.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCXX.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCXX.lib" /MACHINE:X64 Debug\\CMakeCXXCompilerId.obj
+        CompilerIdCXX.vcxproj -> D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\4.1.0-rc1\\CompilerIdCXX\\CompilerIdCXX.exe
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_CXX_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_CXX_COMPILER=C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        姝ｅ湪鍒犻櫎鏂囦欢鈥淒ebug\\CompilerIdCXX.tlog\\unsuccessfulbuild鈥濄€?
+        姝ｅ湪瀵光€淒ebug\\CompilerIdCXX.tlog\\CompilerIdCXX.lastbuildstate鈥濇墽琛?Touch 浠诲姟銆?
+      宸插畬鎴愮敓鎴愰」鐩€淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\4.1.0-rc1\\CompilerIdCXX\\CompilerIdCXX.vcxproj鈥?榛樿鐩爣)鐨勬搷浣溿€?
+      
+      宸叉垚鍔熺敓鎴愩€?
+          0 涓鍛?
+          0 涓敊璇?
+      
+      宸茬敤鏃堕棿 00:00:00.86
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj"
+      
+      The CXX compiler identification is MSVC, found in:
+        D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/4.1.0-rc1/CompilerIdCXX/CompilerIdCXX.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/"
+      - "D:/Anaconda/"
+      - "D:/Anaconda/Scripts/"
+      - "D:/Anaconda/Library/bin/"
+      - "D:/Anaconda/Library/ming-w64/bin/"
+      - "D:/Anaconda/Library/usr/bin/"
+      - "C:/Program Files/dotnet/"
+      - "D:/Matlab/matlab/runtime/win64/"
+      - "D:/Matlab/matlab/bin/"
+      - "D:/VSCode/mingw64/bin/"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/"
+      - "D:/VSCode/vcpkg/scripts/"
+      - "D:/VSCode/opencv/build/install/bin/"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/"
+      - "C:/Program Files/TortoiseGit/bin/"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/"
+      - "D:/xshell/"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/"
+      - "D:/gitbash/Git/cmd/"
+      - "C:/Users/lmy15/.local/bin/"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/"
+      - "D:/VSCode/Microsoft VS Code/bin/"
+      - "C:/Users/lmy15/.dotnet/tools/"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/lld-link"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/lld-link.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/lld-link.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/lld-link"
+      - "D:/Anaconda/lld-link.com"
+      - "D:/Anaconda/lld-link.exe"
+      - "D:/Anaconda/lld-link"
+      - "D:/Anaconda/Scripts/lld-link.com"
+      - "D:/Anaconda/Scripts/lld-link.exe"
+      - "D:/Anaconda/Scripts/lld-link"
+      - "D:/Anaconda/Library/bin/lld-link.com"
+      - "D:/Anaconda/Library/bin/lld-link.exe"
+      - "D:/Anaconda/Library/bin/lld-link"
+      - "D:/Anaconda/Library/ming-w64/bin/lld-link.com"
+      - "D:/Anaconda/Library/ming-w64/bin/lld-link.exe"
+      - "D:/Anaconda/Library/ming-w64/bin/lld-link"
+      - "D:/Anaconda/Library/usr/bin/lld-link.com"
+      - "D:/Anaconda/Library/usr/bin/lld-link.exe"
+      - "D:/Anaconda/Library/usr/bin/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "D:/Matlab/matlab/runtime/win64/lld-link.com"
+      - "D:/Matlab/matlab/runtime/win64/lld-link.exe"
+      - "D:/Matlab/matlab/runtime/win64/lld-link"
+      - "D:/Matlab/matlab/bin/lld-link.com"
+      - "D:/Matlab/matlab/bin/lld-link.exe"
+      - "D:/Matlab/matlab/bin/lld-link"
+      - "D:/VSCode/mingw64/bin/lld-link.com"
+      - "D:/VSCode/mingw64/bin/lld-link.exe"
+      - "D:/VSCode/mingw64/bin/lld-link"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/lld-link.com"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/lld-link.exe"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/lld-link"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/lld-link.com"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/lld-link.exe"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/lld-link"
+      - "D:/VSCode/vcpkg/scripts/lld-link.com"
+      - "D:/VSCode/vcpkg/scripts/lld-link.exe"
+      - "D:/VSCode/vcpkg/scripts/lld-link"
+      - "D:/VSCode/opencv/build/install/bin/lld-link.com"
+      - "D:/VSCode/opencv/build/install/bin/lld-link.exe"
+      - "D:/VSCode/opencv/build/install/bin/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/lld-link"
+      - "C:/Program Files/TortoiseGit/bin/lld-link.com"
+      - "C:/Program Files/TortoiseGit/bin/lld-link.exe"
+      - "C:/Program Files/TortoiseGit/bin/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/lld-link"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/lld-link.com"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/lld-link.exe"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/lld-link"
+      - "D:/xshell/lld-link.com"
+      - "D:/xshell/lld-link.exe"
+      - "D:/xshell/lld-link"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/lld-link.com"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/lld-link.exe"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/lld-link"
+      - "D:/gitbash/Git/cmd/lld-link.com"
+      - "D:/gitbash/Git/cmd/lld-link.exe"
+      - "D:/gitbash/Git/cmd/lld-link"
+      - "C:/Users/lmy15/.local/bin/lld-link.com"
+      - "C:/Users/lmy15/.local/bin/lld-link.exe"
+      - "C:/Users/lmy15/.local/bin/lld-link"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "D:/VSCode/Microsoft VS Code/bin/lld-link.com"
+      - "D:/VSCode/Microsoft VS Code/bin/lld-link.exe"
+      - "D:/VSCode/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/lmy15/.dotnet/tools/lld-link.com"
+      - "C:/Users/lmy15/.dotnet/tools/lld-link.exe"
+      - "C:/Users/lmy15/.dotnet/tools/lld-link"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/lld-link.com"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/lld-link.exe"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/lld-link"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/lld-link.com"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/lld-link.exe"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/lld-link"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/lld-link.com"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/lld-link.exe"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\libnvvp"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR"
+        - "D:\\Anaconda"
+        - "D:\\Anaconda\\Scripts"
+        - "D:\\Anaconda\\Library\\bin"
+        - "D:\\Anaconda\\Library\\ming-w64\\bin"
+        - "D:\\Anaconda\\Library\\usr\\bin"
+        - "C:\\Program Files\\dotnet\\"
+        - "D:\\Matlab\\matlab\\runtime\\win64"
+        - "D:\\Matlab\\matlab\\bin"
+        - "D:\\VSCode\\mingw64\\bin"
+        - "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\bin"
+        - "D:\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\VSCode\\vcpkg\\scripts"
+        - "D:\\VSCode\\opencv\\build\\install\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\"
+        - "C:\\Program Files\\TortoiseGit\\bin"
+        - "C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\"
+        - "D:\\VSCode\\tensorRT\\TensorRT-8.6.1.6\\lib"
+        - "D:\\xshell\\"
+        - "D:\\VSCode\\opencv\\install_debug\\x64\\mingw\\bin"
+        - "D:\\gitbash\\Git\\cmd"
+        - "C:\\Users\\lmy15\\.local\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "D:\\VSCode\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lmy15\\.dotnet\\tools"
+        - "C:\\Users\\lmy15\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "d:\\VSCode\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineRCCompiler.cmake:40 (find_program)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/Platform/Windows-MSVC.cmake:573 (enable_language)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/Platform/Windows-MSVC.cmake:546 (__windows_compiler_msvc_enable_rc)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/Platform/Windows-MSVC-C.cmake:5 (__windows_compiler_msvc)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeCInformation.cmake:48 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_RC_COMPILER"
+    description: "RC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "rc"
+    candidate_directories:
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/"
+      - "D:/Anaconda/"
+      - "D:/Anaconda/Scripts/"
+      - "D:/Anaconda/Library/bin/"
+      - "D:/Anaconda/Library/ming-w64/bin/"
+      - "D:/Anaconda/Library/usr/bin/"
+      - "C:/Program Files/dotnet/"
+      - "D:/Matlab/matlab/runtime/win64/"
+      - "D:/Matlab/matlab/bin/"
+      - "D:/VSCode/mingw64/bin/"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/"
+      - "D:/VSCode/vcpkg/scripts/"
+      - "D:/VSCode/opencv/build/install/bin/"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/"
+      - "C:/Program Files/TortoiseGit/bin/"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/"
+      - "D:/xshell/"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/"
+      - "D:/gitbash/Git/cmd/"
+      - "C:/Users/lmy15/.local/bin/"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/"
+      - "D:/VSCode/Microsoft VS Code/bin/"
+      - "C:/Users/lmy15/.dotnet/tools/"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/sbin/"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/"
+      - "C:/Program Files (x86)/xrayphysics/bin/"
+      - "C:/Program Files (x86)/xrayphysics/sbin/"
+      - "C:/Program Files (x86)/xrayphysics/"
+    searched_directories:
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/rc.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/rc.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/bin/rc"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/rc.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/rc.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.4/libnvvp/rc"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/rc.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/rc.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/bin/rc"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/rc.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/rc.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.1/libnvvp/rc"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/rc.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/rc.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/bin/rc"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/rc.com"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/rc.exe"
+      - "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v11.6/libnvvp/rc"
+      - "C:/Windows/System32/rc.com"
+      - "C:/Windows/System32/rc.exe"
+      - "C:/Windows/System32/rc"
+      - "C:/Windows/rc.com"
+      - "C:/Windows/rc.exe"
+      - "C:/Windows/rc"
+      - "C:/Windows/System32/wbem/rc.com"
+      - "C:/Windows/System32/wbem/rc.exe"
+      - "C:/Windows/System32/wbem/rc"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc"
+      - "C:/Windows/System32/OpenSSH/rc.com"
+      - "C:/Windows/System32/OpenSSH/rc.exe"
+      - "C:/Windows/System32/OpenSSH/rc"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/rc.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/rc.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA NvDLISR/rc"
+      - "D:/Anaconda/rc.com"
+      - "D:/Anaconda/rc.exe"
+      - "D:/Anaconda/rc"
+      - "D:/Anaconda/Scripts/rc.com"
+      - "D:/Anaconda/Scripts/rc.exe"
+      - "D:/Anaconda/Scripts/rc"
+      - "D:/Anaconda/Library/bin/rc.com"
+      - "D:/Anaconda/Library/bin/rc.exe"
+      - "D:/Anaconda/Library/bin/rc"
+      - "D:/Anaconda/Library/ming-w64/bin/rc.com"
+      - "D:/Anaconda/Library/ming-w64/bin/rc.exe"
+      - "D:/Anaconda/Library/ming-w64/bin/rc"
+      - "D:/Anaconda/Library/usr/bin/rc.com"
+      - "D:/Anaconda/Library/usr/bin/rc.exe"
+      - "D:/Anaconda/Library/usr/bin/rc"
+      - "C:/Program Files/dotnet/rc.com"
+      - "C:/Program Files/dotnet/rc.exe"
+      - "C:/Program Files/dotnet/rc"
+      - "D:/Matlab/matlab/runtime/win64/rc.com"
+      - "D:/Matlab/matlab/runtime/win64/rc.exe"
+      - "D:/Matlab/matlab/runtime/win64/rc"
+      - "D:/Matlab/matlab/bin/rc.com"
+      - "D:/Matlab/matlab/bin/rc.exe"
+      - "D:/Matlab/matlab/bin/rc"
+      - "D:/VSCode/mingw64/bin/rc.com"
+      - "D:/VSCode/mingw64/bin/rc.exe"
+      - "D:/VSCode/mingw64/bin/rc"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/rc.com"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/rc.exe"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/rc"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/rc.com"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/rc.exe"
+      - "D:/Windows Kits/10/Windows Performance Toolkit/rc"
+      - "D:/VSCode/vcpkg/scripts/rc.com"
+      - "D:/VSCode/vcpkg/scripts/rc.exe"
+      - "D:/VSCode/vcpkg/scripts/rc"
+      - "D:/VSCode/opencv/build/install/bin/rc.com"
+      - "D:/VSCode/opencv/build/install/bin/rc.exe"
+      - "D:/VSCode/opencv/build/install/bin/rc"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/rc.com"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/rc.exe"
+      - "C:/Program Files/NVIDIA Corporation/Nsight Compute 2024.1.0/rc"
+      - "C:/Program Files/TortoiseGit/bin/rc.com"
+      - "C:/Program Files/TortoiseGit/bin/rc.exe"
+      - "C:/Program Files/TortoiseGit/bin/rc"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/rc.com"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/rc.exe"
+      - "C:/Program Files/Microsoft SQL Server/130/Tools/Binn/rc"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/rc.com"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/rc.exe"
+      - "D:/VSCode/tensorRT/TensorRT-8.6.1.6/lib/rc"
+      - "D:/xshell/rc.com"
+      - "D:/xshell/rc.exe"
+      - "D:/xshell/rc"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/rc.com"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/rc.exe"
+      - "D:/VSCode/opencv/install_debug/x64/mingw/bin/rc"
+      - "D:/gitbash/Git/cmd/rc.com"
+      - "D:/gitbash/Git/cmd/rc.exe"
+      - "D:/gitbash/Git/cmd/rc"
+      - "C:/Users/lmy15/.local/bin/rc.com"
+      - "C:/Users/lmy15/.local/bin/rc.exe"
+      - "C:/Users/lmy15/.local/bin/rc"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/rc.com"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/rc.exe"
+      - "C:/Users/lmy15/AppData/Local/Microsoft/WindowsApps/rc"
+      - "D:/VSCode/Microsoft VS Code/bin/rc.com"
+      - "D:/VSCode/Microsoft VS Code/bin/rc.exe"
+      - "D:/VSCode/Microsoft VS Code/bin/rc"
+      - "C:/Users/lmy15/.dotnet/tools/rc.com"
+      - "C:/Users/lmy15/.dotnet/tools/rc.exe"
+      - "C:/Users/lmy15/.dotnet/tools/rc"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/rc.com"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/rc.exe"
+      - "C:/Users/lmy15/AppData/Local/gitkraken/bin/rc"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/rc.com"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/rc.exe"
+      - "C:/Users/lmy15/AppData/Local/Programs/DockerDesktop/resources/bin/rc"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/rc.com"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/rc.exe"
+      - "D:/VSCode/Microsoft VS Code/6d62b1d5da/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/win32-x64/rc"
+      - "C:/Program Files/bin/rc.com"
+      - "C:/Program Files/bin/rc.exe"
+      - "C:/Program Files/bin/rc"
+      - "C:/Program Files/sbin/rc.com"
+      - "C:/Program Files/sbin/rc.exe"
+      - "C:/Program Files/sbin/rc"
+      - "C:/Program Files/rc.com"
+      - "C:/Program Files/rc.exe"
+      - "C:/Program Files/rc"
+      - "C:/Program Files (x86)/bin/rc.com"
+      - "C:/Program Files (x86)/bin/rc.exe"
+      - "C:/Program Files (x86)/bin/rc"
+      - "C:/Program Files (x86)/sbin/rc.com"
+      - "C:/Program Files (x86)/sbin/rc.exe"
+      - "C:/Program Files (x86)/sbin/rc"
+      - "C:/Program Files (x86)/rc.com"
+      - "C:/Program Files (x86)/rc.exe"
+      - "C:/Program Files (x86)/rc"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/rc.com"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/rc.exe"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/bin/rc"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/sbin/rc.com"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/sbin/rc.exe"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/sbin/rc"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/rc.com"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/rc.exe"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/rc"
+      - "C:/Program Files (x86)/xrayphysics/bin/rc.com"
+      - "C:/Program Files (x86)/xrayphysics/bin/rc.exe"
+      - "C:/Program Files (x86)/xrayphysics/bin/rc"
+      - "C:/Program Files (x86)/xrayphysics/sbin/rc.com"
+      - "C:/Program Files (x86)/xrayphysics/sbin/rc.exe"
+      - "C:/Program Files (x86)/xrayphysics/sbin/rc"
+      - "C:/Program Files (x86)/xrayphysics/rc.com"
+      - "C:/Program Files (x86)/xrayphysics/rc.exe"
+      - "C:/Program Files (x86)/xrayphysics/rc"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.4\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\bin"
+        - "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v11.6\\libnvvp"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR"
+        - "D:\\Anaconda"
+        - "D:\\Anaconda\\Scripts"
+        - "D:\\Anaconda\\Library\\bin"
+        - "D:\\Anaconda\\Library\\ming-w64\\bin"
+        - "D:\\Anaconda\\Library\\usr\\bin"
+        - "C:\\Program Files\\dotnet\\"
+        - "D:\\Matlab\\matlab\\runtime\\win64"
+        - "D:\\Matlab\\matlab\\bin"
+        - "D:\\VSCode\\mingw64\\bin"
+        - "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\bin"
+        - "D:\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\VSCode\\vcpkg\\scripts"
+        - "D:\\VSCode\\opencv\\build\\install\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2024.1.0\\"
+        - "C:\\Program Files\\TortoiseGit\\bin"
+        - "C:\\Program Files\\Microsoft SQL Server\\130\\Tools\\Binn\\"
+        - "D:\\VSCode\\tensorRT\\TensorRT-8.6.1.6\\lib"
+        - "D:\\xshell\\"
+        - "D:\\VSCode\\opencv\\install_debug\\x64\\mingw\\bin"
+        - "D:\\gitbash\\Git\\cmd"
+        - "C:\\Users\\lmy15\\.local\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "D:\\VSCode\\Microsoft VS Code\\bin"
+        - "C:\\Users\\lmy15\\.dotnet\\tools"
+        - "C:\\Users\\lmy15\\AppData\\Local\\gitkraken\\bin"
+        - "C:\\Users\\lmy15\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
+        - "d:\\VSCode\\Microsoft VS Code\\6d62b1d5da\\resources\\app\\node_modules.asar.unpacked\\@vscode\\ripgrep-universal\\bin\\win32-x64"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/xrayphysics"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64"
+        - "C:/Program Files (x86)/xrayphysics"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-kk5t06"
+      binary: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-kk5t06"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+      CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-kk5t06'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_5747f.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+        鐢熸垚鍚姩鏃堕棿涓?2026/12/2 15:45:42銆?
+        
+        鑺傜偣 1 涓婄殑椤圭洰鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-kk5t06\\cmTC_5747f.vcxproj鈥?榛樿鐩爣)銆?
+        PrepareForBuild:
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_5747f.dir\\Debug\\鈥濄€?
+          宸插惎鐢ㄧ粨鏋勫寲杈撳嚭銆傜紪璇戝櫒璇婃柇鐨勬牸寮忚缃皢鍙嶆槧閿欒灞傛缁撴瀯銆傛湁鍏宠缁嗕俊鎭紝璇峰弬闃?https://aka.ms/cpp/structured-output銆?
+          姝ｅ湪鍒涘缓鐩綍鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-kk5t06\\Debug\\鈥濄€?
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_5747f.dir\\Debug\\cmTC_5747f.tlog\\鈥濄€?
+        InitializeBuildStatus:
+          姝ｅ湪鍒涘缓鈥渃mTC_5747f.dir\\Debug\\cmTC_5747f.tlog\\unsuccessfulbuild鈥濓紝鍥犱负宸叉寚瀹氣€淎lwaysCreate鈥濄€?
+          姝ｅ湪瀵光€渃mTC_5747f.dir\\Debug\\cmTC_5747f.tlog\\unsuccessfulbuild鈥濇墽琛?Touch 浠诲姟銆?
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_5747f.dir\\Debug\\\\" /Fd"cmTC_5747f.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          鐢ㄤ簬 x64 鐨?Microsoft (R) C/C++ 浼樺寲缂栬瘧鍣?19.44.35217 鐗?
+          鐗堟潈鎵€鏈?C) Microsoft Corporation銆備繚鐣欐墍鏈夋潈鍒┿€?
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_5747f.dir\\Debug\\\\" /Fd"cmTC_5747f.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          CMakeCCompilerABI.c
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-kk5t06\\Debug\\cmTC_5747f.exe" /INCREMENTAL /ILK:"cmTC_5747f.dir\\Debug\\cmTC_5747f.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-kk5t06/Debug/cmTC_5747f.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-kk5t06/Debug/cmTC_5747f.lib" /MACHINE:X64  /machine:x64 cmTC_5747f.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_5747f.vcxproj -> D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-kk5t06\\Debug\\cmTC_5747f.exe
+        FinalizeBuildStatus:
+          姝ｅ湪鍒犻櫎鏂囦欢鈥渃mTC_5747f.dir\\Debug\\cmTC_5747f.tlog\\unsuccessfulbuild鈥濄€?
+          姝ｅ湪瀵光€渃mTC_5747f.dir\\Debug\\cmTC_5747f.tlog\\cmTC_5747f.lastbuildstate鈥濇墽琛?Touch 浠诲姟銆?
+        宸插畬鎴愮敓鎴愰」鐩€淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-kk5t06\\cmTC_5747f.vcxproj鈥?榛樿鐩爣)鐨勬搷浣溿€?
+        
+        宸叉垚鍔熺敓鎴愩€?
+            0 涓鍛?
+            0 涓敊璇?
+        
+        宸茬敤鏃堕棿 00:00:00.87
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
+        linker tool for 'C': C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/Internal/CMakeDetermineLinkerId.cmake:36 (message)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Running the C compiler's linker: "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe" "-v"
+      Microsoft (R) Incremental Linker Version 14.44.35217.0
+      Copyright (C) Microsoft Corporation.  All rights reserved.
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-j3fbd8"
+      binary: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-j3fbd8"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /W3 /GR /EHsc"
+      CMAKE_CXX_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-j3fbd8'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_237f2.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+        鐢熸垚鍚姩鏃堕棿涓?2026/12/2 15:45:44銆?
+        
+        鑺傜偣 1 涓婄殑椤圭洰鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-j3fbd8\\cmTC_237f2.vcxproj鈥?榛樿鐩爣)銆?
+        PrepareForBuild:
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_237f2.dir\\Debug\\鈥濄€?
+          宸插惎鐢ㄧ粨鏋勫寲杈撳嚭銆傜紪璇戝櫒璇婃柇鐨勬牸寮忚缃皢鍙嶆槧閿欒灞傛缁撴瀯銆傛湁鍏宠缁嗕俊鎭紝璇峰弬闃?https://aka.ms/cpp/structured-output銆?
+          姝ｅ湪鍒涘缓鐩綍鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-j3fbd8\\Debug\\鈥濄€?
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_237f2.dir\\Debug\\cmTC_237f2.tlog\\鈥濄€?
+        InitializeBuildStatus:
+          姝ｅ湪鍒涘缓鈥渃mTC_237f2.dir\\Debug\\cmTC_237f2.tlog\\unsuccessfulbuild鈥濓紝鍥犱负宸叉寚瀹氣€淎lwaysCreate鈥濄€?
+          姝ｅ湪瀵光€渃mTC_237f2.dir\\Debug\\cmTC_237f2.tlog\\unsuccessfulbuild鈥濇墽琛?Touch 浠诲姟銆?
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_237f2.dir\\Debug\\\\" /Fd"cmTC_237f2.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          鐢ㄤ簬 x64 鐨?Microsoft (R) C/C++ 浼樺寲缂栬瘧鍣?19.44.35217 鐗?
+          鐗堟潈鎵€鏈?C) Microsoft Corporation銆備繚鐣欐墍鏈夋潈鍒┿€?
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_237f2.dir\\Debug\\\\" /Fd"cmTC_237f2.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\VSCode\\cmake-4.1.0-rc1-windows-x86_64\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          CMakeCXXCompilerABI.cpp
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-j3fbd8\\Debug\\cmTC_237f2.exe" /INCREMENTAL /ILK:"cmTC_237f2.dir\\Debug\\cmTC_237f2.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-j3fbd8/Debug/cmTC_237f2.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-j3fbd8/Debug/cmTC_237f2.lib" /MACHINE:X64  /machine:x64 cmTC_237f2.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_237f2.vcxproj -> D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-j3fbd8\\Debug\\cmTC_237f2.exe
+        FinalizeBuildStatus:
+          姝ｅ湪鍒犻櫎鏂囦欢鈥渃mTC_237f2.dir\\Debug\\cmTC_237f2.tlog\\unsuccessfulbuild鈥濄€?
+          姝ｅ湪瀵光€渃mTC_237f2.dir\\Debug\\cmTC_237f2.tlog\\cmTC_237f2.lastbuildstate鈥濇墽琛?Touch 浠诲姟銆?
+        宸插畬鎴愮敓鎴愰」鐩€淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-j3fbd8\\cmTC_237f2.vcxproj鈥?榛樿鐩爣)鐨勬搷浣溿€?
+        
+        宸叉垚鍔熺敓鎴愩€?
+            0 涓鍛?
+            0 涓敊璇?
+        
+        宸茬敤鏃堕棿 00:00:00.85
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
+        linker tool for 'CXX': C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/Internal/CMakeDetermineLinkerId.cmake:36 (message)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Running the CXX compiler's linker: "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe" "-v"
+      Microsoft (R) Incremental Linker Version 14.44.35217.0
+      Copyright (C) Microsoft Corporation.  All rights reserved.
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindOpenMP.cmake:251 (try_compile)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindOpenMP.cmake:558 (_OPENMP_GET_FLAGS)"
+      - "src/CMakeLists.txt:8 (find_package)"
+    description: "Detecting C OpenMP compiler info"
+    directories:
+      source: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-4hkqyg"
+      binary: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-4hkqyg"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+      CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "OpenMP_COMPILE_RESULT_C_openmp"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-4hkqyg'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_12e5f.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+        鐢熸垚鍚姩鏃堕棿涓?2026/12/2 15:45:45銆?
+        
+        鑺傜偣 1 涓婄殑椤圭洰鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-4hkqyg\\cmTC_12e5f.vcxproj鈥?榛樿鐩爣)銆?
+        PrepareForBuild:
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_12e5f.dir\\Debug\\鈥濄€?
+          宸插惎鐢ㄧ粨鏋勫寲杈撳嚭銆傜紪璇戝櫒璇婃柇鐨勬牸寮忚缃皢鍙嶆槧閿欒灞傛缁撴瀯銆傛湁鍏宠缁嗕俊鎭紝璇峰弬闃?https://aka.ms/cpp/structured-output銆?
+          姝ｅ湪鍒涘缓鐩綍鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-4hkqyg\\Debug\\鈥濄€?
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_12e5f.dir\\Debug\\cmTC_12e5f.tlog\\鈥濄€?
+        InitializeBuildStatus:
+          姝ｅ湪鍒涘缓鈥渃mTC_12e5f.dir\\Debug\\cmTC_12e5f.tlog\\unsuccessfulbuild鈥濓紝鍥犱负宸叉寚瀹氣€淎lwaysCreate鈥濄€?
+          姝ｅ湪瀵光€渃mTC_12e5f.dir\\Debug\\cmTC_12e5f.tlog\\unsuccessfulbuild鈥濇墽琛?Touch 浠诲姟銆?
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /openmp /Fo"cmTC_12e5f.dir\\Debug\\\\" /Fd"cmTC_12e5f.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-4hkqyg\\OpenMPTryFlag.c"
+          鐢ㄤ簬 x64 鐨?Microsoft (R) C/C++ 浼樺寲缂栬瘧鍣?19.44.35217 鐗?
+          鐗堟潈鎵€鏈?C) Microsoft Corporation銆備繚鐣欐墍鏈夋潈鍒┿€?
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /openmp /Fo"cmTC_12e5f.dir\\Debug\\\\" /Fd"cmTC_12e5f.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-4hkqyg\\OpenMPTryFlag.c"
+          OpenMPTryFlag.c
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-4hkqyg\\Debug\\cmTC_12e5f.exe" /INCREMENTAL /ILK:"cmTC_12e5f.dir\\Debug\\cmTC_12e5f.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-4hkqyg/Debug/cmTC_12e5f.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-4hkqyg/Debug/cmTC_12e5f.lib" /MACHINE:X64  /machine:x64 cmTC_12e5f.dir\\Debug\\OpenMPTryFlag.obj
+          cmTC_12e5f.vcxproj -> D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-4hkqyg\\Debug\\cmTC_12e5f.exe
+        FinalizeBuildStatus:
+          姝ｅ湪鍒犻櫎鏂囦欢鈥渃mTC_12e5f.dir\\Debug\\cmTC_12e5f.tlog\\unsuccessfulbuild鈥濄€?
+          姝ｅ湪瀵光€渃mTC_12e5f.dir\\Debug\\cmTC_12e5f.tlog\\cmTC_12e5f.lastbuildstate鈥濇墽琛?Touch 浠诲姟銆?
+        宸插畬鎴愮敓鎴愰」鐩€淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-4hkqyg\\cmTC_12e5f.vcxproj鈥?榛樿鐩爣)鐨勬搷浣溿€?
+        
+        宸叉垚鍔熺敓鎴愩€?
+            0 涓鍛?
+            0 涓敊璇?
+        
+        宸茬敤鏃堕棿 00:00:00.85
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindOpenMP.cmake:251 (try_compile)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindOpenMP.cmake:558 (_OPENMP_GET_FLAGS)"
+      - "src/CMakeLists.txt:8 (find_package)"
+    description: "Detecting CXX OpenMP compiler info"
+    directories:
+      source: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-bf4uyi"
+      binary: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-bf4uyi"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /W3 /GR /EHsc"
+      CMAKE_CXX_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "OpenMP_COMPILE_RESULT_CXX_openmp"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-bf4uyi'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_6606a.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+        鐢熸垚鍚姩鏃堕棿涓?2026/12/2 15:45:46銆?
+        
+        鑺傜偣 1 涓婄殑椤圭洰鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-bf4uyi\\cmTC_6606a.vcxproj鈥?榛樿鐩爣)銆?
+        PrepareForBuild:
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_6606a.dir\\Debug\\鈥濄€?
+          宸插惎鐢ㄧ粨鏋勫寲杈撳嚭銆傜紪璇戝櫒璇婃柇鐨勬牸寮忚缃皢鍙嶆槧閿欒灞傛缁撴瀯銆傛湁鍏宠缁嗕俊鎭紝璇峰弬闃?https://aka.ms/cpp/structured-output銆?
+          姝ｅ湪鍒涘缓鐩綍鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-bf4uyi\\Debug\\鈥濄€?
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_6606a.dir\\Debug\\cmTC_6606a.tlog\\鈥濄€?
+        InitializeBuildStatus:
+          姝ｅ湪鍒涘缓鈥渃mTC_6606a.dir\\Debug\\cmTC_6606a.tlog\\unsuccessfulbuild鈥濓紝鍥犱负宸叉寚瀹氣€淎lwaysCreate鈥濄€?
+          姝ｅ湪瀵光€渃mTC_6606a.dir\\Debug\\cmTC_6606a.tlog\\unsuccessfulbuild鈥濇墽琛?Touch 浠诲姟銆?
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /openmp /std:c++17 /Fo"cmTC_6606a.dir\\Debug\\\\" /Fd"cmTC_6606a.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-bf4uyi\\OpenMPTryFlag.cpp"
+          鐢ㄤ簬 x64 鐨?Microsoft (R) C/C++ 浼樺寲缂栬瘧鍣?19.44.35217 鐗?
+          鐗堟潈鎵€鏈?C) Microsoft Corporation銆備繚鐣欐墍鏈夋潈鍒┿€?
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /openmp /std:c++17 /Fo"cmTC_6606a.dir\\Debug\\\\" /Fd"cmTC_6606a.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-bf4uyi\\OpenMPTryFlag.cpp"
+          OpenMPTryFlag.cpp
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-bf4uyi\\Debug\\cmTC_6606a.exe" /INCREMENTAL /ILK:"cmTC_6606a.dir\\Debug\\cmTC_6606a.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-bf4uyi/Debug/cmTC_6606a.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-bf4uyi/Debug/cmTC_6606a.lib" /MACHINE:X64  /machine:x64 cmTC_6606a.dir\\Debug\\OpenMPTryFlag.obj
+          cmTC_6606a.vcxproj -> D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-bf4uyi\\Debug\\cmTC_6606a.exe
+        FinalizeBuildStatus:
+          姝ｅ湪鍒犻櫎鏂囦欢鈥渃mTC_6606a.dir\\Debug\\cmTC_6606a.tlog\\unsuccessfulbuild鈥濄€?
+          姝ｅ湪瀵光€渃mTC_6606a.dir\\Debug\\cmTC_6606a.tlog\\cmTC_6606a.lastbuildstate鈥濇墽琛?Touch 浠诲姟銆?
+        宸插畬鎴愮敓鎴愰」鐩€淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-bf4uyi\\cmTC_6606a.vcxproj鈥?榛樿鐩爣)鐨勬搷浣溿€?
+        
+        宸叉垚鍔熺敓鎴愩€?
+            0 涓鍛?
+            0 涓敊璇?
+        
+        宸茬敤鏃堕棿 00:00:00.87
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindOpenMP.cmake:492 (try_compile)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindOpenMP.cmake:632 (_OPENMP_GET_SPEC_DATE)"
+      - "src/CMakeLists.txt:8 (find_package)"
+    description: "Detecting C OpenMP version"
+    directories:
+      source: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-ba3p4n"
+      binary: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-ba3p4n"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+      CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "OpenMP_SPECTEST_C_"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-ba3p4n'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_8455c.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+        鐢熸垚鍚姩鏃堕棿涓?2026/12/2 15:45:48銆?
+        
+        鑺傜偣 1 涓婄殑椤圭洰鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-ba3p4n\\cmTC_8455c.vcxproj鈥?榛樿鐩爣)銆?
+        PrepareForBuild:
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_8455c.dir\\Debug\\鈥濄€?
+          宸插惎鐢ㄧ粨鏋勫寲杈撳嚭銆傜紪璇戝櫒璇婃柇鐨勬牸寮忚缃皢鍙嶆槧閿欒灞傛缁撴瀯銆傛湁鍏宠缁嗕俊鎭紝璇峰弬闃?https://aka.ms/cpp/structured-output銆?
+          姝ｅ湪鍒涘缓鐩綍鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-ba3p4n\\Debug\\鈥濄€?
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_8455c.dir\\Debug\\cmTC_8455c.tlog\\鈥濄€?
+        InitializeBuildStatus:
+          姝ｅ湪鍒涘缓鈥渃mTC_8455c.dir\\Debug\\cmTC_8455c.tlog\\unsuccessfulbuild鈥濓紝鍥犱负宸叉寚瀹氣€淎lwaysCreate鈥濄€?
+          姝ｅ湪瀵光€渃mTC_8455c.dir\\Debug\\cmTC_8455c.tlog\\unsuccessfulbuild鈥濇墽琛?Touch 浠诲姟銆?
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /openmp /Fo"cmTC_8455c.dir\\Debug\\\\" /Fd"cmTC_8455c.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-ba3p4n\\OpenMPCheckVersion.c"
+          鐢ㄤ簬 x64 鐨?Microsoft (R) C/C++ 浼樺寲缂栬瘧鍣?19.44.35217 鐗?
+          鐗堟潈鎵€鏈?C) Microsoft Corporation銆備繚鐣欐墍鏈夋潈鍒┿€?
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /openmp /Fo"cmTC_8455c.dir\\Debug\\\\" /Fd"cmTC_8455c.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-ba3p4n\\OpenMPCheckVersion.c"
+          OpenMPCheckVersion.c
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-ba3p4n\\Debug\\cmTC_8455c.exe" /INCREMENTAL /ILK:"cmTC_8455c.dir\\Debug\\cmTC_8455c.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-ba3p4n/Debug/cmTC_8455c.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-ba3p4n/Debug/cmTC_8455c.lib" /MACHINE:X64  /machine:x64 cmTC_8455c.dir\\Debug\\OpenMPCheckVersion.obj
+          cmTC_8455c.vcxproj -> D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-ba3p4n\\Debug\\cmTC_8455c.exe
+        FinalizeBuildStatus:
+          姝ｅ湪鍒犻櫎鏂囦欢鈥渃mTC_8455c.dir\\Debug\\cmTC_8455c.tlog\\unsuccessfulbuild鈥濄€?
+          姝ｅ湪瀵光€渃mTC_8455c.dir\\Debug\\cmTC_8455c.tlog\\cmTC_8455c.lastbuildstate鈥濇墽琛?Touch 浠诲姟銆?
+        宸插畬鎴愮敓鎴愰」鐩€淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-ba3p4n\\cmTC_8455c.vcxproj鈥?榛樿鐩爣)鐨勬搷浣溿€?
+        
+        宸叉垚鍔熺敓鎴愩€?
+            0 涓鍛?
+            0 涓敊璇?
+        
+        宸茬敤鏃堕棿 00:00:00.88
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindOpenMP.cmake:492 (try_compile)"
+      - "D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindOpenMP.cmake:632 (_OPENMP_GET_SPEC_DATE)"
+      - "src/CMakeLists.txt:8 (find_package)"
+    description: "Detecting CXX OpenMP version"
+    directories:
+      source: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-7vyjim"
+      binary: "D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-7vyjim"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /W3 /GR /EHsc"
+      CMAKE_CXX_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "OpenMP_SPECTEST_CXX_"
+      cached: true
+      stdout: |
+        Change Dir: 'D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-7vyjim'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_25243.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.23+b0019275e
+        鐢熸垚鍚姩鏃堕棿涓?2026/12/2 15:45:49銆?
+        
+        鑺傜偣 1 涓婄殑椤圭洰鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-7vyjim\\cmTC_25243.vcxproj鈥?榛樿鐩爣)銆?
+        PrepareForBuild:
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_25243.dir\\Debug\\鈥濄€?
+          宸插惎鐢ㄧ粨鏋勫寲杈撳嚭銆傜紪璇戝櫒璇婃柇鐨勬牸寮忚缃皢鍙嶆槧閿欒灞傛缁撴瀯銆傛湁鍏宠缁嗕俊鎭紝璇峰弬闃?https://aka.ms/cpp/structured-output銆?
+          姝ｅ湪鍒涘缓鐩綍鈥淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-7vyjim\\Debug\\鈥濄€?
+          姝ｅ湪鍒涘缓鐩綍鈥渃mTC_25243.dir\\Debug\\cmTC_25243.tlog\\鈥濄€?
+        InitializeBuildStatus:
+          姝ｅ湪鍒涘缓鈥渃mTC_25243.dir\\Debug\\cmTC_25243.tlog\\unsuccessfulbuild鈥濓紝鍥犱负宸叉寚瀹氣€淎lwaysCreate鈥濄€?
+          姝ｅ湪瀵光€渃mTC_25243.dir\\Debug\\cmTC_25243.tlog\\unsuccessfulbuild鈥濇墽琛?Touch 浠诲姟銆?
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /openmp /std:c++17 /Fo"cmTC_25243.dir\\Debug\\\\" /Fd"cmTC_25243.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-7vyjim\\OpenMPCheckVersion.cpp"
+          鐢ㄤ簬 x64 鐨?Microsoft (R) C/C++ 浼樺寲缂栬瘧鍣?19.44.35217 鐗?
+          鐗堟潈鎵€鏈?C) Microsoft Corporation銆備繚鐣欐墍鏈夋潈鍒┿€?
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /openmp /std:c++17 /Fo"cmTC_25243.dir\\Debug\\\\" /Fd"cmTC_25243.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-7vyjim\\OpenMPCheckVersion.cpp"
+          OpenMPCheckVersion.cpp
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-7vyjim\\Debug\\cmTC_25243.exe" /INCREMENTAL /ILK:"cmTC_25243.dir\\Debug\\cmTC_25243.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-7vyjim/Debug/cmTC_25243.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/CMakeScratch/TryCompile-7vyjim/Debug/cmTC_25243.lib" /MACHINE:X64  /machine:x64 cmTC_25243.dir\\Debug\\OpenMPCheckVersion.obj
+          cmTC_25243.vcxproj -> D:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-7vyjim\\Debug\\cmTC_25243.exe
+        FinalizeBuildStatus:
+          姝ｅ湪鍒犻櫎鏂囦欢鈥渃mTC_25243.dir\\Debug\\cmTC_25243.tlog\\unsuccessfulbuild鈥濄€?
+          姝ｅ湪瀵光€渃mTC_25243.dir\\Debug\\cmTC_25243.tlog\\cmTC_25243.lastbuildstate鈥濇墽琛?Touch 浠诲姟銆?
+        宸插畬鎴愮敓鎴愰」鐩€淒:\\tasks\\CT_Recon\\cbct_recon\\XrayPhysics-main\\win_build\\CMakeFiles\\CMakeScratch\\TryCompile-7vyjim\\cmTC_25243.vcxproj鈥?榛樿鐩爣)鐨勬搷浣溿€?
+        
+        宸叉垚鍔熺敓鎴愩€?
+            0 涓鍛?
+            0 涓敊璇?
+        
+        宸茬敤鏃堕棿 00:00:00.86
+        
+      exitCode: 0
+...

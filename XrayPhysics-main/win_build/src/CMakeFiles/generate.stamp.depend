@@ -1,0 +1,6 @@
+# CMake generation dependency list for this directory.
+D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/CMakeParseImplicitLinkInfo.cmake
+D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindOpenMP.cmake
+D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindPackageHandleStandardArgs.cmake
+D:/VSCode/cmake-4.1.0-rc1-windows-x86_64/share/cmake-4.1/Modules/FindPackageMessage.cmake
+D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/src/CMakeLists.txt

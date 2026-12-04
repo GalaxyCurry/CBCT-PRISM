@@ -1,0 +1,9 @@
+README.md
+setup.cfg
+setup.py
+src/xrayphysics.py
+src/xrayphysics.egg-info/PKG-INFO
+src/xrayphysics.egg-info/SOURCES.txt
+src/xrayphysics.egg-info/dependency_links.txt
+src/xrayphysics.egg-info/requires.txt
+src/xrayphysics.egg-info/top_level.txt

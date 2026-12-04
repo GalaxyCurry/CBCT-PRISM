@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/cmake_install.cmake",
+		"D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/src/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

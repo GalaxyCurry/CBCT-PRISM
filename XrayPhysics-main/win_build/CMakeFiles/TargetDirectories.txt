@@ -1,0 +1,7 @@
+D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/RUN_TESTS.dir
+D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/INSTALL.dir
+D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/ALL_BUILD.dir
+D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/CMakeFiles/ZERO_CHECK.dir
+D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/src/CMakeFiles/xrayphysics.dir
+D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/src/CMakeFiles/RUN_TESTS.dir
+D:/tasks/CT_Recon/cbct_recon/XrayPhysics-main/win_build/src/CMakeFiles/INSTALL.dir
