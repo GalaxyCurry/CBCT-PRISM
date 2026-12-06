@@ -92,11 +92,7 @@ bool applyDetectorModel(SpectralProjection* projection,
         if (error) { *error = "投影结果无效"; }
         return false;
     }
-    if (!(incidentPhotonsPerPixel > 0.0))
-    {
-        if (error) { *error = "每像素入射光子数必须大于 0"; }
-        return false;
-    }
+    
     if (options.crosstalkFraction < 0.0 || options.crosstalkFraction >= 0.5)
     {
         if (error) { *error = "串扰比例需在 [0, 0.5) 之间"; }
@@ -215,12 +211,7 @@ bool applyDetectorModelToDr(DrProjection* projection,
                             std::uint32_t seed,
                             std::string* error)
 {
-    if (projection == nullptr || !projection->isValid())
-    {
-        if (error) { *error = "投影结果无效"; }
-        return false;
-    }
-
+    
     SpectralProjection wrapper;
     wrapper.width = projection->width;
     wrapper.height = projection->height;

@@ -34,11 +34,6 @@ std::string toLower(std::string text)
 
 } // namespace
 
-const std::array<double, 9>& attenuationEnergiesKeV()
-{
-    return kEnergies;
-}
-
 const MaterialProperties& materialProperties(Material material)
 {
     for (const MaterialProperties& properties : kMaterials)
@@ -96,10 +91,8 @@ double linearAttenuationPerMm(Material material, double energyKeV)
     return massAttenuationCm2PerG(material, energyKeV) * properties.densityGcm3 * 0.1;
 }
 
-const char* materialName(Material material)
-{
-    return materialProperties(material).name;
-}
+
+
 
 bool parseMaterial(const std::string& text, Material* material)
 {

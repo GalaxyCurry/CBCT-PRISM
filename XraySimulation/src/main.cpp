@@ -1,7 +1,10 @@
+#include "AttenuationTable.h"
+#include "DetectorModel.h"
 #include "SimulationConfig.h"
 #include "SpectralProjector.h"
 #include "TiffStack.h"
 
+#include <algorithm>
 #include <cmath>
 #include <filesystem>
 #include <iomanip>
@@ -123,6 +126,54 @@ bool createOutputDirectories(const std::filesystem::path& base, std::string* err
     return true;
 }
 
+
+/// photonCounts（T·I0）与 effectiveMuPerMm（−ln(T)/L；单能无噪声时应恒等于 μ）。
+bool drToSpectral(const DrProjection& dr, const SimulationConfig& config, SpectralProjection* projection)
+{
+    if (projection == nullptr || !dr.isValid())
+    {
+        return false;
+    }
+
+    projection->width = dr.width;
+    projection->height = dr.height;
+    projection->lineIntegralMm = dr.lineIntegralMm;
+    projection->transmission = dr.transmission;
+    projection->maxLineIntegralMm = dr.maxLineIntegralMm;
+    projection->minTransmission = dr.minTransmission;
+    projection->meanEnergyKeV = config.monoEnergyKeV;
+
+    const std::size_t pixelCount = dr.transmission.size();
+    projection->photonCounts.resize(pixelCount);
+    projection->effectiveMuPerMm.assign(pixelCount, 0.0f);
+    const double incidentPhotons = config.incidentPhotonsPerPixel;
+    for (std::size_t index = 0; index < pixelCount; ++index)
+    {
+        const double transmission = static_cast<double>(dr.transmission[index]);
+        projection->photonCounts[index] = static_cast<std::uint32_t>(
+            std::lround(std::max(0.0, transmission * incidentPhotons)));
+        const double lengthMm = static_cast<double>(dr.lineIntegralMm[index]);
+        if (lengthMm > 1e-6 && transmission > 0.0)
+        {
+            projection->effectiveMuPerMm[index] =
+                static_cast<float>(-std::log(transmission) / lengthMm);
+        }
+    }
+    return projection->isValid();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 bool runSimulation(const std::filesystem::path& configPath)
 {
     std::string error;
@@ -147,11 +198,24 @@ bool runSimulation(const std::filesystem::path& configPath)
         return false;
     }
 
-    const XRaySpectrum spectrum = XRaySpectrum::generate(config.spectrum);
-    if (!spectrum.isValid())
+    const bool spectralMode = (config.projectionMode == ProjectionMode::Spectral);
+    const XRaySpectrum spectrum = spectralMode ? XRaySpectrum::generate(config.spectrum)
+                                               : XRaySpectrum{};
+    if (spectralMode && !spectrum.isValid())
     {
         std::cerr << "Spectrum generation failed, please check the Spectrum parameters\n";
         return false;
+    }
+
+    double monoAttenuationPerMm = 0.0;
+    if (!spectralMode)
+    {
+        monoAttenuationPerMm = linearAttenuationPerMm(config.material, config.monoEnergyKeV);
+        if (!(monoAttenuationPerMm > 0.0))
+        {
+            std::cerr << "Invalid monoenergetic attenuation, check Physics.material / monoEnergyKeV\n";
+            return false;
+        }
     }
 
     const std::filesystem::path transmissionPath = outputPath(config.outputBase, "_transmission");
@@ -179,7 +243,6 @@ bool runSimulation(const std::filesystem::path& configPath)
     }
 
     SpectralProjectionOptions options;
-    options.spectrum = config.spectrum;
     options.precomputedSpectrum = &spectrum;
     options.material = config.material;
     options.labeling = labeling.isValid() ? &labeling : nullptr;
@@ -188,16 +251,48 @@ bool runSimulation(const std::filesystem::path& configPath)
     options.seed = config.seed;
     options.detector = config.detector;
 
-    std::cout << "Voxel size: " << grid.dimensions[0] << " x " << grid.dimensions[1] << " x "
-              << grid.dimensions[2] << ", Spectrum bin count: " << spectrum.binCount()
-              << ", Average energy: " << std::fixed << std::setprecision(2)
-              << spectrum.meanEnergyKeV() << " keV\n";
+    if (spectralMode)
+    {
+        std::cout << "Voxel size: " << grid.dimensions[0] << " x " << grid.dimensions[1] << " x "
+                  << grid.dimensions[2] << ", Spectrum bin count: " << spectrum.binCount()
+                  << ", Average energy: " << std::fixed << std::setprecision(2)
+                  << spectrum.meanEnergyKeV() << " keV\n";
+    }
+    else
+    {
+        std::cout << "Voxel size: " << grid.dimensions[0] << " x " << grid.dimensions[1] << " x "
+                  << grid.dimensions[2] << ", Projection mode: monoenergetic, Energy: "
+                  << std::fixed << std::setprecision(2) << config.monoEnergyKeV
+                  << " keV, Linear attenuation: " << std::setprecision(5)
+                  << monoAttenuationPerMm << " /mm\n";
+    }
 
     for (int index = 0; index < config.viewCount; ++index)
     {
         ConeBeamView view = baseView;
         view.angleDeg = config.startAngleDeg + index * config.angleStepDeg;
-        SpectralProjection projection = projectConeBeamSpectral(grid, view, options, &error);
+
+        SpectralProjection projection;
+        if (spectralMode)
+        {
+            projection = projectConeBeamSpectral(grid, view, options, &error);
+        }
+        else
+        {
+            ProjectionParameters parameters;
+            parameters.attenuationPerMm = monoAttenuationPerMm;
+            DrProjection dr = projectConeBeam(grid, view, parameters, &error);
+            if (dr.isValid() && (config.enableNoise || config.detector.enabled))
+            {
+                if (!applyDetectorModelToDr(&dr, config.detector,
+                                            config.incidentPhotonsPerPixel,
+                                            config.enableNoise, config.seed, &error))
+                {
+                    dr = DrProjection{};
+                }
+            }
+            drToSpectral(dr, config, &projection);
+        }
 
         if (!projection.isValid())
         {
@@ -227,15 +322,17 @@ bool runSimulation(const std::filesystem::path& configPath)
         return false;
     }
 
-    std::cout << "Simulation complete, output files:\n  " << transmissionPath.string()
-              << "\n  " << effectiveMuPath.string()
-              << "\n  " << lineIntegralPath.string()
-              << "\n  " << photonCountPath.string() << '\n';
+    std::cout << "Simulation complete, output files:\n  " << transmissionPath.string()<< '\n';
     return true;
 }
 
 } // namespace
 } // namespace precisioncbct::simulation
+
+
+
+
+
 
 int main(int argc, char* argv[])
 {

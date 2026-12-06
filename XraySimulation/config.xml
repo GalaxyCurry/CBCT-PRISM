@@ -1,16 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <XraySimulation>
-  <Volume file="D:\tasks\CT_Recon\Walnut1\RC1.tif"
-          spacingXmm="1.0" spacingYmm="1.0" spacingZmm="1.0"
-          center="true"/>
-  <Geometry sourceAxisDistanceMm="500" sourceDetectorDistanceMm="1000"
-            pixelSizeMm="0.4" columns="512" rows="512"
-            startAngleDeg="0" angleStepDeg="1" viewCount="360"/>
-  <Spectrum tubeVoltageKvp="100" inherentFiltrationAlMm="2.5" binWidthKeV="1"/>
-  <Physics material="Water"/>
-  <Noise incidentPhotonsPerPixel="100000" poisson="true" seed="20261026"/>
-  <Detector scatterToPrimaryRatio="0" scatterBlurSigmaPixels="20"
-            psfSigmaPixels="0" crosstalkFraction="0"
-            electronicNoisePhotons="0"/>
-  <Output base="output/projections.tif"/>
+  <Volume>
+    <file>"D:\tasks\CT_Recon\Walnut1\RC1.tif"</file>
+    <spacingXmm>1.0</spacingXmm>
+    <spacingYmm>1.0</spacingYmm>
+    <spacingZmm>1.0</spacingZmm>
+    <center>true</center>
+  </Volume>
+  <Geometry>
+    <sourceAxisDistanceMm>500</sourceAxisDistanceMm>
+    <sourceDetectorDistanceMm>1000</sourceDetectorDistanceMm>
+    <pixelSizeMm>0.4</pixelSizeMm>
+    <columns>976</columns>
+    <rows>976</rows>
+    <startAngleDeg>0</startAngleDeg>
+    <angleStepDeg>0.48</angleStepDeg>
+    <viewCount>412</viewCount>
+  </Geometry>
+  <Spectrum>
+    <tubeVoltageKvp>110</tubeVoltageKvp>
+    <inherentFiltrationAlMm>2.5</inherentFiltrationAlMm>
+    <binWidthKeV>1</binWidthKeV>
+  </Spectrum>
+  <Physics>
+    <material>Water</material>
+    <mode>monoenergetic</mode>     <!-- spectral | monoenergetic -->
+    <monoEnergyKeV>110</monoEnergyKeV>  <!-- 仅单能模式使用 -->
+  </Physics>
+  <Noise>
+    <incidentPhotonsPerPixel>100000</incidentPhotonsPerPixel>
+    <poisson>true</poisson>
+    <seed>20261026</seed>
+  </Noise>
+  <Detector>
+    <enabled>true</enabled>
+    <scatterToPrimaryRatio>0</scatterToPrimaryRatio>
+    <scatterBlurSigmaPixels>20</scatterBlurSigmaPixels>
+    <psfSigmaPixels>0</psfSigmaPixels>
+    <crosstalkFraction>0</crosstalkFraction>
+    <electronicNoisePhotons>0</electronicNoisePhotons>
+  </Detector>
+  <Output>
+    <base>output/projections.tif</base>
+  </Output>
 </XraySimulation>

@@ -15,8 +15,7 @@ namespace precisioncbct::simulation {
 
 struct SpectralProjectionOptions
 {
-    SpectrumParameters spectrum;
-    /// 可复用的预生成能谱；为空时由投影函数按 spectrum 参数生成
+    /// 调用方预先生成好的能谱（**必填**）：投影函数只读取、不再自行生成。
     const XRaySpectrum* precomputedSpectrum = nullptr;
     /// 单材料模式使用的材料（labeling 为空时生效）
     Material material = Material::Water;
@@ -65,8 +64,5 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
                                            const ConeBeamView& view,
                                            const SpectralProjectionOptions& options,
                                            std::string* error);
-
-/// 把谱加权结果转成通用的 DrProjection（显示/导出复用同一套代码路径）
-DrProjection toDrProjection(const SpectralProjection& spectral);
 
 } // namespace precisioncbct::simulation

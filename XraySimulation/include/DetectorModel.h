@@ -9,9 +9,7 @@
 
 namespace precisioncbct::simulation {
 
-/// 探测器与散射的简化模型（Phase 3 第 3 步，纯 CPU）。
-///
-/// 参数含义与处理顺序见 DetectorModelOptions；本文件只负责实现。
+/// 探测器与散射的简化模型
 ///
 /// 在谱投影结果上叠加散射 / PSF / 串扰 / 电子学噪声。
 ///

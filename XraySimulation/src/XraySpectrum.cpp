@@ -27,8 +27,7 @@ XRaySpectrum XRaySpectrum::generate(const SpectrumParameters& parameters)
 
     // 从 10 keV 起积分：更低能量几乎全被滤过吸收，纳入只会增加计算量
     constexpr double kStartEnergyKeV = 10.0;
-    const int binCount = std::min(kMaxBins,
-                                  static_cast<int>(std::floor((maxEnergy - kStartEnergyKeV) / binWidth)));
+    const int binCount = std::min(kMaxBins, static_cast<int>(std::floor((maxEnergy - kStartEnergyKeV) / binWidth)));
     if (binCount <= 0)
     {
         return spectrum;

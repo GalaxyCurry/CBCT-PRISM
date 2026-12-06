@@ -1,6 +1,7 @@
 #include "SimulationConfig.h"
 #include "AttenuationTable.h"
 
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <fstream>
@@ -13,10 +14,19 @@
 namespace precisioncbct::simulation {
 namespace {
 
+std::string trim(std::string text)
+{
+    const auto notSpace = [](unsigned char ch) { return std::isspace(ch) == 0; };
+    text.erase(text.begin(), std::find_if(text.begin(), text.end(), notSpace));
+    text.erase(std::find_if(text.rbegin(), text.rend(), notSpace).base(), text.end());
+    return text;
+}
+
 struct XmlNode
 {
     std::string name;
     std::map<std::string, std::string> attributes;
+    std::string text;
     std::vector<XmlNode> children;
 };
 
@@ -114,7 +124,7 @@ private:
         }
         if (value.find('&') != std::string::npos)
         {
-            fail("XML 属性含不支持或未闭合的实体");
+            fail("XML 值含不支持或未闭合的实体");
         }
         return value;
     }
@@ -171,6 +181,10 @@ private:
         while (true)
         {
             skipWhitespace();
+            if (m_position >= m_text.size())
+            {
+                fail("XML 元素未闭合: " + node.name);
+            }
             if (startsWith("</"))
             {
                 m_position += 2;
@@ -182,6 +196,7 @@ private:
                     fail("XML 结束标签与开始标签不匹配");
                 }
                 ++m_position;
+                node.text = trim(std::move(node.text));
                 return node;
             }
             if (startsWith("<!--"))
@@ -189,19 +204,19 @@ private:
                 skipMisc();
                 continue;
             }
-            if (m_position < m_text.size() && m_text[m_position] == '<')
+            if (m_text[m_position] == '<')
             {
                 node.children.push_back(parseElement());
                 continue;
             }
-            if (m_position >= m_text.size())
+
+            // 文本节点：一直读到下一个 '<'，供 <file>D:\data\x.tif</file> 这类子元素取值
+            const std::size_t textStart = m_position;
+            while (m_position < m_text.size() && m_text[m_position] != '<')
             {
-                fail("XML 元素未闭合: " + node.name);
+                ++m_position;
             }
-            if (!std::isspace(static_cast<unsigned char>(m_text[m_position])))
-            {
-                fail("配置 XML 不支持文本节点");
-            }
+            node.text += decodeEntities(m_text.substr(textStart, m_position - textStart));
         }
     }
 
@@ -226,21 +241,52 @@ const XmlNode* findChild(const XmlNode& parent, const std::string& name)
     return result;
 }
 
-std::string requiredAttribute(const XmlNode& node, const std::string& name)
+/// 读取字段：优先取同名子元素的文本（新格式），回退到同名属性（旧格式）。
+/// 返回指向节点内部字符串的指针，找不到或值为空返回 nullptr。
+const std::string* fieldValuePtr(const XmlNode& parent, const std::string& name)
 {
-    const auto it = node.attributes.find(name);
-    if (it == node.attributes.end() || it->second.empty())
+    const XmlNode* child = findChild(parent, name);
+    if (child != nullptr && !child->text.empty())
     {
-        throw std::runtime_error("元素 <" + node.name + "> 缺少属性 " + name);
+        return &child->text;
     }
-    return it->second;
+    const auto it = parent.attributes.find(name);
+    if (it != parent.attributes.end() && !it->second.empty())
+    {
+        return &it->second;
+    }
+    return nullptr;
 }
 
-std::string attribute(const XmlNode& node, const std::string& name,
-                      const std::string& defaultValue)
+std::string requiredField(const XmlNode& parent, const std::string& name)
 {
-    const auto it = node.attributes.find(name);
-    return it == node.attributes.end() ? defaultValue : it->second;
+    const std::string* value = fieldValuePtr(parent, name);
+    if (value == nullptr)
+    {
+        throw std::runtime_error("元素 <" + parent.name + "> 缺少子元素 <" + name + ">");
+    }
+    return *value;
+}
+
+std::string fieldOr(const XmlNode& parent, const std::string& name,
+                    const std::string& defaultValue)
+{
+    const std::string* value = fieldValuePtr(parent, name);
+    return value == nullptr ? defaultValue : *value;
+}
+
+/// 去掉两端成对的引号（兼容从资源管理器"复制为路径"带引号的写法）
+std::string unquote(std::string value)
+{
+    if (value.size() >= 2)
+    {
+        const char quote = value.front();
+        if ((quote == '"' || quote == '\'') && value.back() == quote)
+        {
+            value = value.substr(1, value.size() - 2);
+        }
+    }
+    return value;
 }
 
 double parseDouble(const std::string& value, const std::string& name)
@@ -253,11 +299,11 @@ double parseDouble(const std::string& value, const std::string& name)
     }
     catch (const std::exception&)
     {
-        throw std::runtime_error("数值属性非法: " + name + "=" + value);
+        throw std::runtime_error("数值非法: " + name + "=" + value);
     }
     if (parsed != value.size() || !std::isfinite(result))
     {
-        throw std::runtime_error("数值属性非法: " + name + "=" + value);
+        throw std::runtime_error("数值非法: " + name + "=" + value);
     }
     return result;
 }
@@ -272,12 +318,12 @@ int parseInt(const std::string& value, const std::string& name)
     }
     catch (const std::exception&)
     {
-        throw std::runtime_error("整数属性非法: " + name + "=" + value);
+        throw std::runtime_error("整数值非法: " + name + "=" + value);
     }
     if (parsed != value.size() || result < std::numeric_limits<int>::min()
         || result > std::numeric_limits<int>::max())
     {
-        throw std::runtime_error("整数属性非法: " + name + "=" + value);
+        throw std::runtime_error("整数值非法: " + name + "=" + value);
     }
     return static_cast<int>(result);
 }
@@ -286,15 +332,15 @@ bool parseBool(const std::string& value, const std::string& name)
 {
     if (value == "true" || value == "1") { return true; }
     if (value == "false" || value == "0") { return false; }
-    throw std::runtime_error("布尔属性非法（使用 true/false）: " + name);
+    throw std::runtime_error("布尔值非法（使用 true/false）: " + name);
 }
 
-void readIntAttribute(const XmlNode& node, const char* name, int* value)
+void readIntField(const XmlNode& node, const std::string& name, int* value)
 {
-    const auto it = node.attributes.find(name);
-    if (it != node.attributes.end())
+    const std::string* text = fieldValuePtr(node, name);
+    if (text != nullptr)
     {
-        *value = parseInt(it->second, name);
+        *value = parseInt(*text, name);
     }
 }
 
@@ -355,23 +401,23 @@ bool loadSimulationConfig(const std::filesystem::path& path,
                 "配置必须包含 Volume、Geometry、Spectrum、Physics、Noise、Detector、Output");
         }
 
-        result.volumeFile = resolvePath(path, requiredAttribute(*volume, "file"));
+        result.volumeFile = resolvePath(path, unquote(requiredField(*volume, "file")));
         result.spacingMm = {
-            parseDouble(attribute(*volume, "spacingXmm", "1"), "spacingXmm"),
-            parseDouble(attribute(*volume, "spacingYmm", "1"), "spacingYmm"),
-            parseDouble(attribute(*volume, "spacingZmm", "1"), "spacingZmm")};
-        result.centerVolume = parseBool(attribute(*volume, "center", "true"), "center");
+            parseDouble(fieldOr(*volume, "spacingXmm", "1"), "spacingXmm"),
+            parseDouble(fieldOr(*volume, "spacingYmm", "1"), "spacingYmm"),
+            parseDouble(fieldOr(*volume, "spacingZmm", "1"), "spacingZmm")};
+        result.centerVolume = parseBool(fieldOr(*volume, "center", "true"), "center");
         const char* originNames[] = {"originXmm", "originYmm", "originZmm"};
         bool anyOrigin = false;
         bool allOrigins = true;
         for (int axis = 0; axis < 3; ++axis)
         {
-            const auto it = volume->attributes.find(originNames[axis]);
-            anyOrigin = anyOrigin || it != volume->attributes.end();
-            allOrigins = allOrigins && it != volume->attributes.end();
-            if (it != volume->attributes.end())
+            const std::string* origin = fieldValuePtr(*volume, originNames[axis]);
+            anyOrigin = anyOrigin || origin != nullptr;
+            allOrigins = allOrigins && origin != nullptr;
+            if (origin != nullptr)
             {
-                result.originMm[axis] = parseDouble(it->second, originNames[axis]);
+                result.originMm[axis] = parseDouble(*origin, originNames[axis]);
             }
         }
         if (anyOrigin && !allOrigins)
@@ -391,20 +437,20 @@ bool loadSimulationConfig(const std::filesystem::path& path,
         }
 
         result.geometry.sourceAxisDistanceMm =
-            parseDouble(attribute(*geometry, "sourceAxisDistanceMm", "500"),
+            parseDouble(fieldOr(*geometry, "sourceAxisDistanceMm", "500"),
                         "sourceAxisDistanceMm");
         result.geometry.sourceDetectorDistanceMm =
-            parseDouble(attribute(*geometry, "sourceDetectorDistanceMm", "1000"),
+            parseDouble(fieldOr(*geometry, "sourceDetectorDistanceMm", "1000"),
                         "sourceDetectorDistanceMm");
         result.geometry.pixelSizeMm =
-            parseDouble(attribute(*geometry, "pixelSizeMm", "0.4"), "pixelSizeMm");
-        readIntAttribute(*geometry, "columns", &result.geometry.columns);
-        readIntAttribute(*geometry, "rows", &result.geometry.rows);
+            parseDouble(fieldOr(*geometry, "pixelSizeMm", "0.4"), "pixelSizeMm");
+        readIntField(*geometry, "columns", &result.geometry.columns);
+        readIntField(*geometry, "rows", &result.geometry.rows);
         result.startAngleDeg =
-            parseDouble(attribute(*geometry, "startAngleDeg", "0"), "startAngleDeg");
+            parseDouble(fieldOr(*geometry, "startAngleDeg", "0"), "startAngleDeg");
         result.angleStepDeg =
-            parseDouble(attribute(*geometry, "angleStepDeg", "1"), "angleStepDeg");
-        readIntAttribute(*geometry, "viewCount", &result.viewCount);
+            parseDouble(fieldOr(*geometry, "angleStepDeg", "1"), "angleStepDeg");
+        readIntField(*geometry, "viewCount", &result.viewCount);
         if (!result.geometry.isValid() || result.angleStepDeg == 0.0
             || result.viewCount <= 0 || result.viewCount > 100000)
         {
@@ -412,21 +458,49 @@ bool loadSimulationConfig(const std::filesystem::path& path,
         }
 
         result.spectrum.tubeVoltageKvp =
-            parseDouble(attribute(*spectrum, "tubeVoltageKvp", "100"), "tubeVoltageKvp");
+            parseDouble(fieldOr(*spectrum, "tubeVoltageKvp", "100"), "tubeVoltageKvp");
         result.spectrum.inherentFiltrationAlMm =
-            parseDouble(attribute(*spectrum, "inherentFiltrationAlMm", "2.5"),
+            parseDouble(fieldOr(*spectrum, "inherentFiltrationAlMm", "2.5"),
                         "inherentFiltrationAlMm");
         result.spectrum.binWidthKeV =
-            parseDouble(attribute(*spectrum, "binWidthKeV", "1"), "binWidthKeV");
+            parseDouble(fieldOr(*spectrum, "binWidthKeV", "1"), "binWidthKeV");
         if (result.spectrum.tubeVoltageKvp <= 10.0 || result.spectrum.binWidthKeV <= 0.0
             || result.spectrum.inherentFiltrationAlMm < 0.0)
         {
             throw std::runtime_error("能谱参数非法");
         }
 
-        if (!parseMaterial(requiredAttribute(*physics, "material"), &result.material))
+        const std::string physicsMaterial = requiredField(*physics, "material");
+        if (!parseMaterial(physicsMaterial, &result.material))
         {
-            throw std::runtime_error("不支持的材料: " + physics->attributes.at("material"));
+            throw std::runtime_error("不支持的材料: " + physicsMaterial);
+        }
+
+        const std::string projectionMode = fieldOr(*physics, "mode", "spectral");
+        if (projectionMode == "spectral")
+        {
+            result.projectionMode = ProjectionMode::Spectral;
+        }
+        else if (projectionMode == "monoenergetic" || projectionMode == "mono")
+        {
+            result.projectionMode = ProjectionMode::Monoenergetic;
+        }
+        else
+        {
+            throw std::runtime_error("Physics.mode 只支持 spectral 或 monoenergetic");
+        }
+        if (const std::string* monoEnergy = fieldValuePtr(*physics, "monoEnergyKeV"))
+        {
+            result.monoEnergyKeV = parseDouble(*monoEnergy, "monoEnergyKeV");
+        }
+        else if (result.projectionMode == ProjectionMode::Monoenergetic)
+        {
+            throw std::runtime_error(
+                "Physics.mode=monoenergetic 时必须设置 <monoEnergyKeV>");
+        }
+        if (!(result.monoEnergyKeV >= 10.0 && result.monoEnergyKeV <= 1000.0))
+        {
+            throw std::runtime_error("Physics.monoEnergyKeV 必须在 10..1000 keV 之间");
         }
         if (materials != nullptr)
         {
@@ -437,13 +511,13 @@ bool loadSimulationConfig(const std::filesystem::path& path,
                     throw std::runtime_error("<Materials> 仅允许包含 <Material>");
                 }
                 const int intensityValue =
-                    parseInt(requiredAttribute(materialNode, "value"), "value");
+                    parseInt(requiredField(materialNode, "value"), "value");
                 if (intensityValue < 1 || intensityValue > 65535)
                 {
                     throw std::runtime_error("材料体素 value 必须在 1..65535 范围内");
                 }
                 Material mappedMaterial;
-                const std::string materialName = requiredAttribute(materialNode, "name");
+                const std::string materialName = requiredField(materialNode, "name");
                 if (!parseMaterial(materialName, &mappedMaterial))
                 {
                     throw std::runtime_error("不支持的材料: " + materialName);
@@ -470,29 +544,31 @@ bool loadSimulationConfig(const std::filesystem::path& path,
         }
 
         result.incidentPhotonsPerPixel =
-            parseDouble(attribute(*noise, "incidentPhotonsPerPixel", "100000"),
+            parseDouble(fieldOr(*noise, "incidentPhotonsPerPixel", "100000"),
                         "incidentPhotonsPerPixel");
-        result.enableNoise = parseBool(attribute(*noise, "poisson", "true"), "poisson");
-        const int seed = parseInt(attribute(*noise, "seed", "20261026"), "seed");
+        result.enableNoise = parseBool(fieldOr(*noise, "poisson", "true"), "poisson");
+        const int seed = parseInt(fieldOr(*noise, "seed", "20261026"), "seed");
         if (result.incidentPhotonsPerPixel <= 0.0 || seed < 0)
         {
             throw std::runtime_error("入射光子数必须大于 0，随机种子不能为负");
         }
         result.seed = static_cast<std::uint32_t>(seed);
 
+        result.detector.enabled =
+            parseBool(fieldOr(*detector, "enabled", "true"), "enabled");
         result.detector.scatterToPrimaryRatio =
-            parseDouble(attribute(*detector, "scatterToPrimaryRatio", "0"),
+            parseDouble(fieldOr(*detector, "scatterToPrimaryRatio", "0"),
                         "scatterToPrimaryRatio");
         result.detector.scatterBlurSigmaPixels =
-            parseDouble(attribute(*detector, "scatterBlurSigmaPixels", "20"),
+            parseDouble(fieldOr(*detector, "scatterBlurSigmaPixels", "20"),
                         "scatterBlurSigmaPixels");
         result.detector.detectorBlurSigmaPixels =
-            parseDouble(attribute(*detector, "psfSigmaPixels", "0"), "psfSigmaPixels");
+            parseDouble(fieldOr(*detector, "psfSigmaPixels", "0"), "psfSigmaPixels");
         result.detector.crosstalkFraction =
-            parseDouble(attribute(*detector, "crosstalkFraction", "0"),
+            parseDouble(fieldOr(*detector, "crosstalkFraction", "0"),
                         "crosstalkFraction");
         result.detector.electronicNoisePhotons =
-            parseDouble(attribute(*detector, "electronicNoisePhotons", "0"),
+            parseDouble(fieldOr(*detector, "electronicNoisePhotons", "0"),
                         "electronicNoisePhotons");
         if (result.detector.scatterToPrimaryRatio < 0.0
             || result.detector.scatterBlurSigmaPixels < 0.0
@@ -504,7 +580,7 @@ bool loadSimulationConfig(const std::filesystem::path& path,
             throw std::runtime_error("探测器/散射参数超出有效范围");
         }
 
-        result.outputBase = resolvePath(path, requiredAttribute(*output, "base"));
+        result.outputBase = resolvePath(path, unquote(requiredField(*output, "base")));
         *config = std::move(result);
         return true;
     }

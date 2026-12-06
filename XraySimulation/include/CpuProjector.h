@@ -11,8 +11,7 @@ namespace precisioncbct::simulation {
 
 struct ProjectionParameters
 {
-    /// 均匀线衰减系数（1/mm）。Phase 1 只区分“有物体/无物体”，
-    /// Phase 3 会换成能谱相关的 μ(E) 与多材料赋值。
+    /// 均匀线衰减系数（1/mm）。Phase 1 只区分“有物体/无物体”; Phase 3 会换成能谱相关的 μ(E) 与多材料赋值。
     double attenuationPerMm = 0.02;
     double incidentIntensity = 1.0;
 };
@@ -33,6 +32,19 @@ struct DrProjection
             && lineIntegralMm.size() == static_cast<size_t>(width) * static_cast<size_t>(height);
     }
 };
+
+
+/// CPU 版正向投影（Phase 1）。
+///
+/// 算法：对每个探测器像素构造一条从焦点到像素中心的射线，在体素索引空间做
+/// DDA 遍历（Amanatides & Woo），精确累加射线穿过“内部体素”的长度（mm），
+/// 再按 Beer-Lambert 定律 I = I0·exp(-μ·L) 得到 DR。
+DrProjection projectConeBeam(const VoxelGrid& grid,
+                             const ConeBeamView& view,
+                             const ProjectionParameters& parameters,
+                             std::string* error);
+
+
 
 /// 每条射线的「物体内路径长度」场，供谱加权投影复用（避免重复做 DDA）。
 struct PathLengthField
@@ -57,6 +69,9 @@ PathLengthField computePathLengths(const VoxelGrid& grid,
 /// 谱加权投影最多跟踪的材料层数（外壳 + 内核 + 预留）
 inline constexpr int kMaxTrackedMaterials = 4;
 
+
+
+
 /// 每条射线在各材料层内的路径长度（按标签 1..labelCount 分别累计，单位 mm）。
 struct MaterialPathLengthField
 {
@@ -80,15 +95,6 @@ MaterialPathLengthField computeMaterialPathLengths(const VoxelGrid& labeledGrid,
                                                    int maxLabels,
                                                    std::string* error);
 
-/// CPU 版正向投影（Phase 1）。
-///
-/// 算法：对每个探测器像素构造一条从焦点到像素中心的射线，在体素索引空间做
-/// DDA 遍历（Amanatides & Woo），精确累加射线穿过“内部体素”的长度（mm），
-/// 再按 Beer-Lambert 定律 I = I0·exp(-μ·L) 得到 DR。
-/// 复杂度 O(像素数 × 射线穿越的体素数)；Phase 2 加多线程，Phase 3 换成 CUDA 内核。
-DrProjection projectConeBeam(const VoxelGrid& grid,
-                             const ConeBeamView& view,
-                             const ProjectionParameters& parameters,
-                             std::string* error);
+
 
 } // namespace precisioncbct::simulation

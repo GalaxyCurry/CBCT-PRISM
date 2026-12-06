@@ -17,6 +17,13 @@ struct InputMaterial
     Material material = Material::Water;
 };
 
+/// 正向投影模式
+enum class ProjectionMode
+{
+    Spectral,      ///< 多能谱加权（含束硬化；支持多材料）
+    Monoenergetic, ///< 单能 μ 投影（projectConeBeam，最简基线）
+};
+
 struct SimulationConfig
 {
     std::filesystem::path volumeFile;
@@ -31,6 +38,8 @@ struct SimulationConfig
     int viewCount = 360;
 
     SpectrumParameters spectrum;
+    ProjectionMode projectionMode = ProjectionMode::Spectral;
+    double monoEnergyKeV = 60.0; ///< 单能模式使用的参考能量（keV）
     Material material = Material::Water;
     std::vector<InputMaterial> inputMaterials;
     double incidentPhotonsPerPixel = 1.0e5;

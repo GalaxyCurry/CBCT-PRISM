@@ -69,31 +69,16 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
 {
     SpectralProjection projection;
 
-    const XRaySpectrum generatedSpectrum =
-        options.precomputedSpectrum == nullptr ? XRaySpectrum::generate(options.spectrum)
-                                               : XRaySpectrum{};
-    const XRaySpectrum& spectrum = options.precomputedSpectrum != nullptr
-                                       ? *options.precomputedSpectrum
-                                       : generatedSpectrum;
-    if (!spectrum.isValid())
-    {
-        if (error) { *error = "能谱参数非法（管电压需大于 10 kV）"; }
-        return projection;
-    }
-    if (!(options.incidentPhotonsPerPixel > 0.0))
-    {
-        if (error) { *error = "每像素入射光子数必须大于 0"; }
-        return projection;
-    }
+    const XRaySpectrum& spectrum = *options.precomputedSpectrum;
+   
 
     const bool multiMaterial = (options.labeling != nullptr && options.labeling->isValid());
-    const std::vector<Material> materials = multiMaterial
-                                                ? options.labeling->materials
-                                                : std::vector<Material>{options.material};
+    const std::vector<Material> materials = multiMaterial ? options.labeling->materials : std::vector<Material>{options.material};
     const int labelCount = static_cast<int>(materials.size());
+
     if (labelCount < 1 || labelCount > kMaxTrackedMaterials)
     {
-        if (error) { *error = "材料层数超出支持范围（1..4）"; }
+        if (error) { *error = "The number of material layers is out of the supported range (1~4)"; }
         return projection;
     }
 
@@ -105,8 +90,7 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
 
     if (multiMaterial)
     {
-        const MaterialPathLengthField field =
-            computeMaterialPathLengths(grid, view, labelCount, error);
+        const MaterialPathLengthField field = computeMaterialPathLengths(grid, view, labelCount, error);
         if (!field.isValid())
         {
             return projection;
@@ -164,8 +148,7 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
         binMu[b] = {0.0, 0.0, 0.0, 0.0};
         for (int m = 0; m < labelCount; ++m)
         {
-            binMu[b][static_cast<size_t>(m)] = linearAttenuationPerMm(materials[static_cast<size_t>(m)],
-                                                                     bins[b].energyKeV);
+            binMu[b][static_cast<size_t>(m)] = linearAttenuationPerMm(materials[static_cast<size_t>(m)], bins[b].energyKeV);
         }
     }
 
@@ -199,9 +182,10 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
         }
     });
 
-    // 噪声：有探测器参数时整条链路（散射→PSF→Poisson→串扰→电子学噪声）由探测器模型负责；
-    // 否则退化为逐像素 Poisson（与 Phase 3 第 1 步的结果完全一致）。
-    if (options.detector.hasAnyEffect())
+
+    // 启用时整条链路（散射→PSF→Poisson→串扰→电子学噪声）交给探测器模型；
+    // 关闭时退化为逐像素 Poisson
+    if (options.detector.enabled)
     {
         if (!applyDetectorModel(&projection, options.detector, i0, options.enableNoise,
                                options.seed, error))
@@ -249,22 +233,6 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
                                          projection.transmission.end());
     projection.maxLineIntegralMm = (maxIt != projection.lineIntegralMm.end()) ? *maxIt : 0.0f;
     projection.minTransmission = (minTIt != projection.transmission.end()) ? *minTIt : 1.0f;
-    return projection;
-}
-
-DrProjection toDrProjection(const SpectralProjection& spectral)
-{
-    DrProjection projection;
-    if (!spectral.isValid())
-    {
-        return projection;
-    }
-    projection.width = spectral.width;
-    projection.height = spectral.height;
-    projection.lineIntegralMm = spectral.lineIntegralMm;
-    projection.transmission = spectral.transmission;
-    projection.maxLineIntegralMm = spectral.maxLineIntegralMm;
-    projection.minTransmission = spectral.minTransmission;
     return projection;
 }
 
