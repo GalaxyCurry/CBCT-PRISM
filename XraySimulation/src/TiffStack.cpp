@@ -6,7 +6,7 @@
 #include <limits>
 #include <sstream>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 namespace {
 
 constexpr std::uint64_t kMaxTiffOffset = std::numeric_limits<std::uint32_t>::max();
@@ -549,4 +549,4 @@ bool TiffStackWriter::finish(std::string* error)
     return true;
 }
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

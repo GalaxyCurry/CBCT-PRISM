@@ -9,7 +9,7 @@
 #include "DetectorModelParams.h"
 #include "XraySpectrum.h"
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 struct InputMaterial
 {
@@ -52,4 +52,4 @@ bool loadSimulationConfig(const std::filesystem::path& path,
                           SimulationConfig* config,
                           std::string* error);
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

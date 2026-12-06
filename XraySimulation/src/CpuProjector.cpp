@@ -5,7 +5,7 @@
 #include <limits>
 #include <thread>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 namespace {
 
 template <typename RowFn>
@@ -292,4 +292,4 @@ DrProjection projectConeBeam(const VoxelGrid& grid,
     return projection;
 }
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

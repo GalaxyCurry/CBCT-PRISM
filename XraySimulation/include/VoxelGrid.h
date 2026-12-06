@@ -6,7 +6,7 @@
 
 #include "MaterialTypes.h"
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 /// 规则体素网格。image 以 x 最快、随后 y、最后 z 的顺序存储材料标签；
 /// 0 表示空气，1..n 对应 MaterialLabeling::materials。
@@ -41,4 +41,4 @@ struct MaterialLabeling
     }
 };
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

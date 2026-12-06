@@ -2,7 +2,7 @@
 
 #include <array>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 /// 单个投影视角下的锥形束几何。
 ///
@@ -44,4 +44,4 @@ struct ConeBeamView
     }
 };
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

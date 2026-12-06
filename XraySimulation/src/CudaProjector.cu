@@ -9,7 +9,7 @@
 
 #include <cuda_runtime.h>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 namespace {
 
 /// Process-wide backend preference; Auto prefers GPU.
@@ -448,4 +448,4 @@ bool CudaPathLengthSolver::compute(const ConeBeamView& view, int materialLanes,
     return true;
 }
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

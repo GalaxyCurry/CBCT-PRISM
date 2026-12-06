@@ -6,7 +6,7 @@
 
 #include "MaterialTypes.h"
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 /// 常见材料的质量衰减系数 μ/ρ（cm²/g）。
 ///
@@ -35,4 +35,4 @@ double linearAttenuationPerMm(Material material, double energyKeV);
 /// 由字符串解析材料名（不区分大小写）；失败返回 false
 bool parseMaterial(const std::string& text, Material* material);
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

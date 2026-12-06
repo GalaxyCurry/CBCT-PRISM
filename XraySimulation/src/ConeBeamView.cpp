@@ -2,7 +2,7 @@
 
 #include <cmath>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 namespace {
 
 constexpr double kPi = 3.14159265358979323846;
@@ -59,4 +59,4 @@ std::array<double, 3> ConeBeamView::rayDirection(int column, int row) const
     return {dx / norm, dy / norm, dz / norm};
 }
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

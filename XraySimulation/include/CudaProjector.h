@@ -5,7 +5,7 @@
 
 #include "ConeBeamView.h"
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 /// 计算后端选择。
 enum class ComputeBackend
@@ -84,4 +84,4 @@ private:
     size_t m_outputCapacity = 0;
 };
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

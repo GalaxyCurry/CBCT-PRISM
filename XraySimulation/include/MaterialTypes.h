@@ -1,6 +1,6 @@
 #pragma once
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 /// 材料种类。
 
@@ -15,4 +15,4 @@ enum class Material
 
 inline constexpr int kMaterialCount = 5;
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

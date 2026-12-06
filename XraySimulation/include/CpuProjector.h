@@ -7,7 +7,7 @@
 #include "ConeBeamView.h"
 #include "VoxelGrid.h"
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 struct ProjectionParameters
 {
@@ -97,4 +97,4 @@ MaterialPathLengthField computeMaterialPathLengths(const VoxelGrid& labeledGrid,
 
 
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

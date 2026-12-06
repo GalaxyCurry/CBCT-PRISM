@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 namespace {
 
 std::filesystem::path outputPath(const std::filesystem::path& base,
@@ -327,7 +327,7 @@ bool runSimulation(const std::filesystem::path& configPath)
 }
 
 } // namespace
-} // namespace precisioncbct::simulation
+} // namespace simulation
 
 
 
@@ -358,5 +358,5 @@ int main(int argc, char* argv[])
         return 1;
     }
     std::cout << "Read config: " << configPath.string() << '\n';
-    return precisioncbct::simulation::runSimulation(configPath) ? 0 : 1;
+    return simulation::runSimulation(configPath) ? 0 : 1;
 }

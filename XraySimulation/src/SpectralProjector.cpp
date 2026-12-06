@@ -8,7 +8,7 @@
 #include <random>
 #include <thread>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 namespace {
 
 /// 以「种子 + 像素序号」构造确定性 RNG：结果与线程数/调度无关，便于回归测试。
@@ -236,4 +236,4 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
     return projection;
 }
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

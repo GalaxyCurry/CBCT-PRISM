@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 struct TiffVolume
 {
@@ -57,4 +57,4 @@ private:
     std::vector<PageInfo> m_pages;
 };
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

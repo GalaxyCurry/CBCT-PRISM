@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 namespace {
 
 constexpr double kMinBinWidthKeV = 0.35;
@@ -77,4 +77,4 @@ XRaySpectrum XRaySpectrum::generate(const SpectrumParameters& parameters)
     return spectrum;
 }
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

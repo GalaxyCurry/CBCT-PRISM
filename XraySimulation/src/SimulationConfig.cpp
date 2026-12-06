@@ -11,7 +11,7 @@
 #include <stdexcept>
 #include <utility>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 namespace {
 
 std::string trim(std::string text)
@@ -591,4 +591,4 @@ bool loadSimulationConfig(const std::filesystem::path& path,
     }
 }
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

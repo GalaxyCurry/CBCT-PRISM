@@ -3,7 +3,7 @@
 #include <cmath>
 #include <vector>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 /// 单个能量 bin 的光子权重
 struct SpectrumBin
@@ -67,4 +67,4 @@ private:
     double m_meanEnergyKeV = 0.0;
 };
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

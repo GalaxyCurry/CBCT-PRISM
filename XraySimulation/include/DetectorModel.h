@@ -7,7 +7,7 @@
 #include "DetectorModelParams.h"
 #include "SpectralProjector.h"
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 /// 探测器与散射的简化模型
 ///
@@ -15,7 +15,7 @@ namespace precisioncbct::simulation {
 ///
 /// 输入需为「无噪声」的谱投影（enableNoise=false 得到的期望光子数），
 /// 本函数会重写 transmission / photonCounts / effectiveMuPerMm / minTransmission。
-/// quantumNoise=true 时在第 3 步做 Poisson 抽样（种子决定可复现结果）。
+/// quantumNoise=true 时在第 3 步做 Poisson 抽样。
 bool applyDetectorModel(SpectralProjection* projection,
                         const DetectorModelOptions& options,
                         double incidentPhotonsPerPixel,
@@ -23,10 +23,9 @@ bool applyDetectorModel(SpectralProjection* projection,
                         std::uint32_t seed,
                         std::string* error);
 
-/// 对单一 μ（无谱）路径的 DrProjection 应用同一套探测器模型。
-///
-/// DrProjection 只保留透射率与线积分，没有谱信息，因此散射/PSF/串扰/电子学噪声
-/// 照常作用，只是不做能量加权。
+
+
+/// DrProjection 只保留透射率与线积分，没有谱信息，因此散射/PSF/串扰/电子学噪声照常作用，只是不做能量加权。
 bool applyDetectorModelToDr(DrProjection* projection,
                             const DetectorModelOptions& options,
                             double incidentPhotonsPerPixel,
@@ -34,4 +33,4 @@ bool applyDetectorModelToDr(DrProjection* projection,
                             std::uint32_t seed,
                             std::string* error);
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

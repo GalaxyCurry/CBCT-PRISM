@@ -11,7 +11,7 @@
 #include "VoxelGrid.h"
 #include "XraySpectrum.h"
 
-namespace precisioncbct::simulation {
+namespace simulation {
 
 struct SpectralProjectionOptions
 {
@@ -24,8 +24,6 @@ struct SpectralProjectionOptions
     double incidentPhotonsPerPixel = 1.0e5; ///< 每像素入射光子数（决定噪声水平）
     bool enableNoise = true;                ///< Poisson 量子噪声
     std::uint32_t seed = 20261026u;         ///< 噪声随机种子（保证可复现）
-    /// 探测器与散射模型；非零时由它统一做「散射 → PSF → Poisson → 串扰 → 电子学噪声」，
-    /// 此时 enableNoise 只表示是否在这一链路里做 Poisson 抽样（避免重复加噪）。
     DetectorModelOptions detector;
 };
 
@@ -65,4 +63,4 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
                                            const SpectralProjectionOptions& options,
                                            std::string* error);
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

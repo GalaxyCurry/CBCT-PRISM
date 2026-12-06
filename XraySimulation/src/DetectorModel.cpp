@@ -5,7 +5,7 @@
 #include <random>
 #include <vector>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 namespace {
 
 std::uint32_t mixSeed(std::uint32_t seed, std::size_t index)
@@ -230,4 +230,4 @@ bool applyDetectorModelToDr(DrProjection* projection,
     return true;
 }
 
-} // namespace precisioncbct::simulation
+} // namespace simulation

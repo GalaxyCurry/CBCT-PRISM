@@ -4,7 +4,7 @@
 #include <cctype>
 #include <cmath>
 
-namespace precisioncbct::simulation {
+namespace simulation {
 namespace {
 
 // 能量节点（keV）
@@ -108,4 +108,4 @@ bool parseMaterial(const std::string& text, Material* material)
     return false;
 }
 
-} // namespace precisioncbct::simulation
+} // namespace simulation
