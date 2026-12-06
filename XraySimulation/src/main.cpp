@@ -130,11 +130,7 @@ bool createOutputDirectories(const std::filesystem::path& base, std::string* err
 /// photonCounts（T·I0）与 effectiveMuPerMm（−ln(T)/L；单能无噪声时应恒等于 μ）。
 bool drToSpectral(const DrProjection& dr, const SimulationConfig& config, SpectralProjection* projection)
 {
-    if (projection == nullptr || !dr.isValid())
-    {
-        return false;
-    }
-
+    
     projection->width = dr.width;
     projection->height = dr.height;
     projection->lineIntegralMm = dr.lineIntegralMm;
@@ -147,16 +143,15 @@ bool drToSpectral(const DrProjection& dr, const SimulationConfig& config, Spectr
     projection->photonCounts.resize(pixelCount);
     projection->effectiveMuPerMm.assign(pixelCount, 0.0f);
     const double incidentPhotons = config.incidentPhotonsPerPixel;
+
     for (std::size_t index = 0; index < pixelCount; ++index)
     {
         const double transmission = static_cast<double>(dr.transmission[index]);
-        projection->photonCounts[index] = static_cast<std::uint32_t>(
-            std::lround(std::max(0.0, transmission * incidentPhotons)));
+        projection->photonCounts[index] = static_cast<std::uint32_t>(std::lround(std::max(0.0, transmission * incidentPhotons)));
         const double lengthMm = static_cast<double>(dr.lineIntegralMm[index]);
         if (lengthMm > 1e-6 && transmission > 0.0)
         {
-            projection->effectiveMuPerMm[index] =
-                static_cast<float>(-std::log(transmission) / lengthMm);
+            projection->effectiveMuPerMm[index] = static_cast<float>(-std::log(transmission) / lengthMm);
         }
     }
     return projection->isValid();
