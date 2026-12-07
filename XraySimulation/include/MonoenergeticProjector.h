@@ -24,6 +24,7 @@ struct MonoenergeticProjectionOptions
 {
     double attenuationPerMm = 0.02;         ///< 均匀线衰减系数（1/mm）
     double incidentIntensity = 1.0;         ///< 透射率缩放（通常保持 1）
+    ProjectionRoute route = ProjectionRoute::Segmentation; ///< 路线A(标签) / 路线B(逐体素μ)
     double incidentPhotonsPerPixel = 1.0e5; ///< 每像素入射光子数（决定噪声水平）
     bool enableNoise = true;                ///< Poisson 量子噪声
     std::uint32_t seed = 20261026u;         ///< 噪声随机种子（保证可复现）

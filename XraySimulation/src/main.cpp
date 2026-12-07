@@ -52,9 +52,30 @@ bool buildVoxelGrid(const TiffVolume& volume,
                 -0.5 * volume.dimensions[axis] * config.spacingMm[axis];
         }
     }
+    labeling->materials.clear();
+
+    // 路线B：直接使用逐体素衰减系数（灰度→μ），忽略材料标签
+    if (config.projectionRoute == ProjectionRoute::Attenuation)
+    {
+        grid->attenuationPerMm.resize(volume.voxels.size());
+        const double scale = config.attenuationScale;
+        const double cutoff = config.attenuationAirCutoff;
+        for (std::size_t i = 0; i < volume.voxels.size(); ++i)
+        {
+            const double value = static_cast<double>(volume.voxels[i]);
+            double mu = value * scale;
+            if (value < cutoff || mu < 0.0)
+            {
+                mu = 0.0;
+            }
+            grid->attenuationPerMm[i] = static_cast<float>(mu);
+        }
+        return true;
+    }
+
     grid->image.resize(volume.voxels.size(), 0);
 
-    // 路线A：按强度阈值把浮点衰减体直接分割成材料标签（config.xml 的 <Segmentation>）
+    // 路线A：按强度阈值把浮点衰减体直接分割成材料标签
     //   value >= boneLowerThreshold        -> 骨骼 label 2 (CorticalBone)
     //   airUpperThreshold <= value < bone   -> 水   label 1 (Water)
     //   value <  airUpperThreshold          -> 空气 label 0（背景，不参与衰减跟踪）
@@ -188,6 +209,7 @@ bool runSimulation(const std::filesystem::path& configPath)
         return false;
     }
 
+    std::vector<float>().swap(input.voxels); // 原始体数据已用完，释放以降低峰值内存
     const bool spectralMode = (config.projectionMode == ProjectionMode::Spectral);
     const XRaySpectrum spectrum = spectralMode ? XRaySpectrum::generate(config.spectrum)
                                                : XRaySpectrum{};
@@ -240,6 +262,7 @@ bool runSimulation(const std::filesystem::path& configPath)
     spectralOptions.enableNoise = config.enableNoise;
     spectralOptions.seed = config.seed;
     spectralOptions.detector = config.detector;
+    spectralOptions.route = config.projectionRoute;
 
     MonoenergeticProjectionOptions monoOptions;
     monoOptions.attenuationPerMm = monoAttenuationPerMm;
@@ -248,6 +271,7 @@ bool runSimulation(const std::filesystem::path& configPath)
     monoOptions.seed = config.seed;
     monoOptions.referenceEnergyKeV = config.monoEnergyKeV;
     monoOptions.detector = config.detector;
+    monoOptions.route = config.projectionRoute;
 
     if (spectralMode)
     {
@@ -322,9 +346,9 @@ bool runSimulation(const std::filesystem::path& configPath)
 
 int main(int argc, char* argv[])
 {
-    if (argc != 1)
+    if (argc > 2)
     {
-        std::cerr << "This program doesn't take command-line arguments; please edit the config.xml next to the executable.\n";
+        std::cerr << "This program takes at most one optional argument (a config.xml path).\n";
         return 2;
     }
 
@@ -336,11 +360,21 @@ int main(int argc, char* argv[])
         std::cerr << "Failed to determine the program's directory: " << pathError.message() << '\n';
         return 1;
     }
-    const std::filesystem::path configPath = executablePath.parent_path() / "config.xml";
+    std::filesystem::path configPath;
+#ifdef XRAY_CONFIG_PATH
+    configPath = std::filesystem::path(XRAY_CONFIG_PATH);
+    (void)executablePath; 
+#else
+    configPath = executablePath.parent_path() / ".." / "config.xml";
+#endif
+    if (argc > 1)
+    {
+        configPath = std::filesystem::path(argv[1]);
+    }
     if (!std::filesystem::is_regular_file(configPath, pathError) || pathError)
     {
         std::cerr << "Failed to find the configuration file: " << configPath.string() << '\n'
-                  << "Please ensure config.xml is in the same directory as the executable, or re-run CMake to copy the configuration file.\n";
+                  << "Default config path: XraySimulation/config.xml (or pass a path as argv[1]).\n";
         return 1;
     }
     std::cout << "Read config: " << configPath.string() << '\n';

@@ -16,12 +16,9 @@ add_executable(XraySimulation
     src/main.cpp
 )
 
-add_custom_command(TARGET XraySimulation POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "${CMAKE_CURRENT_SOURCE_DIR}/config.xml"
-        "$<TARGET_FILE_DIR:XraySimulation>/config.xml"
-    COMMENT "Copying config.xml beside XraySimulation"
-)
+
+target_compile_definitions(XraySimulation PRIVATE
+    XRAY_CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/config.xml")
 
 target_compile_features(XraySimulation PRIVATE cxx_std_17)
 target_include_directories(XraySimulation PRIVATE include)

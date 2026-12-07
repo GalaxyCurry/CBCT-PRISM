@@ -78,4 +78,26 @@ MaterialPathLengthField computeMaterialPathLengths(const VoxelGrid& labeledGrid,
 
 
 
+/// 逐体素衰减（路线B）沿射线的线积分结果。
+struct AttenuationIntegralField
+{
+    int width = 0;
+    int height = 0;
+    std::vector<float> muLineIntegralMm; ///< ∫μ ds（μ 单位 1/mm、ds 单位 mm → 无量纲光学深度）
+    std::vector<float> lengthMm;         ///< μ>0 区域的几何长度（mm），用于 μ_eff
+    ConeBeamView resolvedView;           ///< 已 update() 的几何副本
+
+    bool isValid() const
+    {
+        return width > 0 && height > 0
+            && muLineIntegralMm.size() == static_cast<size_t>(width) * static_cast<size_t>(height)
+            && lengthMm.size() == muLineIntegralMm.size();
+    }
+};
+
+/// 计算每条射线对「逐体素 μ」的线积分（路线B）；要求 grid.attenuationPerMm 已按体素填充。
+AttenuationIntegralField computeAttenuationIntegrals(const VoxelGrid& grid,
+                                                     const ConeBeamView& view,
+                                                     std::string* error);
+
 } // namespace simulation

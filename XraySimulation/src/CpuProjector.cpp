@@ -126,7 +126,7 @@ void traverseGrid(const VoxelGrid& grid,
 
         const size_t flat = (static_cast<size_t>(voxel[2]) * grid.dimensions[1] + voxel[1])
                             * grid.dimensions[0] + voxel[0];
-        addLength(grid.image[flat], tLeave - tCurrent);
+        addLength(flat, tLeave - tCurrent);
         tCurrent = tLeave;
         if (tLeave >= tExit)
         {
@@ -199,8 +199,8 @@ PathLengthField computePathLengths(const VoxelGrid& grid,
                 double totalLength = 0.0;
                 traverseGrid(grid, field.resolvedView.sourcePositionMm,
                              field.resolvedView.rayDirection(column, row),
-                             [&totalLength](std::uint8_t label, double lengthMm) {
-                                 if (label != 0)
+                             [&totalLength, &grid](std::size_t flat, double lengthMm) {
+                                 if (grid.image[flat] != 0)
                                  {
                                      totalLength += lengthMm;
                                  }
@@ -242,12 +242,63 @@ MaterialPathLengthField computeMaterialPathLengths(const VoxelGrid& grid,
                 auto& lengths = field.lengthsMm[index];
                 traverseGrid(grid, field.resolvedView.sourcePositionMm,
                              field.resolvedView.rayDirection(column, row),
-                             [&lengths, maxLabels](std::uint8_t label, double lengthMm) {
+                             [&lengths, maxLabels, &grid](std::size_t flat, double lengthMm) {
+                                 const std::uint8_t label = grid.image[flat];
                                  if (label > 0 && label <= maxLabels)
                                  {
                                      lengths[label - 1] += static_cast<float>(lengthMm);
                                  }
                              });
+            }
+        }
+    });
+    return field;
+}
+
+AttenuationIntegralField computeAttenuationIntegrals(const VoxelGrid& grid,
+                                                     const ConeBeamView& view,
+                                                     std::string* error)
+{
+    AttenuationIntegralField field;
+    const std::size_t voxelCount = static_cast<std::size_t>(grid.dimensions[0])
+                                   * static_cast<std::size_t>(grid.dimensions[1])
+                                   * static_cast<std::size_t>(grid.dimensions[2]);
+    if (grid.attenuationPerMm.size() != voxelCount)
+    {
+        if (error) { *error = "路线B需要逐体素衰减场（grid.attenuationPerMm 为空或尺寸不符）"; }
+        return field;
+    }
+    if (!resolveView(grid, view, &field.resolvedView, error))
+    {
+        return field;
+    }
+
+    field.width = field.resolvedView.columns;
+    field.height = field.resolvedView.rows;
+    const std::size_t pixelCount = static_cast<std::size_t>(field.width) * field.height;
+    field.muLineIntegralMm.assign(pixelCount, 0.0f);
+    field.lengthMm.assign(pixelCount, 0.0f);
+
+    parallelForRows(field.height, [&](int firstRow, int lastRow) {
+        for (int row = firstRow; row < lastRow; ++row)
+        {
+            for (int column = 0; column < field.width; ++column)
+            {
+                const std::size_t index = static_cast<std::size_t>(row) * field.width + column;
+                double muIntegral = 0.0;
+                double lengthMm = 0.0;
+                traverseGrid(grid, field.resolvedView.sourcePositionMm,
+                             field.resolvedView.rayDirection(column, row),
+                             [&muIntegral, &lengthMm, &grid](std::size_t flat, double segmentMm) {
+                                 const float mu = grid.attenuationPerMm[flat];
+                                 if (mu > 0.0f)
+                                 {
+                                     muIntegral += static_cast<double>(mu) * segmentMm;
+                                     lengthMm += segmentMm;
+                                 }
+                             });
+                field.muLineIntegralMm[index] = static_cast<float>(muIntegral);
+                field.lengthMm[index] = static_cast<float>(lengthMm);
             }
         }
     });

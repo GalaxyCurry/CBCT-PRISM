@@ -1,5 +1,7 @@
 #include "SpectralProjector.h"
 
+#include "AttenuationTable.h"
+#include "CpuProjector.h"
 #include "DetectorModel.h"
 #include "DeterministicRandom.h"
 
@@ -56,121 +58,171 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
                                            std::string* error)
 {
     SpectralProjection projection;
-
     const XRaySpectrum& spectrum = *options.precomputedSpectrum;
-   
+    const auto& bins = spectrum.bins();
+    const double i0 = options.incidentPhotonsPerPixel;
+    projection.meanEnergyKeV = spectrum.meanEnergyKeV();
 
-    const bool multiMaterial = (options.labeling != nullptr && options.labeling->isValid());
-    const std::vector<Material> materials = multiMaterial ? options.labeling->materials : std::vector<Material>{options.material};
-    const int labelCount = static_cast<int>(materials.size());
+    std::vector<float> lineLengthMm;
 
-    if (labelCount < 1 || labelCount > kMaxTrackedMaterials)
+    if (options.route == ProjectionRoute::Attenuation)
     {
-        if (error) { *error = "The number of material layers is out of the supported range (1~4)"; }
-        return projection;
-    }
-
-    // 先取各材料层内的路径长度
-    std::vector<float> totalLengths;
-    std::vector<std::array<float, kMaxTrackedMaterials>> materialLengths;
-    int width = 0;
-    int height = 0;
-
-    if (multiMaterial)
-    {
-        const MaterialPathLengthField field = computeMaterialPathLengths(grid, view, labelCount, error);
+        // ===== 路线B：逐体素 μ 线积分 + 材料能量依赖缩放 =====
+        const AttenuationIntegralField field = computeAttenuationIntegrals(grid, view, error);
         if (!field.isValid())
         {
             return projection;
         }
-        width = field.width;
-        height = field.height;
-        materialLengths = field.lengthsMm;
 
-        totalLengths.assign(materialLengths.size(), 0.0f);
-        for (size_t i = 0; i < materialLengths.size(); ++i)
+        projection.width = field.width;
+        projection.height = field.height;
+        lineLengthMm = field.lengthMm;
+
+        const std::size_t pixelCount = field.muLineIntegralMm.size();
+        projection.lineIntegralMm = field.lengthMm;
+        projection.transmission.assign(pixelCount, 1.0f);
+        projection.photonCounts.assign(pixelCount, 0u);
+        projection.effectiveMuPerMm.assign(pixelCount, 0.0f);
+
+        const double referenceEnergyKeV = spectrum.meanEnergyKeV();
+        const double muRefMaterial = linearAttenuationPerMm(options.material, referenceEnergyKeV);
+        if (!(muRefMaterial > 0.0))
         {
-            float sum = 0.0f;
-            for (int m = 0; m < labelCount; ++m)
-            {
-                sum += materialLengths[i][static_cast<size_t>(m)];
-            }
-            totalLengths[i] = sum;
+            if (error) { *error = "路线B：参考能量下材料衰减系数必须 > 0"; }
+            return SpectralProjection{};
         }
+        std::vector<double> binScale(bins.size(), 1.0);
+        for (std::size_t b = 0; b < bins.size(); ++b)
+        {
+            binScale[b] = linearAttenuationPerMm(options.material, bins[b].energyKeV) / muRefMaterial;
+        }
+
+        parallelRows(projection.height, [&](int firstRow, int lastRow) {
+            for (int row = firstRow; row < lastRow; ++row)
+            {
+                for (int column = 0; column < projection.width; ++column)
+                {
+                    const std::size_t index = static_cast<std::size_t>(row) * projection.width + column;
+                    const double muIntegral = static_cast<double>(field.muLineIntegralMm[index]);
+                    double weighted = 0.0;
+                    for (std::size_t b = 0; b < bins.size(); ++b)
+                    {
+                        weighted += bins[b].weight * std::exp(-muIntegral * binScale[b]);
+                    }
+                    projection.transmission[index] = static_cast<float>(weighted);
+                    projection.photonCounts[index] = static_cast<std::uint32_t>(std::lround(i0 * weighted));
+                }
+            }
+        });
     }
     else
     {
-        const PathLengthField field = computePathLengths(grid, view, error);
-        if (!field.isValid())
+        // ===== 路线A：材料标签 + 各材料 μ(E) + 各材料路径长度 =====
+        const bool multiMaterial = (options.labeling != nullptr && options.labeling->isValid());
+        const std::vector<Material> materials = multiMaterial ? options.labeling->materials
+                                                              : std::vector<Material>{options.material};
+        const int labelCount = static_cast<int>(materials.size());
+        if (labelCount < 1 || labelCount > kMaxTrackedMaterials)
         {
+            if (error) { *error = "材料层数超出支持范围（1..4）"; }
             return projection;
         }
-        width = field.width;
-        height = field.height;
-        totalLengths = field.lengthsMm;
-        materialLengths.assign(totalLengths.size(),
-                               std::array<float, kMaxTrackedMaterials>{0.0f, 0.0f, 0.0f, 0.0f});
-        for (size_t i = 0; i < totalLengths.size(); ++i)
+
+        std::vector<float> totalLengths;
+        std::vector<std::array<float, kMaxTrackedMaterials>> materialLengths;
+        int width = 0;
+        int height = 0;
+
+        if (multiMaterial)
         {
-            materialLengths[i][0] = totalLengths[i];
-        }
-    }
-
-    projection.width = width;
-    projection.height = height;
-    projection.meanEnergyKeV = spectrum.meanEnergyKeV();
-
-    const size_t pixelCount = totalLengths.size();
-    projection.lineIntegralMm = totalLengths;
-    projection.transmission.assign(pixelCount, 1.0f);
-    projection.photonCounts.assign(pixelCount, 0u);
-    projection.effectiveMuPerMm.assign(pixelCount, 0.0f);
-
-    const auto& bins = spectrum.bins();
-    const double i0 = options.incidentPhotonsPerPixel;
-
-    // 每个能量 bin 下各材料的 μ(E)：只在开始时算一次
-    std::vector<std::array<double, kMaxTrackedMaterials>> binMu(bins.size());
-    for (size_t b = 0; b < bins.size(); ++b)
-    {
-        binMu[b] = {0.0, 0.0, 0.0, 0.0};
-        for (int m = 0; m < labelCount; ++m)
-        {
-            binMu[b][static_cast<size_t>(m)] = linearAttenuationPerMm(materials[static_cast<size_t>(m)], bins[b].energyKeV);
-        }
-    }
-
-    parallelRows(height, [&](int firstRow, int lastRow) {
-        for (int row = firstRow; row < lastRow; ++row)
-        {
-            for (int column = 0; column < width; ++column)
+            const MaterialPathLengthField field = computeMaterialPathLengths(grid, view, labelCount, error);
+            if (!field.isValid())
             {
-                const size_t index = static_cast<size_t>(row) * width + column;
-                const auto& lengths = materialLengths[index];
-
-                double weighted = 0.0;
-                for (size_t b = 0; b < bins.size(); ++b)
+                return projection;
+            }
+            width = field.width;
+            height = field.height;
+            materialLengths = field.lengthsMm;
+            totalLengths.assign(materialLengths.size(), 0.0f);
+            for (std::size_t i = 0; i < materialLengths.size(); ++i)
+            {
+                float sum = 0.0f;
+                for (int m = 0; m < labelCount; ++m)
                 {
-                    double opticalDepth = 0.0;
-                    for (int m = 0; m < labelCount; ++m)
-                    {
-                        opticalDepth += binMu[b][static_cast<size_t>(m)]
-                                        * lengths[static_cast<size_t>(m)];
-                    }
-                    weighted += bins[b].weight * std::exp(-opticalDepth);
+                    sum += materialLengths[i][static_cast<std::size_t>(m)];
                 }
-
-                const double expectedPhotons = i0 * weighted;
-                // 这里只写「期望值」；噪声（以及可选的探测器模型）在循环外统一处理，因为散射/PSF/串扰都需要整幅图像的邻域信息。
-                projection.transmission[index] = static_cast<float>(weighted);
-                projection.photonCounts[index] = static_cast<std::uint32_t>(std::lround(expectedPhotons));
+                totalLengths[i] = sum;
             }
         }
-    });
+        else
+        {
+            const PathLengthField field = computePathLengths(grid, view, error);
+            if (!field.isValid())
+            {
+                return projection;
+            }
+            width = field.width;
+            height = field.height;
+            totalLengths = field.lengthsMm;
+            materialLengths.assign(totalLengths.size(),
+                                   std::array<float, kMaxTrackedMaterials>{0.0f, 0.0f, 0.0f, 0.0f});
+            for (std::size_t i = 0; i < totalLengths.size(); ++i)
+            {
+                materialLengths[i][0] = totalLengths[i];
+            }
+        }
 
+        projection.width = width;
+        projection.height = height;
+        lineLengthMm = totalLengths;
+        const std::size_t pixelCount = totalLengths.size();
+        projection.lineIntegralMm = totalLengths;
+        projection.transmission.assign(pixelCount, 1.0f);
+        projection.photonCounts.assign(pixelCount, 0u);
+        projection.effectiveMuPerMm.assign(pixelCount, 0.0f);
 
-    // 启用时整条链路（散射→PSF→Poisson→串扰→电子学噪声）交给探测器模型；
-    // 关闭时退化为逐像素 Poisson
+        std::vector<std::array<double, kMaxTrackedMaterials>> binMu(bins.size());
+        for (std::size_t b = 0; b < bins.size(); ++b)
+        {
+            binMu[b] = {0.0, 0.0, 0.0, 0.0};
+            for (int m = 0; m < labelCount; ++m)
+            {
+                binMu[b][static_cast<std::size_t>(m)] =
+                    linearAttenuationPerMm(materials[static_cast<std::size_t>(m)], bins[b].energyKeV);
+            }
+        }
+
+        parallelRows(height, [&](int firstRow, int lastRow) {
+            for (int row = firstRow; row < lastRow; ++row)
+            {
+                for (int column = 0; column < width; ++column)
+                {
+                    const std::size_t index = static_cast<std::size_t>(row) * width + column;
+                    const auto& lengths = materialLengths[index];
+                    double weighted = 0.0;
+                    for (std::size_t b = 0; b < bins.size(); ++b)
+                    {
+                        double opticalDepth = 0.0;
+                        for (int m = 0; m < labelCount; ++m)
+                        {
+                            opticalDepth += binMu[b][static_cast<std::size_t>(m)]
+                                            * lengths[static_cast<std::size_t>(m)];
+                        }
+                        weighted += bins[b].weight * std::exp(-opticalDepth);
+                    }
+                    projection.transmission[index] = static_cast<float>(weighted);
+                    projection.photonCounts[index] = static_cast<std::uint32_t>(std::lround(i0 * weighted));
+                }
+            }
+        });
+    }
+
+    if (projection.transmission.empty())
+    {
+        return projection;
+    }
+
+    // ===== 共享尾部：探测器模型 / Poisson 噪声 =====
     if (options.detector.enabled)
     {
         if (!applyDetectorModel(&projection, options.detector, i0, options.enableNoise,
@@ -181,17 +233,16 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
     }
     else if (options.enableNoise)
     {
-        parallelRows(height, [&](int firstRow, int lastRow) {
+        parallelRows(projection.height, [&](int firstRow, int lastRow) {
             for (int row = firstRow; row < lastRow; ++row)
             {
-                for (int column = 0; column < width; ++column)
+                for (int column = 0; column < projection.width; ++column)
                 {
-                    const size_t index = static_cast<size_t>(row) * width + column;
+                    const std::size_t index = static_cast<std::size_t>(row) * projection.width + column;
                     const double expectedPhotons = static_cast<double>(projection.transmission[index]) * i0;
                     std::mt19937 generator(mixSeed(options.seed, index));
                     std::poisson_distribution<std::uint32_t> poisson(std::max(0.0, expectedPhotons));
                     const double measuredPhotons = static_cast<double>(poisson(generator));
-
                     projection.photonCounts[index] = static_cast<std::uint32_t>(std::lround(measuredPhotons));
                     projection.transmission[index] = static_cast<float>(measuredPhotons / i0);
                 }
@@ -199,14 +250,15 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
         });
     }
 
-    // 等效 μ_eff（束硬化指标）与统计量
-    for (size_t index = 0; index < pixelCount; ++index)
+    // ===== 等效 μ_eff（束硬化指标）与统计量 =====
+    for (std::size_t index = 0; index < projection.transmission.size(); ++index)
     {
-        const double lengthMm = totalLengths[index];
+        const double lengthMm = (index < lineLengthMm.size()) ? static_cast<double>(lineLengthMm[index]) : 0.0;
         const double measuredPhotons = static_cast<double>(projection.transmission[index]) * i0;
         if (lengthMm > 1e-6)
         {
-            projection.effectiveMuPerMm[index] = static_cast<float>(-std::log(std::max(measuredPhotons, 1e-9) / i0) / lengthMm);
+            projection.effectiveMuPerMm[index] =
+                static_cast<float>(-std::log(std::max(measuredPhotons, 1e-9) / i0) / lengthMm);
         }
     }
 

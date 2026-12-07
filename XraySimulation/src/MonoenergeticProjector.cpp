@@ -114,10 +114,36 @@ SpectralProjection projectConeBeamMonoenergetic(const VoxelGrid& grid,
     parameters.attenuationPerMm = options.attenuationPerMm;
     parameters.incidentIntensity = options.incidentIntensity;
 
-    DrProjection dr = projectConeBeam(grid, view, parameters, error);
-    if (!dr.isValid())
+    DrProjection dr;
+    if (options.route == ProjectionRoute::Attenuation)
     {
-        return projection;
+        // 路线B：transmission = exp(-∫ μ ds)
+        const AttenuationIntegralField field = computeAttenuationIntegrals(grid, view, error);
+        if (!field.isValid())
+        {
+            return projection;
+        }
+        dr.width = field.width;
+        dr.height = field.height;
+        dr.lineIntegralMm = field.lengthMm;
+        dr.transmission.resize(field.muLineIntegralMm.size());
+        for (std::size_t i = 0; i < field.muLineIntegralMm.size(); ++i)
+        {
+            dr.transmission[i] =
+                static_cast<float>(std::exp(-static_cast<double>(field.muLineIntegralMm[i])));
+        }
+        const auto maxIt = std::max_element(dr.lineIntegralMm.begin(), dr.lineIntegralMm.end());
+        const auto minIt = std::min_element(dr.transmission.begin(), dr.transmission.end());
+        dr.maxLineIntegralMm = (maxIt != dr.lineIntegralMm.end()) ? *maxIt : 0.0f;
+        dr.minTransmission = (minIt != dr.transmission.end()) ? *minIt : 1.0f;
+    }
+    else
+    {
+        dr = projectConeBeam(grid, view, parameters, error);
+        if (!dr.isValid())
+        {
+            return projection;
+        }
     }
 
     //   enabled  → 探测器链：散射 → PSF → Poisson（可选）→ 串扰 → 电子学噪声

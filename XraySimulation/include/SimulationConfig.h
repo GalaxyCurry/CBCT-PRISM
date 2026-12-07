@@ -46,6 +46,9 @@ struct SimulationConfig
     bool segmentationEnabled = false;
     double airUpperThreshold = 0.01;   ///< value < 该值 → 空气(label 0)
     double boneLowerThreshold = 0.05;  ///< value >= 该值 → 骨骼(label 2)，其余 → 水(label 1)
+    ProjectionRoute projectionRoute = ProjectionRoute::Segmentation; ///< 路线A(标签) / 路线B(逐体素μ)
+    double attenuationScale = 1.0;      ///< 路线B：μ = 灰度值 × scale（1/mm）
+    double attenuationAirCutoff = 0.0;  ///< 路线B：灰度值 < 该值 → μ=0（去空气噪声），默认 0=不启用
     double incidentPhotonsPerPixel = 1.0e5;
     bool enableNoise = true;
     std::uint32_t seed = 20261026u;

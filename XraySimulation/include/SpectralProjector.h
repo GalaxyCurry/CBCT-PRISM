@@ -21,6 +21,7 @@ struct SpectralProjectionOptions
     Material material = Material::Water;
     /// 多材料模式：grid.image 中 1..n 标签对应的材料顺序
     const MaterialLabeling* labeling = nullptr;
+    ProjectionRoute route = ProjectionRoute::Segmentation; ///< 路线A(标签) / 路线B(逐体素μ)
     double incidentPhotonsPerPixel = 1.0e5; ///< 每像素入射光子数（决定噪声水平）
     bool enableNoise = true;                ///< Poisson 量子噪声
     std::uint32_t seed = 20261026u;         ///< 噪声随机种子（保证可复现）

@@ -489,6 +489,27 @@ bool loadSimulationConfig(const std::filesystem::path& path,
         {
             throw std::runtime_error("Physics.mode 只支持 spectral 或 monoenergetic");
         }
+        const std::string routeText = fieldOr(*physics, "projectionRoute", "segmentation");
+        if (routeText == "segmentation" || routeText == "a" || routeText == "A")
+        {
+            result.projectionRoute = ProjectionRoute::Segmentation;
+        }
+        else if (routeText == "attenuation" || routeText == "b" || routeText == "B")
+        {
+            result.projectionRoute = ProjectionRoute::Attenuation;
+        }
+        else
+        {
+            throw std::runtime_error("Physics.projectionRoute 只支持 segmentation(A) 或 attenuation(B)");
+        }
+        result.attenuationScale =
+            parseDouble(fieldOr(*physics, "attenuationScale", "1"), "attenuationScale");
+        result.attenuationAirCutoff =
+            parseDouble(fieldOr(*physics, "attenuationAirCutoff", "0"), "attenuationAirCutoff");
+        if (result.attenuationScale <= 0.0 || result.attenuationAirCutoff < 0.0)
+        {
+            throw std::runtime_error("attenuationScale 必须 > 0，attenuationAirCutoff 不能为负");
+        }
         if (const std::string* monoEnergy = fieldValuePtr(*physics, "monoEnergyKeV"))
         {
             result.monoEnergyKeV = parseDouble(*monoEnergy, "monoEnergyKeV");
@@ -546,7 +567,7 @@ bool loadSimulationConfig(const std::filesystem::path& path,
         const XmlNode* segmentation = findChild(root, "Segmentation");
         if (segmentation != nullptr)
         {
-            result.segmentationEnabled = true;
+            result.segmentationEnabled = parseBool(fieldOr(*segmentation, "enabled", "true"), "enabled");
             result.airUpperThreshold =
                 parseDouble(fieldOr(*segmentation, "airUpperThreshold", "0.01"),
                             "airUpperThreshold");
