@@ -13,14 +13,14 @@
     <boneLowerThreshold>0.05</boneLowerThreshold>
   </Segmentation>
   <Geometry>
-    <sourceAxisDistanceMm>700</sourceAxisDistanceMm>
+    <sourceAxisDistanceMm>500</sourceAxisDistanceMm>
     <sourceDetectorDistanceMm>1000</sourceDetectorDistanceMm>
     <pixelSizeMm>0.4</pixelSizeMm>
     <columns>976</columns>
     <rows>976</rows>
     <startAngleDeg>0</startAngleDeg>
     <angleStepDeg>0.48</angleStepDeg>
-    <viewCount>412</viewCount>
+    <viewCount>10</viewCount>
   </Geometry>
   <Spectrum>
     <tubeVoltageKvp>110</tubeVoltageKvp>
@@ -31,22 +31,22 @@
     <material>Water</material>
     <mode>spectral</mode>     <!-- spectral | monoenergetic -->
     <monoEnergyKeV>110</monoEnergyKeV>  <!-- 仅单能模式使用 -->
-    <projectionRoute>attenuation</projectionRoute>     <!-- attenuation | segmentation -->
+    <projectionRoute>segmentation</projectionRoute>     <!-- attenuation | segmentation -->
     <attenuationScale>1.0</attenuationScale>
     <attenuationAirCutoff>0.012</attenuationAirCutoff>
   </Physics>
   <Noise>
     <incidentPhotonsPerPixel>100000</incidentPhotonsPerPixel>
     <poisson>false</poisson>
-    <seed>20261026</seed>
+    <seed>20261207</seed>
   </Noise>
   <Detector>
     <enabled>false</enabled>
     <scatterToPrimaryRatio>0.5</scatterToPrimaryRatio>
     <scatterBlurSigmaPixels>20</scatterBlurSigmaPixels>
-    <psfSigmaPixels>1.5</psfSigmaPixels>
+    <psfSigmaPixels>10</psfSigmaPixels>
     <crosstalkFraction>0.3</crosstalkFraction>
-    <electronicNoisePhotons>2</electronicNoisePhotons>
+    <electronicNoisePhotons>50</electronicNoisePhotons>
   </Detector>
   <Output>
     <base>output/projections.tif</base>
