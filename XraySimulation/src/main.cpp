@@ -54,6 +54,35 @@ bool buildVoxelGrid(const TiffVolume& volume,
     }
     grid->image.resize(volume.voxels.size(), 0);
 
+    // 路线A：按强度阈值把浮点衰减体直接分割成材料标签（config.xml 的 <Segmentation>）
+    //   value >= boneLowerThreshold        -> 骨骼 label 2 (CorticalBone)
+    //   airUpperThreshold <= value < bone   -> 水   label 1 (Water)
+    //   value <  airUpperThreshold          -> 空气 label 0（背景，不参与衰减跟踪）
+    if (config.segmentationEnabled)
+    {
+        labeling->materials.clear();
+        labeling->materials.push_back(Material::Water);        // label 1
+        labeling->materials.push_back(Material::CorticalBone); // label 2
+
+        const double airUpper = config.airUpperThreshold;
+        const double boneLower = config.boneLowerThreshold;
+        for (std::size_t i = 0; i < volume.voxels.size(); ++i)
+        {
+            const double value = static_cast<double>(volume.voxels[i]);
+            std::uint8_t label = 0;                 // 空气
+            if (value >= boneLower)
+            {
+                label = 2;                          // 骨骼
+            }
+            else if (value >= airUpper)
+            {
+                label = 1;                          // 水/软组织
+            }
+            grid->image[i] = label;
+        }
+        return true;
+    }
+
     if (config.inputMaterials.empty())
     {
         for (std::size_t i = 0; i < volume.voxels.size(); ++i)

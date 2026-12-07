@@ -2,13 +2,17 @@
 <XraySimulation>
   <Volume>
     <file>"D:\tasks\CT_Recon\Walnut1\RC1.tif"</file>
-    <spacingXmm>0.5</spacingXmm>
-    <spacingYmm>0.5</spacingYmm>
-    <spacingZmm>0.5</spacingZmm>
+    <spacingXmm>0.4</spacingXmm>
+    <spacingYmm>0.4</spacingYmm>
+    <spacingZmm>0.4</spacingZmm>
     <center>true</center>
   </Volume>
+  <Segmentation>
+    <airUpperThreshold>0.012</airUpperThreshold>
+    <boneLowerThreshold>0.05</boneLowerThreshold>
+  </Segmentation>
   <Geometry>
-    <sourceAxisDistanceMm>500</sourceAxisDistanceMm>
+    <sourceAxisDistanceMm>700</sourceAxisDistanceMm>
     <sourceDetectorDistanceMm>1000</sourceDetectorDistanceMm>
     <pixelSizeMm>0.4</pixelSizeMm>
     <columns>976</columns>
@@ -24,16 +28,16 @@
   </Spectrum>
   <Physics>
     <material>Water</material>
-    <mode>spectral</mode>     <!-- spectral | monoenergetic -->
+    <mode>monoenergetic</mode>     <!-- spectral | monoenergetic -->
     <monoEnergyKeV>110</monoEnergyKeV>  <!-- 仅单能模式使用 -->
   </Physics>
   <Noise>
     <incidentPhotonsPerPixel>100000</incidentPhotonsPerPixel>
-    <poisson>true</poisson>
+    <poisson>false</poisson>
     <seed>20261026</seed>
   </Noise>
   <Detector>
-    <enabled>true</enabled>
+    <enabled>false</enabled>
     <scatterToPrimaryRatio>0.5</scatterToPrimaryRatio>
     <scatterBlurSigmaPixels>20</scatterBlurSigmaPixels>
     <psfSigmaPixels>1.5</psfSigmaPixels>

@@ -543,6 +543,23 @@ bool loadSimulationConfig(const std::filesystem::path& path,
             }
         }
 
+        const XmlNode* segmentation = findChild(root, "Segmentation");
+        if (segmentation != nullptr)
+        {
+            result.segmentationEnabled = true;
+            result.airUpperThreshold =
+                parseDouble(fieldOr(*segmentation, "airUpperThreshold", "0.01"),
+                            "airUpperThreshold");
+            result.boneLowerThreshold =
+                parseDouble(fieldOr(*segmentation, "boneLowerThreshold", "0.05"),
+                            "boneLowerThreshold");
+            if (!(result.airUpperThreshold < result.boneLowerThreshold))
+            {
+                throw std::runtime_error(
+                    "Segmentation 需要满足 airUpperThreshold < boneLowerThreshold");
+            }
+        }
+
         result.incidentPhotonsPerPixel =
             parseDouble(fieldOr(*noise, "incidentPhotonsPerPixel", "100000"),
                         "incidentPhotonsPerPixel");

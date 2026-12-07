@@ -1,0 +1,122 @@
+[
+    {
+        "directory":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation",
+        "arguments":  [
+                          "D:/VSCode/mingw64/bin/g++.exe",
+                          "-std=c++17",
+                          "-I",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/include",
+                          "-c",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/AttenuationTable.cpp"
+                      ],
+        "file":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/AttenuationTable.cpp"
+    },
+    {
+        "directory":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation",
+        "arguments":  [
+                          "D:/VSCode/mingw64/bin/g++.exe",
+                          "-std=c++17",
+                          "-I",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/include",
+                          "-c",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/ConeBeamView.cpp"
+                      ],
+        "file":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/ConeBeamView.cpp"
+    },
+    {
+        "directory":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation",
+        "arguments":  [
+                          "D:/VSCode/mingw64/bin/g++.exe",
+                          "-std=c++17",
+                          "-I",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/include",
+                          "-c",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/CpuProjector.cpp"
+                      ],
+        "file":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/CpuProjector.cpp"
+    },
+    {
+        "directory":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation",
+        "arguments":  [
+                          "D:/VSCode/mingw64/bin/g++.exe",
+                          "-std=c++17",
+                          "-I",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/include",
+                          "-c",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/DetectorModel.cpp"
+                      ],
+        "file":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/DetectorModel.cpp"
+    },
+    {
+        "directory":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation",
+        "arguments":  [
+                          "D:/VSCode/mingw64/bin/g++.exe",
+                          "-std=c++17",
+                          "-I",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/include",
+                          "-c",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/main.cpp"
+                      ],
+        "file":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/main.cpp"
+    },
+    {
+        "directory":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation",
+        "arguments":  [
+                          "D:/VSCode/mingw64/bin/g++.exe",
+                          "-std=c++17",
+                          "-I",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/include",
+                          "-c",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/MonoenergeticProjector.cpp"
+                      ],
+        "file":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/MonoenergeticProjector.cpp"
+    },
+    {
+        "directory":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation",
+        "arguments":  [
+                          "D:/VSCode/mingw64/bin/g++.exe",
+                          "-std=c++17",
+                          "-I",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/include",
+                          "-c",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/SimulationConfig.cpp"
+                      ],
+        "file":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/SimulationConfig.cpp"
+    },
+    {
+        "directory":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation",
+        "arguments":  [
+                          "D:/VSCode/mingw64/bin/g++.exe",
+                          "-std=c++17",
+                          "-I",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/include",
+                          "-c",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/SpectralProjector.cpp"
+                      ],
+        "file":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/SpectralProjector.cpp"
+    },
+    {
+        "directory":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation",
+        "arguments":  [
+                          "D:/VSCode/mingw64/bin/g++.exe",
+                          "-std=c++17",
+                          "-I",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/include",
+                          "-c",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/TiffStack.cpp"
+                      ],
+        "file":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/TiffStack.cpp"
+    },
+    {
+        "directory":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation",
+        "arguments":  [
+                          "D:/VSCode/mingw64/bin/g++.exe",
+                          "-std=c++17",
+                          "-I",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/include",
+                          "-c",
+                          "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/XraySpectrum.cpp"
+                      ],
+        "file":  "D:/tasks/CT_Recon/cbct_recon/XraySimulation/src/XraySpectrum.cpp"
+    }
+]

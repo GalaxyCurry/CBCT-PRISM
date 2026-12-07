@@ -42,6 +42,10 @@ struct SimulationConfig
     double monoEnergyKeV = 60.0; ///< 单能模式使用的参考能量（keV）
     Material material = Material::Water;
     std::vector<InputMaterial> inputMaterials;
+    /// 路线A：按强度阈值把浮点衰减体分割为材料标签（0=空气，1=水，2=骨骼）
+    bool segmentationEnabled = false;
+    double airUpperThreshold = 0.01;   ///< value < 该值 → 空气(label 0)
+    double boneLowerThreshold = 0.05;  ///< value >= 该值 → 骨骼(label 2)，其余 → 水(label 1)
     double incidentPhotonsPerPixel = 1.0e5;
     bool enableNoise = true;
     std::uint32_t seed = 20261026u;

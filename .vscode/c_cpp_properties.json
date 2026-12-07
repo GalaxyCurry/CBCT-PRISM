@@ -1,0 +1,19 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "compileCommands": "${workspaceFolder}/XraySimulation/compile_commands.json",
+            "includePath": [
+                "${workspaceFolder}/XraySimulation/include",
+                "${workspaceFolder}/XraySimulation/src",
+                "${workspaceFolder}/**"
+            ],
+            "defines": [],
+            "compilerPath": "D:/VSCode/mingw64/bin/g++.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64"
+        }
+    ],
+    "version": 4
+}
