@@ -2,9 +2,9 @@
 <XraySimulation>
   <Volume>
     <file>"D:\tasks\CT_Recon\Walnut1\RC1.tif"</file>
-    <spacingXmm>1.0</spacingXmm>
-    <spacingYmm>1.0</spacingYmm>
-    <spacingZmm>1.0</spacingZmm>
+    <spacingXmm>0.5</spacingXmm>
+    <spacingYmm>0.5</spacingYmm>
+    <spacingZmm>0.5</spacingZmm>
     <center>true</center>
   </Volume>
   <Geometry>
@@ -24,7 +24,7 @@
   </Spectrum>
   <Physics>
     <material>Water</material>
-    <mode>monoenergetic</mode>     <!-- spectral | monoenergetic -->
+    <mode>spectral</mode>     <!-- spectral | monoenergetic -->
     <monoEnergyKeV>110</monoEnergyKeV>  <!-- 仅单能模式使用 -->
   </Physics>
   <Noise>
@@ -34,11 +34,11 @@
   </Noise>
   <Detector>
     <enabled>true</enabled>
-    <scatterToPrimaryRatio>0</scatterToPrimaryRatio>
+    <scatterToPrimaryRatio>0.5</scatterToPrimaryRatio>
     <scatterBlurSigmaPixels>20</scatterBlurSigmaPixels>
-    <psfSigmaPixels>0</psfSigmaPixels>
-    <crosstalkFraction>0</crosstalkFraction>
-    <electronicNoisePhotons>0</electronicNoisePhotons>
+    <psfSigmaPixels>1.5</psfSigmaPixels>
+    <crosstalkFraction>0.3</crosstalkFraction>
+    <electronicNoisePhotons>2</electronicNoisePhotons>
   </Detector>
   <Output>
     <base>output/projections.tif</base>

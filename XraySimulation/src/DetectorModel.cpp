@@ -1,5 +1,7 @@
 #include "DetectorModel.h"
 
+#include "DeterministicRandom.h"
+
 #include <algorithm>
 #include <cmath>
 #include <random>
@@ -7,18 +9,6 @@
 
 namespace simulation {
 namespace {
-
-std::uint32_t mixSeed(std::uint32_t seed, std::size_t index)
-{
-    std::uint64_t value = static_cast<std::uint64_t>(seed) * 0x9E3779B97F4A7C15ULL
-                          + static_cast<std::uint64_t>(index) * 0xBF58476D1CE4E5B9ULL;
-    value ^= value >> 30;
-    value *= 0xBF58476D1CE4E5B9ULL;
-    value ^= value >> 27;
-    value *= 0x94D049BB133111EBULL;
-    value ^= value >> 31;
-    return static_cast<std::uint32_t>(value);
-}
 
 /// 可分离高斯模糊（边界按最近像素延拓），输入输出均为 double。
 void gaussianBlur(std::vector<double>* image, int width, int height, double sigmaPixels)
@@ -87,11 +77,6 @@ bool applyDetectorModel(SpectralProjection* projection,
                         std::uint32_t seed,
                         std::string* error)
 {
-    if (projection == nullptr || !projection->isValid())
-    {
-        if (error) { *error = "投影结果无效"; }
-        return false;
-    }
     
     if (options.crosstalkFraction < 0.0 || options.crosstalkFraction >= 0.5)
     {

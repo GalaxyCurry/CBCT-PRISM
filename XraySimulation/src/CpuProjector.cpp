@@ -254,42 +254,4 @@ MaterialPathLengthField computeMaterialPathLengths(const VoxelGrid& grid,
     return field;
 }
 
-DrProjection projectConeBeam(const VoxelGrid& grid,
-                             const ConeBeamView& view,
-                             const ProjectionParameters& parameters,
-                             std::string* error)
-{
-    DrProjection projection;
-    if (!(parameters.attenuationPerMm > 0.0))
-    {
-        if (error) { *error = "线衰减系数必须大于 0"; }
-        return projection;
-    }
-
-    const PathLengthField field = computePathLengths(grid, view, error);
-    if (!field.isValid())
-    {
-        return projection;
-    }
-
-    projection.width = field.width;
-    projection.height = field.height;
-    projection.lineIntegralMm = field.lengthsMm;
-    projection.transmission.resize(field.lengthsMm.size());
-    for (size_t index = 0; index < field.lengthsMm.size(); ++index)
-    {
-        projection.transmission[index] = static_cast<float>(
-            parameters.incidentIntensity
-            * std::exp(-parameters.attenuationPerMm * field.lengthsMm[index]));
-    }
-
-    const auto maxIt = std::max_element(projection.lineIntegralMm.begin(),
-                                        projection.lineIntegralMm.end());
-    const auto minIt = std::min_element(projection.transmission.begin(),
-                                        projection.transmission.end());
-    projection.maxLineIntegralMm = maxIt != projection.lineIntegralMm.end() ? *maxIt : 0.0f;
-    projection.minTransmission = minIt != projection.transmission.end() ? *minIt : 1.0f;
-    return projection;
-}
-
 } // namespace simulation

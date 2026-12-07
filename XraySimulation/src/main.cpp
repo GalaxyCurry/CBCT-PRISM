@@ -1,5 +1,5 @@
 #include "AttenuationTable.h"
-#include "DetectorModel.h"
+#include "MonoenergeticProjector.h"
 #include "SimulationConfig.h"
 #include "SpectralProjector.h"
 #include "TiffStack.h"
@@ -9,7 +9,6 @@
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
-#include <limits>
 #include <map>
 #include <string>
 #include <vector>
@@ -38,7 +37,7 @@ bool buildVoxelGrid(const TiffVolume& volume,
 {
     if (grid == nullptr || labeling == nullptr)
     {
-        if (error) { *error = "体素网格输出对象为空"; }
+        if (error) { *error = "voxel grid or labeling is null"; }
         return false;
     }
 
@@ -120,44 +119,11 @@ bool createOutputDirectories(const std::filesystem::path& base, std::string* err
     std::filesystem::create_directories(parent, fileError);
     if (fileError)
     {
-        if (error) { *error = "无法创建输出目录 " + parent.string() + ": " + fileError.message(); }
+        if (error) { *error = "cannot create output directory " + parent.string() + ": " + fileError.message(); }
         return false;
     }
     return true;
 }
-
-
-/// photonCounts（T·I0）与 effectiveMuPerMm（−ln(T)/L；单能无噪声时应恒等于 μ）。
-bool drToSpectral(const DrProjection& dr, const SimulationConfig& config, SpectralProjection* projection)
-{
-    
-    projection->width = dr.width;
-    projection->height = dr.height;
-    projection->lineIntegralMm = dr.lineIntegralMm;
-    projection->transmission = dr.transmission;
-    projection->maxLineIntegralMm = dr.maxLineIntegralMm;
-    projection->minTransmission = dr.minTransmission;
-    projection->meanEnergyKeV = config.monoEnergyKeV;
-
-    const std::size_t pixelCount = dr.transmission.size();
-    projection->photonCounts.resize(pixelCount);
-    projection->effectiveMuPerMm.assign(pixelCount, 0.0f);
-    const double incidentPhotons = config.incidentPhotonsPerPixel;
-
-    for (std::size_t index = 0; index < pixelCount; ++index)
-    {
-        const double transmission = static_cast<double>(dr.transmission[index]);
-        projection->photonCounts[index] = static_cast<std::uint32_t>(std::lround(std::max(0.0, transmission * incidentPhotons)));
-        const double lengthMm = static_cast<double>(dr.lineIntegralMm[index]);
-        if (lengthMm > 1e-6 && transmission > 0.0)
-        {
-            projection->effectiveMuPerMm[index] = static_cast<float>(-std::log(transmission) / lengthMm);
-        }
-    }
-    return projection->isValid();
-}
-
-
 
 
 
@@ -237,14 +203,22 @@ bool runSimulation(const std::filesystem::path& configPath)
         return false;
     }
 
-    SpectralProjectionOptions options;
-    options.precomputedSpectrum = &spectrum;
-    options.material = config.material;
-    options.labeling = labeling.isValid() ? &labeling : nullptr;
-    options.incidentPhotonsPerPixel = config.incidentPhotonsPerPixel;
-    options.enableNoise = config.enableNoise;
-    options.seed = config.seed;
-    options.detector = config.detector;
+    SpectralProjectionOptions spectralOptions;
+    spectralOptions.precomputedSpectrum = &spectrum;
+    spectralOptions.material = config.material;
+    spectralOptions.labeling = labeling.isValid() ? &labeling : nullptr;
+    spectralOptions.incidentPhotonsPerPixel = config.incidentPhotonsPerPixel;
+    spectralOptions.enableNoise = config.enableNoise;
+    spectralOptions.seed = config.seed;
+    spectralOptions.detector = config.detector;
+
+    MonoenergeticProjectionOptions monoOptions;
+    monoOptions.attenuationPerMm = monoAttenuationPerMm;
+    monoOptions.incidentPhotonsPerPixel = config.incidentPhotonsPerPixel;
+    monoOptions.enableNoise = config.enableNoise;
+    monoOptions.seed = config.seed;
+    monoOptions.referenceEnergyKeV = config.monoEnergyKeV;
+    monoOptions.detector = config.detector;
 
     if (spectralMode)
     {
@@ -270,23 +244,11 @@ bool runSimulation(const std::filesystem::path& configPath)
         SpectralProjection projection;
         if (spectralMode)
         {
-            projection = projectConeBeamSpectral(grid, view, options, &error);
+            projection = projectConeBeamSpectral(grid, view, spectralOptions, &error);
         }
         else
         {
-            ProjectionParameters parameters;
-            parameters.attenuationPerMm = monoAttenuationPerMm;
-            DrProjection dr = projectConeBeam(grid, view, parameters, &error);
-            if (dr.isValid() && (config.enableNoise || config.detector.enabled))
-            {
-                if (!applyDetectorModelToDr(&dr, config.detector,
-                                            config.incidentPhotonsPerPixel,
-                                            config.enableNoise, config.seed, &error))
-                {
-                    dr = DrProjection{};
-                }
-            }
-            drToSpectral(dr, config, &projection);
+            projection = projectConeBeamMonoenergetic(grid, view, monoOptions, &error);
         }
 
         if (!projection.isValid())
@@ -308,7 +270,7 @@ bool runSimulation(const std::filesystem::path& configPath)
         std::cout << "Angle " << (index + 1) << '/' << config.viewCount << " ("
                   << view.angleDeg << " degree): Maximum path "
                   << projection.maxLineIntegralMm << " mm, Minimum transmittance "
-                  << projection.minTransmission;
+                  << projection.minTransmission << '\n';
     }
 
     if (!transmissionWriter.finish(&error) || !effectiveMuWriter.finish(&error) || !lineIntegralWriter.finish(&error) || !photonCountWriter.finish(&error))

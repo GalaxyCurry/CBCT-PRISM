@@ -21,7 +21,7 @@ struct InputMaterial
 enum class ProjectionMode
 {
     Spectral,      ///< 多能谱加权（含束硬化；支持多材料）
-    Monoenergetic, ///< 单能 μ 投影（projectConeBeam，最简基线）
+    Monoenergetic, ///< 单能 μ 投影（projectConeBeamMonoenergetic，最简基线）
 };
 
 struct SimulationConfig

@@ -8,6 +8,7 @@ add_executable(XraySimulation
     src/ConeBeamView.cpp
     src/CpuProjector.cpp
     src/DetectorModel.cpp
+    src/MonoenergeticProjector.cpp
     src/SimulationConfig.cpp
     src/SpectralProjector.cpp
     src/TiffStack.cpp

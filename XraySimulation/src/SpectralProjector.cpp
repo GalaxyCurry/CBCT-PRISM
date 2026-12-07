@@ -1,6 +1,7 @@
 #include "SpectralProjector.h"
 
 #include "DetectorModel.h"
+#include "DeterministicRandom.h"
 
 #include <algorithm>
 #include <array>
@@ -10,19 +11,6 @@
 
 namespace simulation {
 namespace {
-
-/// 以「种子 + 像素序号」构造确定性 RNG：结果与线程数/调度无关，便于回归测试。
-std::uint32_t mixSeed(std::uint32_t seed, std::size_t index)
-{
-    std::uint64_t value = static_cast<std::uint64_t>(seed) * 0x9E3779B97F4A7C15ULL
-                          + static_cast<std::uint64_t>(index) * 0xBF58476D1CE4E5B9ULL;
-    value ^= value >> 30;
-    value *= 0xBF58476D1CE4E5B9ULL;
-    value ^= value >> 27;
-    value *= 0x94D049BB133111EBULL;
-    value ^= value >> 31;
-    return static_cast<std::uint32_t>(value);
-}
 
 template <typename RowFn>
 void parallelRows(int rowCount, RowFn&& rowFn)
@@ -173,11 +161,9 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
                 }
 
                 const double expectedPhotons = i0 * weighted;
-                // 这里只写「期望值」；噪声（以及可选的探测器模型）在循环外统一处理，
-                // 因为散射/PSF/串扰都需要整幅图像的邻域信息。
+                // 这里只写「期望值」；噪声（以及可选的探测器模型）在循环外统一处理，因为散射/PSF/串扰都需要整幅图像的邻域信息。
                 projection.transmission[index] = static_cast<float>(weighted);
-                projection.photonCounts[index] =
-                    static_cast<std::uint32_t>(std::lround(expectedPhotons));
+                projection.photonCounts[index] = static_cast<std::uint32_t>(std::lround(expectedPhotons));
             }
         }
     });
@@ -201,14 +187,12 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
                 for (int column = 0; column < width; ++column)
                 {
                     const size_t index = static_cast<size_t>(row) * width + column;
-                    const double expectedPhotons =
-                        static_cast<double>(projection.transmission[index]) * i0;
+                    const double expectedPhotons = static_cast<double>(projection.transmission[index]) * i0;
                     std::mt19937 generator(mixSeed(options.seed, index));
                     std::poisson_distribution<std::uint32_t> poisson(std::max(0.0, expectedPhotons));
                     const double measuredPhotons = static_cast<double>(poisson(generator));
 
-                    projection.photonCounts[index] =
-                        static_cast<std::uint32_t>(std::lround(measuredPhotons));
+                    projection.photonCounts[index] = static_cast<std::uint32_t>(std::lround(measuredPhotons));
                     projection.transmission[index] = static_cast<float>(measuredPhotons / i0);
                 }
             }
@@ -222,15 +206,12 @@ SpectralProjection projectConeBeamSpectral(const VoxelGrid& grid,
         const double measuredPhotons = static_cast<double>(projection.transmission[index]) * i0;
         if (lengthMm > 1e-6)
         {
-            projection.effectiveMuPerMm[index] = static_cast<float>(
-                -std::log(std::max(measuredPhotons, 1e-9) / i0) / lengthMm);
+            projection.effectiveMuPerMm[index] = static_cast<float>(-std::log(std::max(measuredPhotons, 1e-9) / i0) / lengthMm);
         }
     }
 
-    const auto maxIt = std::max_element(projection.lineIntegralMm.begin(),
-                                        projection.lineIntegralMm.end());
-    const auto minTIt = std::min_element(projection.transmission.begin(),
-                                         projection.transmission.end());
+    const auto maxIt = std::max_element(projection.lineIntegralMm.begin(), projection.lineIntegralMm.end());
+    const auto minTIt = std::min_element(projection.transmission.begin(), projection.transmission.end());
     projection.maxLineIntegralMm = (maxIt != projection.lineIntegralMm.end()) ? *maxIt : 0.0f;
     projection.minTransmission = (minTIt != projection.transmission.end()) ? *minTIt : 1.0f;
     return projection;
