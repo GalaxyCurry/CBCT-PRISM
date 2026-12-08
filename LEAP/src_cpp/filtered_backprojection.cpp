@@ -18,16 +18,10 @@
 
 namespace
 {
-bool isConeBeamFlatPanel(const parameters* params)
-{
-	return params != NULL &&
-		params->geometry == parameters::CONE &&
-		params->detectorType == parameters::FLAT;
-}
 
 bool requireConeBeamFlatPanel(const parameters* params)
 {
-	if (isConeBeamFlatPanel(params))
+	if (params != NULL && params->geometry == parameters::CONE && params->detectorType == parameters::FLAT)
 		return true;
 
 	printf("Error: filtered backprojection only supports cone-beam geometry with a flat-panel detector.\n");

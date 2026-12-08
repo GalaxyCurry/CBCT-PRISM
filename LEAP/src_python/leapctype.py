@@ -11,7 +11,6 @@ import ctypes
 import os
 import sys
 os.environ["KMP_DUPLICATE_LIB_OK"]="TRUE"
-import site
 import glob
 import imageio
 from sys import platform as _platform
@@ -112,7 +111,15 @@ class tomographicModels:
         
             libname = glob.glob(os.path.join(current_dir, "*leapct*.dll"))
             if len(libname) == 0:
-                fullPath = os.path.join(current_dir, 'libleapct.dll')
+                project_dir = os.path.abspath(os.path.join(current_dir, ".."))
+                build_dirs = [os.path.join(project_dir, "build")]
+                build_dirs.extend(glob.glob(os.path.join(project_dir, "build-*")))
+                build_libs = []
+                for build_dir in build_dirs:
+                    bin_dir = os.path.join(build_dir, "bin")
+                    build_libs.extend(glob.glob(os.path.join(bin_dir, "*", "*leapct*.dll")))
+                    build_libs.extend(glob.glob(os.path.join(bin_dir, "*leapct*.dll")))
+                fullPath = build_libs[0] if build_libs else os.path.join(current_dir, 'libleapct.dll')
                 fullPath_backup = os.path.join(current_dir, r'..\win_build\bin\Release\libleapct.dll')
             elif len(libname) == 1:
                 fullPath = libname[0]

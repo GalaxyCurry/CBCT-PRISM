@@ -4,7 +4,6 @@ import time
 import numpy as np
 from leapctype import *
 leapct = tomographicModels()
-leapct.about()
 
 
 

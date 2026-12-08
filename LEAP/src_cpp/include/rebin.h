@@ -22,9 +22,6 @@ public:
     rebin();
     ~rebin();
 
-    // Curved-detector rebinning is unsupported; this compatibility entry point returns false.
-    bool rebin_curved(float* g, parameters* params_in, float* fanAngles_in, int order = 6);
-
     // Accepts cone-beam projections from a flat-panel detector and produces
     // cone-parallel data.
     bool rebin_parallel(float* g, parameters* params_in, int order = 6);

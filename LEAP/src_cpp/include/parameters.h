@@ -317,7 +317,6 @@ public:
 	 * \brief       sets modular-beam parameters from a parallel-beam specification
 	 * \return      true is successful, false otherwise
 	 */
-	bool convert_parallelbeam_to_modularbeam();
 
 	bool normalizeConeAndFanCoordinateFunctions;
 

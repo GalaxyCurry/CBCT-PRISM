@@ -33,7 +33,7 @@ numAngles = 1440
 #pixelSize = 0.65*512/numCols
 pixelSize = 0.5*sdd/sod
 numRows = 8
-#leapct.set_fanbeam(numAngles, numRows, numCols, pixelSize, pixelSize, 0.5*(numRows-1), 0.5*(numCols-1), leapct.setAngleArray(numAngles, 360.0), sod, sdd)
+
 leapct.set_conebeam(numAngles, numRows, numCols, pixelSize, pixelSize, 0.5*(numRows-1), 0.5*(numCols-1), leapct.setAngleArray(numAngles, 360.0), sod, sdd)
 
 # Simulate projection data with ray tracing

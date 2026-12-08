@@ -10,7 +10,6 @@
 #ifndef __USE_CPU
 #include "projectors_SF.cuh"
 #include "projectors_symmetric.cuh"
-#include "projectors_attenuated.cuh"
 #include "backprojectors_VD.cuh"
 #endif
 
@@ -64,8 +63,6 @@ bool projectors::project(float* g, float* f, parameters* params, bool data_on_cp
 
 		if (params->isSymmetric())
 			return project_symmetric(g, f, params, data_on_cpu);
-		else if (params->muSpecified())
-			return project_attenuated(g, f, params, data_on_cpu);
 		else
 			return project_SF(g, f, params, data_on_cpu, volume_on_cpu, accumulate);
 	}
@@ -129,8 +126,6 @@ bool projectors::backproject(float* g, float* f, parameters* params, bool data_o
 
 		if (params->isSymmetric())
 			return backproject_symmetric(g, f, params, data_on_cpu);
-		else if (params->muSpecified())
-			return backproject_attenuated(g, f, params, data_on_cpu);
 		else if (params->whichProjector == parameters::VOXEL_DRIVEN /* && (params->helicalPitch == 0.0 || params->doWeightedBackprojection == false)*/)
 			return backproject_VD(g, f, params, data_on_cpu, volume_on_cpu, accumulate);
 		else

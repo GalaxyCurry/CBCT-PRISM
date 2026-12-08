@@ -109,7 +109,6 @@ extern "C" PROJECTOR_API bool set_normalizedHelicalPitch(float h_normalized);
 extern "C" PROJECTOR_API bool set_attenuationMap(float* mu);
 extern "C" PROJECTOR_API bool set_cylindircalAttenuationMap(float c, float R);
 extern "C" PROJECTOR_API bool convert_conebeam_to_modularbeam();
-extern "C" PROJECTOR_API bool convert_parallelbeam_to_modularbeam();
 extern "C" PROJECTOR_API bool clear_attenuationMap();
 extern "C" PROJECTOR_API bool muSpecified();
 extern "C" PROJECTOR_API bool flipAttenuationMapSign(bool data_on_cpu);

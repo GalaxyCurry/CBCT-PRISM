@@ -634,7 +634,7 @@ bool parameters::allDefined(bool doPrint)
 
 bool parameters::geometryDefined(bool doPrint)
 {
-	if (geometry != CONE && geometry != PARALLEL && geometry != FAN && geometry != MODULAR && geometry != CONE_PARALLEL)
+	if (geometry != CONE)
 	{
 		if (doPrint)
 			printf("Error: CT geometry type not defined!\n");
@@ -646,22 +646,8 @@ bool parameters::geometryDefined(bool doPrint)
 			printf("Error: detector pixel sizes and number of data elements must be positive\n");
 		return false;
 	}
-	if (geometry == MODULAR)
-	{
-		if (sourcePositions == NULL || moduleCenters == NULL || rowVectors == NULL || colVectors == NULL)
-		{
-			if (doPrint)
-				printf("Error: sourcePositions, moduleCenters, rowVectors, and colVectors must be defined for modular-beam geometries\n");
-			return false;
-		}
-	}
-	else if (angularRange == 0.0 && phis == NULL)
-	{
-		if (doPrint)
-			printf("Error: projection angles not defined\n");
-		return false;
-	}
-	if (geometry == CONE || geometry == FAN || geometry == CONE_PARALLEL)
+	
+	if (geometry == CONE)
 	{
 		if (sod <= 0.0 || sdd <= sod)
 		{
@@ -670,19 +656,7 @@ bool parameters::geometryDefined(bool doPrint)
 			return false;
 		}
 	}
-	if (detectorType == CURVED && geometry != CONE)
-	{
-		if (doPrint)
-			printf("Error: curved detector only defined for cone-beam geometries\n");
-		return false;
-	}
-	if ((geometry != CONE || detectorType == CURVED) && tiltAngle != 0.0) // not: flat cone or tiltAngle==0
-	{
-		if (doPrint)
-			printf("Error: tiltAngle only defined for flat panel cone-beam geometries\n");
-		return false;
-	}
-
+	
 	return true;
 }
 
@@ -986,28 +960,6 @@ void parameters::printAll()
 		printf("GPU with least amount of memory: %f GB\n", getAvailableGPUmemory(whichGPUs));
 #endif
 	}
-
-	/*
-	if (geometry == MODULAR)
-	{
-		for (int i = 0; i < numAngles; i++)
-		{
-			printf("projection %d\n", i);
-			printf("  sourcePosition = (%f, %f, %f)\n", sourcePositions[i*3+0], sourcePositions[i * 3 + 1], sourcePositions[i * 3 + 2]);
-			printf("  moduleCenter = (%f, %f, %f)\n", moduleCenters[i * 3 + 0], moduleCenters[i * 3 + 1], moduleCenters[i * 3 + 2]);
-			printf("  rowVector = (%f, %f, %f)\n", rowVectors[i * 3 + 0], rowVectors[i * 3 + 1], rowVectors[i * 3 + 2]);
-			printf("  colVector = (%f, %f, %f)\n", colVectors[i * 3 + 0], colVectors[i * 3 + 1], colVectors[i * 3 + 2]);
-		}
-	}
-	//*/
-	/*
-	if (phis != NULL)
-	{
-		for (int i = 0; i < numAngles; i++)
-			printf("%f ", phis[i] * 180.0 / PI);
-		printf("\n");
-	}
-	//*/
 
 	printf("\n");
 }
@@ -1624,9 +1576,7 @@ float parameters::v_offset(int iphi)
 
 float parameters::pixelWidth_normalized()
 {
-	if (geometry == PARALLEL || geometry == CONE_PARALLEL)
-		return pixelWidth;
-	else
+	if (geometry == CONE)
 		return pixelWidth / sdd;
 }
 
@@ -1643,14 +1593,7 @@ float parameters::y_0()
 float parameters::z_0()
 {
 	//return offsetZ - 0.5*float(numZ - 1)*voxelHeight;
-	if (geometry == PARALLEL || geometry == FAN)
-	{
-		//return offsetZ - centerRow * (pixelHeight / voxelHeight) * voxelHeight;
-		return offsetZ - centerRow * pixelHeight; // note that offsetZ is always forced to zero
-	}
-	else if (geometry == MODULAR)
-		return offsetZ - 0.5 * float(numZ - 1) * voxelHeight;
-	else
+	if (geometry == CONE)
 	{
 		//float rzref = -centerRow * ((sod / sdd * pixelHeight) / voxelHeight) * voxelHeight;
 		/*
@@ -1818,135 +1761,7 @@ bool parameters::rowRangeNeededForBackprojection(int firstSlice, int lastSlice, 
 
 	float radiusFOV = min(furthestFromCenter(), rFOV());
 
-	if (geometry == PARALLEL || geometry == FAN)
-	{
-		rowsNeeded[0] = max(0, firstSlice);
-		rowsNeeded[1] = min(numRows - 1, lastSlice);
-	}
-	else if (geometry == MODULAR)
-	{
-		if (modularbeamIsAxiallyAligned())
-		{
-			float z_lo = float(firstSlice) * voxelHeight + z_0() - 0.5 * voxelHeight;
-			float z_hi = float(lastSlice) * voxelHeight + z_0() + 0.5 * voxelHeight;
-
-			if (doDebug)
-				printf("z range: %f to %f\n", z_lo, z_hi);
-
-			vector<int> indices;
-			for (int iphi = 0; iphi < numAngles; iphi++)
-			{
-				float* s = &sourcePositions[3 * iphi];
-				float* c = &moduleCenters[3 * iphi];
-				float* u_vec = &colVectors[3 * iphi];
-				float* v_vec = &rowVectors[3 * iphi];
-
-				float detNormal[3];
-				detector_normal(iphi, detNormal);
-
-				//float R = sqrt(s[0] * s[0] + s[1] * s[1] + s[2] * s[2]);
-				float R_z = sqrt(s[0] * s[0] + s[1] * s[1]);
-				//float D = sqrt((s[0] - c[0]) * (s[0] - c[0]) + (s[1] - c[1]) * (s[1] - c[1]) + (s[2] - c[2]) * (s[2] - c[2]));
-				float D_z = sqrt((s[0] - c[0]) * (s[0] - c[0]) + (s[1] - c[1]) * (s[1] - c[1]));
-
-				float dist;
-				float r[3];
-				float t_lo, v_lo, t_hi, v_hi;
-
-				dist = R_z - radiusFOV - voxelWidth;
-				r[0] = (c[0] - s[0]) * dist / D_z;
-				r[1] = (c[1] - s[1]) * dist / D_z;
-
-				r[2] = (z_lo - s[2]);
-				t_lo = ((c[0] - s[0]) * detNormal[0] + (c[1] - s[1]) * detNormal[1] + (c[2] - s[2]) * detNormal[2]) / (r[0] * detNormal[0] + r[1] * detNormal[1] + r[2] * detNormal[2]);
-				v_lo = (s[0] + t_lo * r[0] - c[0]) * v_vec[0] + (s[1] + t_lo * r[1] - c[1]) * v_vec[1] + (s[2] + t_lo * r[2] - c[2]) * v_vec[2];
-
-				//const float denom = (x - sourcePosition[0]) * detNormal.x + (y - sourcePosition[1]) * detNormal.y + (z - sourcePosition[2]) * detNormal.z;
-				//const float t_C = c_minus_s_dot_n / denom;
-				//const float v_phi_x = (t_C * ((x - sourcePosition[0]) * v_vec[0] + (y - sourcePosition[1]) * v_vec[1] + (z - sourcePosition[2]) * v_vec[2]) - c_minus_s_dot_v - startVals_g.y) * Tv_inv;
-
-				if (doDebug && iphi == 0)
-				{
-					//printf("%d: %f to %f\n", iphi, v_lo, v_hi);
-					//printf("R_z = %f, dist = %f, D_z = %f, z_lo = %f, z_hi = %f, sourceZ = %f, detector_z = %f\n", R_z, dist, D_z, z_lo, z_hi, s[2], c[2]);
-					//printf("%f, %f, %f\n", s[0] + t_lo * r[0], s[1] + t_lo * r[1], s[2] + t_lo * r[2]);
-					printf("source = %f, %f, %f  r = %f,%f,%f    t_lo = %f\n", s[0], s[1], s[2], r[0], r[1], r[2], t_lo);
-					printf("detector: %f, %f, %f   point = %f, %f, %f\n", c[0], c[1], c[2], s[0] + t_lo * r[0], s[1] + t_lo * r[1], s[2] + t_lo * r[2]);
-				}
-
-				r[2] = (z_hi - s[2]);
-				t_hi = ((c[0] - s[0]) * detNormal[0] + (c[1] - s[1]) * detNormal[1] + (c[2] - s[2]) * detNormal[2]) / (r[0] * detNormal[0] + r[1] * detNormal[1] + r[2] * detNormal[2]);
-				v_hi = (s[0] + t_hi * r[0] - c[0]) * v_vec[0] + (s[1] + t_hi * r[1] - c[1]) * v_vec[1] + (s[2] + t_hi * r[2] - c[2]) * v_vec[2];
-
-				if (doDebug && iphi == 0)
-				{
-					//printf("%d: %f to %f\n", iphi, v_lo, v_hi);
-					//printf("R_z = %f, dist = %f, D_z = %f, z_lo = %f, z_hi = %f, sourceZ = %f, detector_z = %f\n", R_z, dist, D_z, z_lo, z_hi, s[2], c[2]);
-					//printf("%f, %f, %f\n", s[0]+ t_hi *r[0], s[1] + t_hi * r[1], s[2] + t_hi * r[2]);
-					printf("detector: %f, %f, %f   point = %f, %f, %f\n", c[0], c[1], c[2], s[0] + t_hi * r[0], s[1] + t_hi * r[1], s[2] + t_hi * r[2]);
-				}
-
-				float accountForClockingAndPixelSize = fabs(u_vec[2] * 0.5 * pixelWidth * float(numCols - 1)) + 0.5 * pixelHeight;
-				//printf("accountForClockingAndPixelSize = %f\n", accountForClockingAndPixelSize);
-
-				//*
-				v_lo -= accountForClockingAndPixelSize;
-				v_hi += accountForClockingAndPixelSize;
-				//*/
-				/*
-				if (v_lo < 0.0)
-					v_lo -= accountForClockingAndPixelSize;
-				if (v_hi < 0.0)
-					v_hi -= accountForClockingAndPixelSize;
-				if (v_lo > 0.0)
-					v_lo += accountForClockingAndPixelSize;
-				if (v_hi > 0.0)
-					v_hi += accountForClockingAndPixelSize;
-				//*/
-
-				indices.push_back(max(0, min(numRows - 1, int(floor((min(v_lo, v_hi) - row(0)) / pixelHeight)))));
-				indices.push_back(max(0, min(numRows - 1, int(ceil((max(v_lo, v_hi) - row(0)) / pixelHeight)))));
-
-				dist = R_z + radiusFOV + voxelWidth;
-				r[0] = (c[0] - s[0]) * dist / D_z;
-				r[1] = (c[1] - s[1]) * dist / D_z;
-
-				r[2] = (z_lo - s[2]);
-				t_lo = ((c[0] - s[0]) * detNormal[0] + (c[1] - s[1]) * detNormal[1] + (c[2] - s[2]) * detNormal[2]) / (r[0] * detNormal[0] + r[1] * detNormal[1] + r[2] * detNormal[2]);
-				v_lo = (s[0] + t_lo * r[0] - c[0]) * v_vec[0] + (s[1] + t_lo * r[1] - c[1]) * v_vec[1] + (s[2] + t_lo * r[2] - c[2]) * v_vec[2];
-
-				r[2] = (z_hi - s[2]);
-				t_hi = ((c[0] - s[0]) * detNormal[0] + (c[1] - s[1]) * detNormal[1] + (c[2] - s[2]) * detNormal[2]) / (r[0] * detNormal[0] + r[1] * detNormal[1] + r[2] * detNormal[2]);
-				v_hi = (s[0] + t_hi * r[0] - c[0]) * v_vec[0] + (s[1] + t_hi * r[1] - c[1]) * v_vec[1] + (s[2] + t_hi * r[2] - c[2]) * v_vec[2];
-
-				//*
-				v_lo -= accountForClockingAndPixelSize;
-				v_hi += accountForClockingAndPixelSize;
-				//*/
-				/*
-				if (v_lo < 0.0)
-					v_lo -= accountForClockingAndPixelSize;
-				if (v_hi < 0.0)
-					v_hi -= accountForClockingAndPixelSize;
-				if (v_lo > 0.0)
-					v_lo += accountForClockingAndPixelSize;
-				if (v_hi > 0.0)
-					v_hi += accountForClockingAndPixelSize;
-				//*/
-
-				indices.push_back(max(0, min(numRows - 1, int(floor((min(v_lo, v_hi) - row(0)) / pixelHeight)))));
-				indices.push_back(max(0, min(numRows - 1, int(ceil((max(v_lo, v_hi) - row(0)) / pixelHeight)))));
-			}
-			rowsNeeded[0] = *std::min_element(std::begin(indices), std::end(indices));
-			rowsNeeded[1] = *std::max_element(std::begin(indices), std::end(indices));
-		}
-		else
-		{
-			rowsNeeded[0] = 0;
-			rowsNeeded[1] = numRows - 1;
-		}
-	}
-	else // CONE || CONE_PARALLEL
+	if (geometry == CONE)
 	{
 		//float accountForClocking = fabs(sin(tiltAngle*PI/180.0) * pixelWidth * 0.5 * float(numCols - 1)) / sdd;
 		float u_max = std::max(fabs(col(0)), fabs(col(numCols - 1)));
@@ -1972,7 +1787,7 @@ bool parameters::rowRangeNeededForBackprojection(int firstSlice, int lastSlice, 
 bool parameters::sliceRangeNeededForProjectionRange(int firstView, int lastView, int* slicesNeeded, bool doClip)
 {
 	float radiusFOV = min(furthestFromCenter(), rFOV());
-	if ((geometry == CONE || geometry == CONE_PARALLEL) && helicalPitch != 0.0)
+	if ((geometry == CONE) && helicalPitch != 0.0)
 	{
 		float v_lo = (row(0) - 0.5 * pixelHeight) / sdd;
 		float v_hi = (row(numRows-1) + 0.5 * pixelHeight) / sdd;
@@ -1987,22 +1802,7 @@ bool parameters::sliceRangeNeededForProjectionRange(int firstView, int lastView,
 
 		float z_source_firstView = phis[firstView] * helicalPitch + z_source_offset;
 		float z_source_lastView = phis[lastView] * helicalPitch + z_source_offset;
-		if (geometry == CONE_PARALLEL)
-		{
-			float alpha_min = asin(u(0) / sod) + asin(tau / sod);
-			float alpha_max = asin(u(numCols-1) / sod) + asin(tau / sod);
-			if (helicalPitch > 0.0)
-			{
-				z_source_firstView += alpha_min * helicalPitch;
-				z_source_lastView += alpha_max * helicalPitch;
-			}
-			else
-			{
-				z_source_firstView += alpha_max * helicalPitch;
-				z_source_lastView += alpha_min * helicalPitch;
-			}
-		}
-
+		
 		vector<float> slices;
 		slices.push_back(z_source_firstView + v_denom_min * v_lo);
 		slices.push_back(z_source_firstView + v_denom_min * v_hi);
@@ -2036,7 +1836,7 @@ bool parameters::viewRangeNeededForBackprojection(int firstSlice, int lastSlice,
 	float radiusFOV = min(furthestFromCenter(), rFOV());
 	viewsNeeded[0] = 0;
 	viewsNeeded[1] = numAngles - 1;
-	if ((geometry == CONE || geometry == CONE_PARALLEL) && helicalPitch != 0.0)
+	if ((geometry == CONE) && helicalPitch != 0.0)
 	{
 		float v_lo = (row(0) - 0.5 * pixelHeight) / sdd;
 		float v_hi = (row(numRows-1) + 0.5 * pixelHeight) / sdd;
@@ -2063,21 +1863,6 @@ bool parameters::viewRangeNeededForBackprojection(int firstSlice, int lastSlice,
 		float sourcePositionFloor = *std::min_element(std::begin(sourcePositions), std::end(sourcePositions));
 		float sourcePositionCeil = *std::max_element(std::begin(sourcePositions), std::end(sourcePositions));
 
-		if (geometry == CONE_PARALLEL)
-		{
-			float alpha_min = asin(u(0) / sod) + asin(tau / sod);
-			float alpha_max = asin(u(numCols - 1) / sod) + asin(tau / sod);
-			if (helicalPitch > 0.0)
-			{
-				sourcePositionFloor -= helicalPitch * alpha_max;
-				sourcePositionCeil -= helicalPitch * alpha_min;
-			}
-			else
-			{
-				sourcePositionFloor -= helicalPitch * alpha_min;
-				sourcePositionCeil -= helicalPitch * alpha_max;
-			}
-		}
 
 		float phi_ind_A = phi_inv((sourcePositionFloor - z_source_offset) / helicalPitch);
 		float phi_ind_B = phi_inv((sourcePositionCeil - z_source_offset) / helicalPitch);
@@ -2102,56 +1887,7 @@ bool parameters::sliceRangeNeededForProjection(int firstRow, int lastRow, int* s
 		return false;
 
 	float radiusFOV = min(furthestFromCenter(), rFOV());
-	if (geometry == PARALLEL || geometry == FAN)
-	{
-		slicesNeeded[0] = max(0, firstRow);
-		slicesNeeded[1] = min(numZ - 1, lastRow);
-	}
-	else if (geometry == MODULAR)
-	{
-		if (modularbeamIsAxiallyAligned())
-		{
-			vector<float> zs;
-			for (int iphi = 0; iphi < numAngles; iphi++)
-			{
-				float* s = &sourcePositions[3 * iphi];
-				float* c = &moduleCenters[3 * iphi];
-				float* u_vec = &colVectors[3 * iphi];
-				float* v_vec = &rowVectors[3 * iphi];
-
-				float accountForClockingAndPixelSize = fabs(u_vec[2] * 0.5 * pixelWidth * float(numCols - 1)) + 0.5 * pixelHeight;
-				float v_lo = float(firstRow) * pixelHeight + row(0) - accountForClockingAndPixelSize;
-				float v_hi = float(lastRow) * pixelHeight + row(0) + accountForClockingAndPixelSize;
-
-				float R_z = sqrt(s[0] * s[0] + s[1] * s[1]);
-				float D_z = sqrt((s[0] - c[0]) * (s[0] - c[0]) + (s[1] - c[1]) * (s[1] - c[1]));
-
-				float dist_close = R_z - radiusFOV - voxelWidth;
-				float dist_far = R_z + radiusFOV + voxelWidth;
-
-				zs.push_back(s[2] + (c[2] + v_lo * v_vec[2] - s[2]) * dist_close / D_z);
-				zs.push_back(s[2] + (c[2] + v_lo * v_vec[2] - s[2]) * dist_far / D_z);
-				zs.push_back(s[2] + (c[2] + v_hi * v_vec[2] - s[2]) * dist_close / D_z);
-				zs.push_back(s[2] + (c[2] + v_hi * v_vec[2] - s[2]) * dist_far / D_z);
-			}
-			float z_min = *std::min_element(std::begin(zs), std::end(zs)) - 0.5 * voxelHeight;
-			float z_max = *std::max_element(std::begin(zs), std::end(zs)) + 0.5 * voxelHeight;
-
-			slicesNeeded[0] = int(floor((z_min - z_0()) / voxelHeight));
-			slicesNeeded[1] =  int(ceil((z_max - z_0()) / voxelHeight));
-			if (doClip)
-			{
-				slicesNeeded[0] = max(0, min(numZ - 1, slicesNeeded[0]));
-				slicesNeeded[1] = max(0, min(numZ - 1, slicesNeeded[1]));
-			}
-		}
-		else
-		{
-			slicesNeeded[0] = 0;
-			slicesNeeded[1] = numZ - 1;
-		}
-	}
-	else // CONE || CONE_PARALLEL
+	if (geometry == CONE)
 	{
 		float v_lo = (float(firstRow) * pixelHeight + row(0) - 0.5 * pixelHeight) / sdd;
 		float v_hi = (float(lastRow) * pixelHeight + row(0) + 0.5 * pixelHeight) / sdd;
@@ -2420,83 +2156,3 @@ bool parameters::convert_conebeam_to_modularbeam()
 	return true;
 }
 
-bool parameters::convert_parallelbeam_to_modularbeam()
-{
-	if (geometry != PARALLEL)
-	{
-		printf("Error: input geometry must be parallel-beam");
-		return false;
-	}
-	if (geometryDefined() == false)
-	{
-		printf("Error: input geometry must be cone-beam");
-		return false;
-	}
-
-	float horizontalDetectorShift = 0.5 * float(numCols - 1) * pixelWidth + col(0);
-	float verticalDetectorShift = 0.5 * float(numRows - 1) * pixelHeight + row(0);
-	//printf("horizontalDetectorShift = %f\n", horizontalDetectorShift);
-
-	double rFOV_max = max(double(furthestFromCenter()), max(double(fabs(z_0())), double(fabs(z_samples(numZ - 1)))));
-	float odd = 4.0 * rFOV_max;
-
-	sdd = 10.0 * odd;
-	while (sdd / odd < 1.0e20)
-	{
-		double alpha = max(atan(0.5 * (numCols - 1) * pixelWidth / sdd), atan(0.5 * (numRows - 1) * pixelHeight / sdd));
-		double maxDivergence = tan(alpha) * (sdd + rFOV_max) - tan(alpha) * (sdd - rFOV_max);
-		double maxTravel = maxDivergence / voxelWidth;
-
-		if (maxTravel < 0.25)
-			break;
-		sdd *= 10.0;
-	}
-	sod = sdd - odd;
-
-	float* s_pos = new float[3 * numAngles];
-	float* d_pos = new float[3 * numAngles];
-	float* v_vec = new float[3 * numAngles];
-	float* u_vec = new float[3 * numAngles];
-	for (int iphi = 0; iphi < numAngles; iphi++)
-	{
-		float cos_phi = cos(phis[iphi]);
-		float sin_phi = sin(phis[iphi]);
-
-		s_pos[3 * iphi + 0] = sod * cos_phi;// +tau * sin_phi;
-		s_pos[3 * iphi + 1] = sod * sin_phi;// -tau * cos_phi;
-		s_pos[3 * iphi + 2] = 0.0;
-
-		d_pos[3 * iphi + 0] = (sod - sdd) * cos_phi;
-		d_pos[3 * iphi + 1] = (sod - sdd) * sin_phi;
-		d_pos[3 * iphi + 2] = 0.0;
-
-		v_vec[3 * iphi + 0] = 0.0;
-		v_vec[3 * iphi + 1] = 0.0;
-		v_vec[3 * iphi + 2] = 1.0;
-
-		u_vec[3 * iphi + 0] = -sin_phi;
-		u_vec[3 * iphi + 1] = cos_phi;
-		u_vec[3 * iphi + 2] = 0.0;
-
-		d_pos[3 * iphi + 0] += horizontalDetectorShift * u_vec[3 * iphi + 0];
-		d_pos[3 * iphi + 1] += horizontalDetectorShift * u_vec[3 * iphi + 1];
-		d_pos[3 * iphi + 2] += horizontalDetectorShift * u_vec[3 * iphi + 2];
-
-		d_pos[3 * iphi + 0] += verticalDetectorShift * v_vec[3 * iphi + 0];
-		d_pos[3 * iphi + 1] += verticalDetectorShift * v_vec[3 * iphi + 1];
-		d_pos[3 * iphi + 2] += verticalDetectorShift * v_vec[3 * iphi + 2];
-	}
-	centerRow = 0.5 * float(numRows - 1);
-	centerCol = 0.5 * float(numCols - 1);
-	if (set_sourcesAndModules(s_pos, d_pos, v_vec, u_vec, numAngles))
-		geometry = MODULAR;
-	delete[] s_pos;
-	delete[] d_pos;
-	delete[] v_vec;
-	delete[] u_vec;
-
-	set_helicalPitch(0.0);
-	set_offsetScan(offsetScan);
-
-	return true;
-}

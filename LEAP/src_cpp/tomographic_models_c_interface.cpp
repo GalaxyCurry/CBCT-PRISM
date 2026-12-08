@@ -622,10 +622,6 @@ bool convert_conebeam_to_modularbeam()
 	return tomo()->params.convert_conebeam_to_modularbeam();
 }
 
-bool convert_parallelbeam_to_modularbeam()
-{
-	return tomo()->params.convert_parallelbeam_to_modularbeam();
-}
 
 bool clear_attenuationMap()
 {

@@ -1139,12 +1139,4 @@ double* rebin::LagrangeCoefficients(double theShift, int N/* = 6*/, bool doFlip/
     return retVal;
 }
 
-bool rebin::rebin_curved(float* g, parameters* params_in, float* fanAngles_in, int order)
-{
-    (void)g;
-    (void)params_in;
-    (void)fanAngles_in;
-    (void)order;
-    printf("Error: curved-detector rebinning is not supported; use cone-beam geometry with a flat-panel detector.\n");
-    return false;
-}
+
