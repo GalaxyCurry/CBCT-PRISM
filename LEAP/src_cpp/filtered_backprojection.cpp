@@ -498,8 +498,7 @@ bool filteredBackprojection::execute(float* g, float* f, parameters* params, boo
 		if (volume_on_cpu == false)
 			numVolumeData = 0;
 		int numProjectionData = 1;
-		//if (data_on_cpu == false)
-		//	numProjectionData = 0;
+		
 
 		if (params->hasSufficientGPUmemory(false, 0, numProjectionData, numVolumeData) == false)
 		{
@@ -513,19 +512,6 @@ bool filteredBackprojection::execute(float* g, float* f, parameters* params, boo
 		cudaError_t cudaStatus;
 		float* dev_g = 0;
 
-		/*
-		float* g_pad = zeroPadForOffsetScan(g, params);
-		if (g_pad != NULL)
-		{
-			dev_g = copyProjectionDataToGPU(g_pad, params, params->whichGPU);
-			params->offsetScan = false;
-			free(g_pad);
-		}
-		else
-		{
-			dev_g = copyProjectionDataToGPU(g, params, params->whichGPU);
-		}
-		//*/
 
 		//*
 		dev_g = zeroPadForOffsetScan_GPU(g, params, NULL, true);
