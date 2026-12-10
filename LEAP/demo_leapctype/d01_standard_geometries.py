@@ -141,17 +141,13 @@ leapct.display(f) """
 # ------------------------------------------------------- cropping_subchunking  -------------------------------------------------------- #
 # -------------------------------------------------------------------------------------------------------------------------------------- #
 
-
-
-
-whichDemo = 1
+whichDemo = 2
 if whichDemo == 1:
     
     g=leapct.cropProjections([250, 512-1-10], None, g)
-    leapct.set_default_volume()
-    leapct.print_parameters()
     f = leapct.FBP(g)
     leapct.display(f)
+    
 elif whichDemo == 2:
     # In this second demo, we show how to crop the projection data down to only the rows necessary to reconstruction a subvolume.
     # This procedure is essential to processing large data sets where you don't have sufficient CPU memory to perform a certain operation.
@@ -165,7 +161,7 @@ elif whichDemo == 2:
     leapct_chunk = tomographicModels()
 
     for n in range(numChunks):
-        print('*************************************************************')
+    
         leapct_chunk.copy_parameters(leapct)
     
         sliceStart = n*chunkSize
@@ -184,11 +180,10 @@ elif whichDemo == 2:
         
         g_chunk=leapct_chunk.cropProjections(rowRange, None, g)
         leapct_chunk.print_parameters()
-        #quit()
 
         f_chunk = leapct_chunk.FBP(g_chunk)
         leapct_chunk.display(f_chunk)
-        #'''
+        
 
 
 
