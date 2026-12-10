@@ -4,39 +4,28 @@ import time
 import numpy as np
 from leapctype import *
 leapct = tomographicModels()
-try:
-    from xrayphysics import *
-    physics = xrayPhysics()
-except:
-    print('This demo script requires the XrayPhysics package found here:')
-    print('https://github.com/kylechampley/XrayPhysics')
-    quit()
+from xrayphysics import *
+physics = xrayPhysics()
+
 
 '''
-This script demonstrates how to perform single-material beam hardening correction (BHC) and requires the XrayPhysics package
-which can be found here: https://github.com/kylechampley/XrayPhysics
-And the methodology we use to perform multi-material BHC in this paper:
+This script demonstrates how to perform single-material beam hardening correction (BHC) and And the methodology we use to perform multi-material BHC in this paper:
 https://www.osti.gov/servlets/purl/1158895
 '''
 
-# Specify the number of detector columns which is used below
-# Scale the number of angles and the detector pixel size with N
-numCols = 512
-numAngles = 2*2*int(360*numCols/1024)
-pixelSize = 0.65*512/numCols
+numRows = 976
+numCols = 976
+numAngles = 412
+pixelSize = 0.31
+numX = numY = numZ = 512
+voxelWidth = voxelHeight = 0.332
 
-# Set the number of detector rows
-numRows = 64
 
-# Set the scanner geometry
-leapct.set_conebeam(numAngles, numRows, numCols, pixelSize, pixelSize, 0.5*(numRows-1), 0.5*(numCols-1)+10, leapct.setAngleArray(numAngles, 360.0), 1100, 1400)
 
-# Set the volume parameters.
-# It is best to do this after the CT geometry is set
-leapct.set_default_volume()
-
-# If you want to specify the volume yourself, use this function:
-#leapct.set_volume(numX, numY, numZ, voxelWidth=None, voxelHeight=None, offsetX=None, offsetY=None, offsetZ=None):
+centerRow = 0.5*(numRows-1)
+centerCol = 0.5*(numCols-1)
+leapct.set_conebeam(numAngles, numRows, numCols, pixelSize, pixelSize, centerRow, centerCol, leapct.setAngleArray(numAngles, 196.0), 700, 1400)
+leapct.set_volume(numX, numY, numZ, voxelWidth=voxelWidth, voxelHeight=voxelHeight, offsetX=None, offsetY=None, offsetZ=None)
 
 
 # Allocate space for the projections and the volume
@@ -45,12 +34,15 @@ f_true = leapct.allocateVolume()
 
 
 # Specify simplified FORBILD head phantom
-leapct.addObject(f_true, 4, np.array([0.0, 0.0, 0.0]), 100.0*np.array([1.0, 1.0, 1.0]), 0.02)
-#leapct.set_FORBILD(f_true,True)
+#leapct.addObject(f_true, 7, np.array([0.0, 0.0, 0.0]), 100.0*np.array([1.0, 1.0, 1.0]), 0.02)
+leapct.set_FORBILD(f_true,True)
 
 
 # "Simulate" projection data
 leapct.project(g,f_true)
+
+leapct.FBP(g,f_true)
+leapct.display(f_true)
 
 # Tell the XrayPhysics library to use mm-based units so that everything agrees with LEAP which is mm-based
 # Note that it is natural to express different quantities with different units, e.g., mm or cm
@@ -70,8 +62,7 @@ takeOffAngle = 11.0
 # First simulate the source spectrum (units are photons/(bin * mAs * sr))
 Es, s = physics.simulateSpectra(kV,takeOffAngle)
 
-# Then model the detector response as the product of the
-# x-ray energy and the stopping power of the scintillator
+# Then model the detector response as the product of the x-ray energy and the stopping power of the scintillator
 # Here we assume the scintillator is GOS, 0.1 mm thick, and density of 7.32 g/cm^3
 detResp = physics.detectorResponse('O2SGd2', 7.32e-3, 0.1, Es)
 
@@ -84,31 +75,23 @@ s_total = s*detResp #*filtResp
 
 # Generate the Beam Hardening (BH) lookup table
 # which assumes the input is monochromatic attenuation at 63.9544 keV
-# We chose this energy because the LAC of water is 0.02 mm^-1 which
-# agrees with the value in the phantom
+# We chose this energy because the LAC of water is 0.02 mm^-1 which agrees with the value in the phantom
 BH_LUT, T_lut = physics.setBHlookupTable(s_total, Es, 'H2O', 63.9544)
 
 # Apply Beam Hardening
 g_save = g.copy()
-startTime = time.time()
 leapct.applyTransferFunction(g, BH_LUT, T_lut)
-print('Elapsed time: ' + str(time.time()-startTime))
+
 
 # The code below will remove the beam hardening, i.e., Beam Hardening Correction (BHC)
-# Applying these steps should just undo the BH you applied above, so isn't too exciting
-# in this demo, but for real data this can remove beam hardening
+# Applying these steps should just undo the BH you applied above, so isn't too exciting in this demo, but for real data this can remove beam hardening
 BHC_LUT, T_lut = physics.setBHClookupTable(s_total, Es, 'H2O', 63.9544)
 leapct.applyTransferFunction(g, BHC_LUT, T_lut)
 
-# Another thing we could do is change in output energy.  This will effectively
-# change the scaling of the reconstruction.  Let's try with 40 keV which should
-# get us a reconstructed value of about 0.2684
+# Another thing we could do is change in output energy.  This will effectively change the scaling of the reconstruction.  
+# Let's try with 40 keV which should get us a reconstructed value of about 0.2684
 #BHC_LUT, T_lut = physics.setBHClookupTable(s_total, Es, 'H2O', 40.0)
 #leapct.applyTransferFunction(g, BHC_LUT, T_lut)
 
-# Reconstruct the data
 f = leapct.FBP(g)
-
-
-# Display the result with napari
 leapct.display(f)
