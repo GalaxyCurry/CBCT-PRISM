@@ -34,11 +34,11 @@ f_true = leapct.allocateVolume()
 
 
 # Specify simplified FORBILD head phantom
-#leapct.addObject(f_true, 7, np.array([0.0, 0.0, 0.0]), 100.0*np.array([1.0, 1.0, 1.0]), 0.02)
 leapct.set_FORBILD(f_true,True)
+leapct.addObject(f_true, 4, np.array([0.0, 0.0, 0.0]), 10.0*np.array([1.0, 1.0, 1.0]), 0.08)
+leapct.addObject(f_true, 4, np.array([10.0, -50.0, 0.0]), 10.0*np.array([1.0, 1.0, 1.0]), 0.08)
 
 
-# "Simulate" projection data
 leapct.project(g,f_true)
 
 leapct.FBP(g,f_true)

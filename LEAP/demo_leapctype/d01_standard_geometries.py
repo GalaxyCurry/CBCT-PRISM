@@ -47,13 +47,11 @@ f = leapct.allocate_volume() # shape is numZ, numY, numX
 # Specify simplified FORBILD head phantom
 ####################################### 体素化需要传入参数
 leapct.set_FORBILD(f,True) 
-####################################### 缺少此函数需要补充上
 #leapct.addObject(None, 4, np.array([0.0, 0.0, 0.0]), 120.0*np.array([1.0, 1.0, 1.0]), 0.02, None, None, 1) 
 leapct.project(g,f)
 #leapct.display(g)
 ####################################### 解析射线追踪算法不传参数，负责对由几何基元（椭球、平行六面体、圆柱、圆锥）组成的 phantom，逐射线解析计算线积分 并支持射线过采样 + 透射域平均来建模部分体积效应。用解析方法模拟 CT 数据
 #leapct.set_FORBILD() 
-####################################### 缺少此函数需要补充上
 #leapct.addObject(None, 4, np.array([0.0, 0.0, 0.0]), 120.0*np.array([1.0, 1.0, 1.0]), 0.02, None, None, 1) 
 #leapct.rayTrace(g)
 #leapct.display(g)

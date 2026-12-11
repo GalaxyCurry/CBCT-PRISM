@@ -18,10 +18,9 @@ to use LEAP instead
 '''
 
 # Data downloaded from: https://zenodo.org/records/6986012
-# ASTRA scripts found here: https://github.com/cicwi/WalnutReconstructionCodes
 
 # Set the folder name where the data was downloaded
-dataPath = r'C:\Users\champley\Downloads\Walnut17\Walnut17\Projections\tubeV2'
+dataPath = r'D:/tasks/CT_Recon/Walnut1/Projections/tubeV2'
 
 
 # Read geometry file
@@ -51,8 +50,6 @@ pixelSize = 0.149600
 leapct.set_modularbeam(numAngles, 972, 768, pixelSize, pixelSize, sourcePositions, moduleCenters, rowVectors, colVectors)
 #leapct.set_conebeam(numAngles, 972, 768, pixelSize, pixelSize, 972/2, 768/2, leapct.setAngleArray(numAngles, 360.0), 66.010880, 199.011551)
 
-# Set LEAP CT volume parameters
-#leapct.set_default_volume()
 leapct.set_volume(501, 501, 501, 0.1, 0.1)
 leapct.print_parameters()
 
@@ -80,7 +77,6 @@ g = np.ascontiguousarray(g, dtype=np.float32)
 
 
 # Set some reconstruction parameters
-# These are optional
 leapct.set_diameterFOV(0.049620*768)
 leapct.set_rampFilter(10)
 
@@ -92,20 +88,13 @@ leapct.set_rampFilter(10)
 #inplaceProcessing = True
 #leapct.set_projector('VD')
 f = leapct.allocate_volume()
-print('FBP reconstruction...')
-startTime = time.time()
 leapct.FBP(g,f)
 #leapct.backproject(g,f)
-print('FBP time: ' + str(time.time()-startTime))
+
 
 # Flip the reconstruction so that it is aligned with the ASTRA reconstruction
 f = np.flip(f,axis=0)
 f = np.ascontiguousarray(np.flip(f,axis=2), dtype=np.float32)
-
-
-# Display result with napari
-#leapct.display(f)
-#quit()
 
 
 # Save results as a tif sequence
