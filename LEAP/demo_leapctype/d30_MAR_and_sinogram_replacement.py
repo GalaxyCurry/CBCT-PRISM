@@ -5,7 +5,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from leapctype import *
 leapct = tomographicModels()
-leapct.about()
 
 '''
 This script provides a demonstration of CT metal artifacts and so-called Metal Artifact Reduction (MAR) algorithms.
@@ -29,26 +28,25 @@ We have used it to fuse x-ray and neutron CT data:
 https://pubs.aip.org/aip/jap/article/132/15/154902/2837637
 '''
 
-# Specify the number of detector columns which is used below
-# Scale the number of angles and the detector pixel size with N
-numCols = 512
-numAngles = 2*2*int(360*numCols/1024)
-pixelSize = 0.65*512/numCols
-numRows = 1
 
-# Set the scanner geometry
-# This script works for any geometry, but we'll just demonstrate with a cone-beam geometry
-leapct.set_conebeam(numAngles, numRows, numCols, pixelSize, pixelSize, 0.5*(numRows-1), 0.5*(numCols-1), leapct.setAngleArray(numAngles, 360.0), 1100, 1400)
+
+numRows = 976
+numCols = 976
+numAngles = 412
+pixelSize = 0.31
+numX = numY = numZ = 512
+voxelWidth = voxelHeight = 0.332
+
+centerRow = 0.5*(numRows-1)
+centerCol = 0.5*(numCols-1)
+leapct.set_conebeam(numAngles, numRows, numCols, pixelSize, pixelSize, centerRow, centerCol, leapct.setAngleArray(numAngles, 196.0), 1100, 1400)
+#leapct.rotate_detector(1.0)
 
 # Set the volume parameters.
-# It is best to do this after the CT geometry is set
-leapct.set_default_volume()
-
-# If you want to specify the volume yourself, use this function:
-#leapct.set_volume(numX, numY, numZ, voxelWidth=None, voxelHeight=None, offsetX=None, offsetY=None, offsetZ=None):
+#leapct.set_default_volume()
+leapct.set_volume(numX, numY, numZ, voxelWidth=voxelWidth, voxelHeight=voxelHeight, offsetX=None, offsetY=None, offsetZ=None)
 
 
-# Allocate space for the projections and the volume
 g = leapct.allocateProjections() # shape is numAngles, numRows, numCols
 f = leapct.allocateVolume() # shape is numZ, numY, numX
 
@@ -68,10 +66,8 @@ leapct.addObject(None, 0, 10.0*np.array([5.40000, -6.2200, 0.0]), 10.0*0.05*np.a
 leapct.addObject(None, 0, 10.0*np.array([5.20000, -6.4200, 0.0]), 10.0*0.05*np.array([1.0, 1.0, 1.0]), 0.8106)
 
 
-# Simulate projection data
-startTime = time.time()
 leapct.rayTrace(g, oversampling=3)
-print('Ray Tracing Elapsed Time: ' + str(time.time()-startTime))
+leapct.display(g)
 
 # Add noise to the data and photon stravation to create metal artifacts
 I_0 = 100000.0
@@ -99,7 +95,9 @@ metal[ind] = 1.0
 # corrupted by metal
 W = g.copy()
 leapct.project(W,metal)
+leapct.display(W)
 metalTrace = W.copy()
+leapct.display(metalTrace)
 ind_trace = metalTrace > 0.0
 metalTrace[ind_trace] = 1.0
 metalTrace[~ind_trace] = 0.0

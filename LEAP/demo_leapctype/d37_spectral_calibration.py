@@ -5,14 +5,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 from leapctype import *
 leapct = tomographicModels()
-try:
-    from xrayphysics import *
-    physics = xrayPhysics()
-    physics.use_mm()
-except:
-    print('This demo script requires the XrayPhysics package found here:')
-    print('https://github.com/kylechampley/XrayPhysics')
-    quit()
+
+from xrayphysics import *
+physics = xrayPhysics()
+physics.use_mm()
+
 
 '''
 This script demonstrates how to perform a spectral calibration by scanning well-known high-purity reference materials.
@@ -36,12 +33,15 @@ s_total = s_source*detResp*filtResp
 physics.normalizeSpectrum(s_total, Es)
 
 
-# Set the scanner geometry
-numAngles = 720
-numCols = 1200
-numRows = 1
-pixelSize = 0.2
-leapct.set_fanbeam(numAngles, numRows, numCols, pixelSize, pixelSize, 0.5*(numRows-1), 0.5*(numCols-1)+10, leapct.setAngleArray(numAngles, 360.0), 1100, 1400)
+
+numRows = 976
+numCols = 976
+numAngles = 412
+pixelSize = 0.31
+
+centerRow = 0.5*(numRows-1)
+centerCol = 0.5*(numCols-1)
+leapct.set_conebeam(numAngles, numRows, numCols, pixelSize, pixelSize, centerRow, centerCol, leapct.setAngleArray(numAngles, 196.0), 700, 1400)
 
 
 # Specify spectral calibration phantom as three half inch diameter cylinders of delrin, teflon, and magnesium
@@ -107,7 +107,7 @@ print('mean energy of true spectra: ' , physics.meanEnergy(s_total, Es))
 # Use Richard-Lucy algorithm to optimize spectra model, we use this model because it is easy to perserve nonnegativity and provides smooth updates
 print('Solving for spectra model...')
 At1 = np.matmul(A, np.ones(Es.size))
-for n in range(10000000):
+for n in range(1000):
     s_est = (s_est / At1) * np.matmul(A, b / np.matmul(A,s_est))
 print('mean energy of optimized guess: ', physics.meanEnergy(s_est, Es))
 plt.plot(Es,s_init,'b-', Es,s_est,'r-o', Es,s_total,'k-')

@@ -7,7 +7,6 @@ from leapctype import *
 leapct = tomographicModels()
 from xrayphysics import *
 physics = xrayPhysics()
-leapct.about()
 
 '''
 This script provide a demonstration of LEAP's scatter simulation/ correction functionality.  Scatter correction
@@ -58,19 +57,23 @@ Kyriakou, Yiannis, Michael Meyer, and Willi A. Kalender.
 Physics in Medicine & Biology 53, no. 10 (2008): N175.
 '''
 
+numRows = 976
+numCols = 976
+numAngles = 412
+pixelSize = 0.31
+numX = numY = numZ = 512
+voxelWidth = voxelHeight = 0.332
 
-# Set the scanner geometry
-numCols = 1280
-numRows = 1024
-numAngles = 180
-#numAngles = 1
-pixelSize = 0.65*512/numCols
-leapct.set_conebeam(numAngles, numRows, numCols, 300.0/1024.0, 400.0/1280.0, 0.5*(numRows-1), 0.5*(numCols-1), leapct.setAngleArray(numAngles, 360.0), 785.0, 785.0+415.0)
-
+centerRow = 0.5*(numRows-1)
+centerCol = 0.5*(numCols-1)
+leapct.set_conebeam(numAngles, numRows, numCols, pixelSize, pixelSize, centerRow, centerCol, leapct.setAngleArray(numAngles, 196.0), 785.0, 785.0+415.0)
+#leapct.rotate_detector(1.0)
 
 # Set the volume parameters.
-leapct.set_default_volume()
-#leapct.set_volume(numX, numY, numZ, voxelWidth=None, voxelHeight=None, offsetX=None, offsetY=None, offsetZ=None):
+#leapct.set_default_volume()
+leapct.set_volume(numX, numY, numZ, voxelWidth=voxelWidth, voxelHeight=voxelHeight, offsetX=None, offsetY=None, offsetZ=None)
+
+leapct.print_parameters()
 
 
 # The next line tells the XrayPhysics library to use mm-based units so that everything agrees with LEAP which is mm-based
@@ -154,18 +157,19 @@ for n in range(Es_full.size):
 # Specify simplified FORBILD head phantom
 # One could easily do this in Python, but Python is soooooo slow for these types of operations,
 # so we implemented this feature with multi-threaded C++
-f_rho = leapct.allocate_volume()
 g = leapct.allocate_projections()
+f_rho = leapct.allocate_volume()
+
 #leapct.addObject(f, 4, np.array([0.0, 0.0, 0.0]), np.array([160.0*0.5, 160.0*0.5, 150.0]), 1.0e-3, None, None, 1)
 leapct.addObject(f_rho, 4, np.array([0.0, 0.0, 0.0]), np.array([250.0*0.5, 250.0*0.5, 150.0]), 1.0e-3, None, None, 1)
-#leapct.set_FORBILD(f,True)
+#leapct.set_FORBILD(f_rho, True)
 
 # Perform polychromatic simulation through the material (water)
 f_mu = f_rho.copy()/np.max(f_rho)*physics.mu('water',effectiveEnergy)
 BH_LUT, T_lut = physics.setBHlookupTable(s_total, Es, 'water', effectiveEnergy)
 leapct.project(g,f_mu)
 leapct.applyTransferFunction(g, BH_LUT, T_lut)
-#'''
+
 
 # Now define the down-sampled (Low Resolution, LR) data which will be used when modeling scatter
 leapct_LR = tomographicModels()

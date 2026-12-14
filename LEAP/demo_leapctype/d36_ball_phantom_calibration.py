@@ -51,7 +51,7 @@ for k in range(numBalls):
     leapct_true.addObject(None, 0, np.array([r*np.cos(alpha), r*np.sin(alpha), T_z*k+z_0]), ballRadius, 2.25, oversampling=3)
 g = leapct_true.allocate_projections()
 leapct_true.rayTrace(g,oversampling=1)
-#leapct_true.display(g)
+leapct_true.display(g)
 
 # Initialize the ball phantom calibration class object
 # one must provide the tomographicModels object, the spacing between balls (mm), and the

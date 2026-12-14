@@ -99,29 +99,7 @@ for n in range(0,3):
     vmin = 1000-150
     vmax = 1000+150
     
-    """ Display Noiseless Images
-    if saveFigures:
-        plt.clf()
-    #plt.figure(figsize=(10,5))
-    fig, axs = plt.subplots(2, 1)
-    axs[0].set_axis_off()
-    axs[1].set_axis_off()
-    #fig.suptitle('Noiselss Reconstructions')
-    plt.subplot(1, 2, 1)
-    plt.title('VD')
-    plt.imshow(np.squeeze(f_VD[f_VD.shape[0]//2,:,:]), cmap='gray', vmin=vmin, vmax=vmax)
-    plt.axis('off')
-    plt.subplot(1, 2, 2)
-    plt.title('SF')
-    plt.imshow(np.squeeze(f_SF[f_VD.shape[0]//2,:,:]), cmap='gray', vmin=vmin, vmax=vmax)
-    fig.set_figheight(3.0)
-    plt.axis('off')
-    if saveFigures:
-        fig.savefig(os.path.join(dataPath,'noiseless_'+str(n)+'.png'), bbox_inches='tight')
-    else:
-        plt.show()
-    #quit()
-    #"""
+   
     
     #""" Display Noisey Images
     if saveFigures:
@@ -143,8 +121,7 @@ for n in range(0,3):
         fig.savefig(os.path.join(dataPath,'noisey_'+str(n)+'.png'), bbox_inches='tight')
     else:
         plt.show()
-    #quit()
-    #"""
+    
 
     #""" Display MTF plot
     if saveFigures:
@@ -176,6 +153,6 @@ for n in range(0,3):
     else:
         plt.show()
     #quit()
-    #"""
+    
     
     

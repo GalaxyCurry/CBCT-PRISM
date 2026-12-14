@@ -5,17 +5,6 @@ import numpy as np
 from leapctype import *
 leapct = tomographicModels()
 
-'''
-This demo script shows you how to reconstruct the publically available CT data sets of walnuts (see link below).
-This is the script that was used to generate the example result on the main page of the LEAP repo.
-We chose the reconstruction volume size to match what they did in the ASTRA script for comparison purposes, but
-we find their choices of parameters strange.  There are unnecessary voxels added to the field of view and a lot of
-"air" is reconstructed and the voxel sizes are actually quite large and a better resolution reconstruction could have
-been performed.
-
-Anyway, we chose this to match what they did with ASTRA and hopefully this helps others that are familiar with ASTRA
-to use LEAP instead
-'''
 
 # Data downloaded from: https://zenodo.org/records/6986012
 
@@ -29,26 +18,26 @@ geom = np.genfromtxt(os.path.join(dataPath,'scan_geom_corrected.geom'), dtype=np
 
 # Set the LEAP modular-beam source and detector locations
 numAngles = geom.shape[0]
-sourcePositions = np.zeros((numAngles,3),dtype=np.float32)
-moduleCenters = np.zeros((numAngles,3),dtype=np.float32)
-colVectors = np.zeros((numAngles,3),dtype=np.float32)
-rowVectors = np.zeros((numAngles,3),dtype=np.float32)
+#sourcePositions = np.zeros((numAngles,3),dtype=np.float32)
+#moduleCenters = np.zeros((numAngles,3),dtype=np.float32)
+#colVectors = np.zeros((numAngles,3),dtype=np.float32)
+#rowVectors = np.zeros((numAngles,3),dtype=np.float32)
 
-sourcePositions[:,:] = geom[:,0:3]
-moduleCenters[:,:] = geom[:,3:6]
-colVectors[:,:] = geom[:,6:9]
-rowVectors[:,:] = geom[:,9:12]
+#sourcePositions[:,:] = geom[:,0:3]
+#moduleCenters[:,:] = geom[:,3:6]
+#colVectors[:,:] = geom[:,6:9]
+#rowVectors[:,:] = geom[:,9:12]
 
-sourcePositions[:,2] *= -1.0
-moduleCenters[:,2] *= -1.0
+#sourcePositions[:,2] *= -1.0
+#moduleCenters[:,2] *= -1.0
 #colVectors[:,2] *= -1.0
 #rowVectors[:,2] *= -1.0
 
 
 # Set LEAP CT geometry parameters
 pixelSize = 0.149600
-leapct.set_modularbeam(numAngles, 972, 768, pixelSize, pixelSize, sourcePositions, moduleCenters, rowVectors, colVectors)
-#leapct.set_conebeam(numAngles, 972, 768, pixelSize, pixelSize, 972/2, 768/2, leapct.setAngleArray(numAngles, 360.0), 66.010880, 199.011551)
+#leapct.set_modularbeam(numAngles, 972, 768, pixelSize, pixelSize, sourcePositions, moduleCenters, rowVectors, colVectors)
+leapct.set_conebeam(numAngles, 972, 768, pixelSize, pixelSize, 972/2, 768/2, leapct.setAngleArray(numAngles, 360.0), 66.010880, 199.011551)
 
 leapct.set_volume(501, 501, 501, 0.1, 0.1)
 leapct.print_parameters()

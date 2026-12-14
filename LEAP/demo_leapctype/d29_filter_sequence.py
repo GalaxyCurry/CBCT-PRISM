@@ -14,16 +14,22 @@ the quality of a specific reconstruction algorithm until you have tuned its para
 This feature has many applications and we will slowly add these to this demon script over time.
 '''
 
-# This script can be applied to any CT geometry, but here we will demonstrate this for fan-beam data
-numCols = 512
-angularRange = 360.0
-numAngles = 2*2*int(angularRange*numCols/1024)
-#numAngles = 100
-pixelSize = 0.65*512/numCols
-numRows = 1
-#leapct.set_parallelbeam(numAngles=numAngles, numRows=numRows, numCols=numCols, pixelHeight=pixelSize, pixelWidth=pixelSize, centerRow=0.5*(numRows-1), centerCol=0.5*(numCols-1), phis=leapct.setAngleArray(numAngles, 360.0))
-leapct.set_fanbeam(numAngles, numRows, numCols, pixelSize, pixelSize, 0.5*(numRows-1), 0.5*(numCols-1), leapct.setAngleArray(numAngles, angularRange), 1100, 1400)
+numRows = 976
+numCols = 976
+numAngles = 412
+pixelSize = 0.31
+numX = numY = numZ = 512
+voxelWidth = voxelHeight = 0.332
+
+centerRow = 0.5*(numRows-1)
+centerCol = 0.5*(numCols-1)
+leapct.set_conebeam(numAngles, numRows, numCols, pixelSize, pixelSize, centerRow, centerCol, leapct.setAngleArray(numAngles, 196.0), 1100, 1400)
+#leapct.rotate_detector(1.0)
+
+# Set the volume parameters.
 leapct.set_default_volume()
+#leapct.set_volume(numX, numY, numZ, voxelWidth=voxelWidth, voxelHeight=voxelHeight, offsetX=None, offsetY=None, offsetZ=None)
+
 g = leapct.allocateProjections() # shape is numAngles, numRows, numCols
 #f_true = leapct.allocateVolume() # shape is numZ, numY, numX
 
@@ -38,9 +44,11 @@ t = np.random.poisson(I_0*np.exp(-g))
 t[t<=1.0] = 1.0
 g[:] = -np.log(t/I_0)
 
+leapct.display(g)
+
 # Choose which method you'd like to test
-#whichMethod = 1
-whichMethod = 2
+whichMethod = 1
+#whichMethod = 2
 #whichMethod = 3
 
 if whichMethod == 1:
@@ -58,6 +66,7 @@ if whichMethod == 1:
     filters.append(TV(leapct, delta=0.01/100.0, p=1.0))
     
     leapct.RWLS(g,f,200,filters,preconditioner='SQS')
+    leapct.display(f)
     
 elif whichMethod == 2:
     '''
